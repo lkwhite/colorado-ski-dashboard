@@ -35,13 +35,23 @@
     <button id="edit-pass"></button>
     <button id="edit-zip"></button>
     <button id="others"></button>
-    <label class="switch"><input type="checkbox" id="photos-on" autocomplete="off"> Photos</label>
-    <div class="choices units" role="group" aria-label="Temperature unit">
-      <button data-unit="temp" value="F">°F</button><button data-unit="temp" value="C">°C</button>
-    </div>
-    <div class="choices units" role="group" aria-label="Snow unit">
-      <button data-unit="snow" value="in">in</button><button data-unit="snow" value="cm">cm</button>
-    </div>
+    <details id="settings">
+      <summary>Settings</summary>
+      <div class="settings-panel">
+        <div class="setting">Temperature
+          <div class="choices" role="group" aria-label="Temperature unit">
+            <button data-unit="temp" value="F">°F</button><button data-unit="temp" value="C">°C</button>
+          </div>
+        </div>
+        <div class="setting">Snow
+          <div class="choices" role="group" aria-label="Snow unit">
+            <button data-unit="snow" value="in">in</button><button data-unit="snow" value="cm">cm</button>
+          </div>
+        </div>
+        <label class="setting">Photos <input type="checkbox" id="photos-on" autocomplete="off"></label>
+        <div id="tile-facts"></div>
+      </div>
+    </details>
     <div id="ski-tabs" class="choices" role="group" aria-label="View">
       <button data-tab="tiles">Tiles</button><button data-tab="tableview">Table</button>
     </div>

@@ -39,7 +39,7 @@ Run `python3 build/slopes.py` to refresh Colorado's slope directions.
   browser and kept for an hour. It is free only while the site has no ads or
   subscriptions. Base and summit temperatures use one forecast adjusted for height,
   so they won't show a cold valley under warmer air.
-- **Trails, lifts, base depth and 24-hour snow:** the resorts' own reports, collected by
+- **Trails, lifts, base depth and recent and season snow:** the resorts' own reports, collected by
   [ski-run-scraper](https://github.com/jacobschulman/ski-run-scraper). It has nothing
   for Winter Park, Eldora, Snowmass or the mountains on neither pass, and only 24-hour
   snow for the other three Aspen mountains. Some resorts' terms ban collecting or

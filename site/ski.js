@@ -267,6 +267,17 @@ const Ski = (() => {
     draw();
   });
 
+  // The settings menu closes like any other: with Escape, or a click elsewhere.
+  document.addEventListener("click", (event) => {
+    // A checkbox that was just redrawn is no longer in the page, but it was in the menu.
+    if (event.target.isConnected && !$("settings").contains(event.target)) $("settings").open = false;
+  });
+  $("settings").addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    $("settings").open = false;
+    $("settings").querySelector("summary").focus();
+  });
+
   $("region").addEventListener("change", (event) => {
     remember("region", event.target.value);
     openRegion(event.target.value);

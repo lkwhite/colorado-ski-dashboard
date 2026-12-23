@@ -1,4 +1,4 @@
-"""Fetch site/data/reports.json: open trails and lifts, base depth and 24-hour snow.
+"""Fetch site/data/reports.json: open trails and lifts, base depth, and snow over a day, a week and the season.
 
 The resorts publish these on their own sites. They come from an MIT-licensed
 project that collects them: https://github.com/jacobschulman/ski-run-scraper
@@ -20,6 +20,35 @@ OPEN = {"open", "scheduled", "expected"}
 NO_LIFT_COUNT = {"telluride", "alta", "jacksonhole", "northstar", "mammoth", "junemountain", "stevenspass", "stratton"}
 NO_TRAIL_COUNT = {"alta", "stevenspass", "revelstoke"}
 
+# Every mountain names its trail ratings its own way. Black includes double black
+# and beyond, because some use one name for both.
+RATINGS = {
+    "green": {"green", "easy", "easiest", "novice", "advanced novice", "beginner"},
+    "blue": {"blue", "intermediate", "advanced intermediate"},
+    "black": {"black", "double black", "doubleblack", "difficult", "very difficult", "extremely difficult", "advanced",
+              "expert", "extreme", "extreme terrain", "high exposure"},
+}
+# Its ratings run from "slightly" to "extremely difficult", which don't match those colors.
+NO_RATINGS = {"mammoth"}
+# Quebec's "difficult" is the blue square, with "very difficult" for black.
+OWN_RATINGS = {"tremblant": {"difficult": "blue"}}
+
+
+def rating(trail, key):
+    """A trail's color, or "other" for terrain parks and anything unrated."""
+    name = str(trail.get("Difficulty")).lower().replace("_", " ").removeprefix("difficulty-")
+    own = OWN_RATINGS.get(key, {}).get(name)
+    return own or next((color for color, names in RATINGS.items() if name in names), "other")
+
+
+def open_runs(trails, key):
+    """How many trails of each color are open, or nothing if the mountain doesn't rate most of them."""
+    ratings = [rating(t, key) for t in trails]
+    if key in NO_RATINGS or ratings.count("other") > len(trails) / 2:
+        return None
+    is_open = [r for r, t in zip(ratings, trails) if t["IsOpen"] is True]
+    return {color: is_open.count(color) for color in (*RATINGS, "other")} if is_open else None
+
 
 def count_open(report, key):
     """Trails and lifts in one terrain file. A lift due to run that day counts as open."""
@@ -37,6 +66,9 @@ def count_open(report, key):
     if {"trails", "lifts"} <= set(result) and (result["trails_open"] == 0) != (result["lifts_open"] == 0):
         wrong = "trails" if result["trails_open"] == 0 else "lifts"
         del result[wrong], result[f"{wrong}_open"]
+    runs = open_runs(trails, key) if result.get("trails_open") else None
+    if runs:
+        result["open_runs"] = runs
     return result
 
 
@@ -71,8 +103,14 @@ def snow(entry, dates):
     base = data.get("baseDepth") or {}
     # Some send 0 with an empty range when they mean that they have no number.
     empty = base.get("inches") == 0 and base.get("range_inches") in ("0-0", "--")
-    found = {"base_in": None if empty else base.get("inches"),
-             "last_24h_in": (data.get("snowfall") or {}).get("24hour_inches")}
+    fallen = data.get("snowfall") or {}
+    day, two_days, week, season = (fallen.get(f"{period}_inches") for period in ("24hour", "48hour", "7day", "season_total"))
+    # Some send 0 for a longer period when they have no number, so a total can't be less than a shorter period's.
+    if week is not None and week < max(day or 0, two_days or 0):
+        week = None
+    if season is not None and season < max(day or 0, two_days or 0, week or 0):
+        season = None
+    found = {"base_in": None if empty else base.get("inches"), "last_24h_in": day, "last_7d_in": week, "season_in": season}
     found = {name: value for name, value in found.items() if value is not None}
     return {"date": entry["date"], **found} if found else {}
 

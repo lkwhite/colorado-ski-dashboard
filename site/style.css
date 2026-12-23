@@ -54,8 +54,6 @@ td small, tbody th small { display: block; color: var(--muted); font-size: .8125
 .ski-header { align-items: center; justify-content: flex-start; gap: 8px 12px; margin-bottom: 16px; }
 .ski-header h1, .tile h2, .big, .small .name { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; line-height: 1.1; }
 .ski-header h1 { font-size: 2.125rem; }
-.ski-header .units:first-of-type { margin-left: auto; }
-.ski-header .units button { padding: 0 11px; }
 .ski-view[hidden] { display: none; }
 #ski-tiles:not([hidden]) { display: flex; flex-direction: column; gap: 16px; }
 .choices { display: flex; padding: 3px; border-radius: 10px; background: var(--bg); }
@@ -165,20 +163,19 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 
 /* The panels are laid out alike with photos on or off, so nothing moves when
    they are switched. */
-:is(.ski-header, .checks, .group, .filters, #ski-status, footer) { padding: 12px 20px; border-radius: 14px; background: var(--card); }
+:is(.ski-header, .group, .filters, #ski-status, footer) { padding: 12px 20px; border-radius: 14px; background: var(--card); }
 #ski-tableview > p { padding: 8px 14px; border-radius: 10px; background: var(--card); }
-.switch { display: flex; align-items: center; gap: 7px; min-height: 40px; font-weight: 500; cursor: pointer; }
 
 /* Photos: see-through panels over a photo that fills the page. Their text is
    darker than usual (lighter in dark mode), to stay readable over any part of it. */
 .backdrop-photo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
 .photo-page { --glass: rgb(255 255 255 / .6); --glass-navy: rgb(18 38 58 / .69); --inset: rgb(255 255 255 / .34); --line: rgb(18 38 58 / .22);
   --ink: #0b1a29; --muted: #1d2f3e; --link: #0d437a; --warn: #7d2903; --route: #4b647a; --snow: #1f6db0; }
-.photo-page :is(.ski-header, .checks, .group, .filters, #ski-status, footer, .tile, .scroll, #ski-tableview > p) { background: var(--glass); backdrop-filter: blur(7px) saturate(1.3); }
+.photo-page :is(.ski-header, .group, .filters, #ski-status, footer, .tile, .scroll, #ski-tableview > p) { background: var(--glass); backdrop-filter: blur(7px) saturate(1.3); }
 .photo-page .tile.selected { --muted: #e3ecf4; --glass: var(--glass-navy); }
 .photo-page :is(.selected .meter, .selected .below) { background: rgb(255 255 255 / .25); }
 .photo-page .selected .area { fill: rgb(159 208 245 / .25); }
-.photo-page .choices, .photo-page .ski-header .choices, .photo-page .ski-header > button { background: rgb(255 255 255 / .4); }
+.photo-page .choices, .photo-page .ski-header .choices, .photo-page :is(.ski-header > button, #settings summary) { background: rgb(255 255 255 / .4); }
 @media (min-width: 1180px) {
   .photo-page .columns > .names { background: none; }
 }
@@ -186,7 +183,7 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
   .backdrop-photo { filter: brightness(.55); }
   .photo-page { --glass: rgb(16 32 47 / .6); --inset: rgb(255 255 255 / .07); --line: rgb(255 255 255 / .22);
     --ink: #f4f8fb; --muted: #d3dfe9; --link: #a9d8fa; --warn: #ffc3a3; --route: #a9bfce; --snow: #6cb9f0; }
-  .photo-page .choices, .photo-page .ski-header .choices, .photo-page .ski-header > button { background: rgb(0 0 0 / .25); }
+  .photo-page .choices, .photo-page .ski-header .choices, .photo-page :is(.ski-header > button, #settings summary) { background: rgb(0 0 0 / .25); }
 }
 
 @media (max-width: 1320px) {
@@ -199,6 +196,10 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 }
 @media (max-width: 820px) {
   .top-tiles, .detail-tiles { grid-template-columns: minmax(0, 1fr); }
+  /* The mountains scroll sideways, with the next one peeking in. */
+  #ski-tiles { overflow-anchor: none; }
+  .small-tiles { display: flex; margin: 0 -14px; padding: 4px 14px; overflow-x: auto; }
+  .small-tiles > .tile { flex: 0 0 min(250px, 72vw); }
 }
 
 /* Opening questions */
@@ -231,3 +232,24 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .selected a { color: #9fd0f5; }
 .map .map-area svg { overflow: hidden; }
 .ski-header select { max-width: 100%; min-height: 40px; border-radius: 10px; font-weight: 500; }
+
+/* Settings menu */
+#settings { position: relative; margin-left: auto; }
+#settings summary { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-weight: 500; list-style: none; cursor: pointer; }
+#settings summary::-webkit-details-marker { display: none; }
+#settings summary:hover { border-color: var(--muted); }
+#settings summary:focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
+.settings-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(400px, calc(100vw - 28px)); padding: 16px 20px; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgb(0 0 0 / .3); }
+.setting { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 500; }
+label.setting { cursor: pointer; }
+.settings-panel .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#tile-facts { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.settings-panel legend { float: none; grid-column: 1 / -1; padding: 0; }
+.ski-header { position: relative; z-index: 2; }
+.runs { grid-column: 1 / -1; }
+.runs dd { font-size: 1.125rem; font-weight: 600; }
+@media (max-width: 820px) {
+  /* The menu is as wide as the header, wherever its button has wrapped to. */
+  #settings { position: static; }
+  .settings-panel { left: 0; width: auto; }
+}
