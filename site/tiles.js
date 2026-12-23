@@ -36,7 +36,9 @@
   const phone = matchMedia("(max-width: 820px)");
 
   const days = () => (length === 1 ? [date] : state.dates.slice(0, length));
-  const dayName = (d) => (d === state.dates[0] ? "Today" : weekday(d));
+  // "Today", "Wed", and from a week on "Wed 30", because the weekdays repeat.
+  const dayName = (d) => (d === state.dates[0] ? "Today" : state.dates.indexOf(d) < 7 ? weekday(d) : `${weekday(d)} ${dayNumber(d)}`);
+  const dayNumber = (d) => wallClock(d, { day: "numeric" });
   const period = () => (length === 1 ? dayName(date).replace("Today", "today") : `next ${length} days`);
   const temps = (d) => `${degrees(d?.high_f)} / ${degrees(d?.low_f)}`;
   const inWords = (d) => `high ${degrees(d?.high_f)}, low ${degrees(d?.low_f)}`;
@@ -241,20 +243,22 @@
   function forecastDays(area) {
     const list = days().map((d) => dayOf(area, d));
     const tallest = Math.max(6, ...list.map((d) => d?.snow_in ?? 0));
+    const narrow = length === 14; // No room for months, or for "Blackout" in a column.
+    const blackouts = days().some((d) => blackedOut(area, d));
     return [
       h("div", { class: `columns of-${length}`, style: columns(length) },
-        names([["Summit high", "first"], ["Summit low"], ["Base high", "first"], ["Base low"], ["Wind, mph", "first"], ["Gusts, mph"], [""]]),
+        names([["Summit high", "first"], ["Summit low"], ["Base high", "first"], ["Base low"], ["Wind, mph", "first"], ["Gusts, mph"], [narrow && blackouts ? "Blackout" : ""]]),
         days().map((d, i) => {
           const day = list[i];
           const at = area.temps?.[d];
           const blackout = blackedOut(area, d);
           return h("button", { "data-key": `day-${d}`, onclick: set(() => { length = 1; date = d; }),
-            "aria-label": `${dayName(d)}, ${shortDate(d)}: ${sky(day?.code)}, ${snowText(day?.snow_in)} of new snow, summit ${inWords(at?.top)}, `
+            "aria-label": `${d === state.dates[0] ? "Today" : weekday(d)}, ${shortDate(d)}: ${sky(day?.code)}, ${snowText(day?.snow_in)} of new snow, summit ${inWords(at?.top)}, `
               + `base ${inWords(at?.base)}, wind ${whole(day?.wind_mph, "")}, gusts ${whole(day?.gust_mph, " mph")}${blackout ? ", blackout day" : ""}` },
-          h("strong", null, dayName(d)), h("small", null, shortDate(d)), icon(day?.code),
+          h("strong", null, narrow ? weekday(d) : dayName(d)), h("small", null, narrow ? dayNumber(d) : shortDate(d)), icon(day?.code),
           bar(day?.snow_in, tallest),
           lines([[degrees(at?.top?.high_f), "first high"], [degrees(at?.top?.low_f)], [degrees(at?.base?.high_f), "first high"], [degrees(at?.base?.low_f)],
-            [whole(day?.wind_mph, ""), "first"], [whole(day?.gust_mph, "")], [blackout ? "Blackout" : "", "blackout"]]));
+            [whole(day?.wind_mph, ""), "first"], [whole(day?.gust_mph, "")], [blackout ? (narrow ? "Yes" : "Blackout") : "", "blackout"]]));
         })),
       h("p", { class: "muted" }, `Summit is ${feet(area.top_ft)} and base is ${feet(area.base_ft)}. High and low are the warmest and coldest it gets there that day. Snow and wind are for mid-mountain. Select a day for its hours.`),
     ];
@@ -283,11 +287,11 @@
   }
 
   function forecastTile(area) {
-    const title = length === 1 ? `${dayName(date)}, ${shortDate(date)}` : `Next ${length} days`;
+    const title = length === 1 ? `${date === state.dates[0] ? "Today" : weekday(date)}, ${shortDate(date)}` : `Next ${length} days`;
     return h("section", { class: "tile forecast", "aria-label": "Forecast" },
       h("div", { class: "tile-head" }, h("h2", null, title),
-        choices("Forecast length", [[1, "1 day"], [3, "3 days"], [7, "7 days"]], length, (n) => set(() => { length = n; })())),
-      area.days ? h("div", { class: "scroller" }, h("div", { class: length === 3 ? "" : "wide" }, length === 1 ? forecastHours(area) : forecastDays(area)))
+        choices("Forecast length", [[1, "1 day"], [3, "3 days"], [7, "7 days"], [14, "14 days"]], length, (n) => set(() => { length = n; })())),
+      area.days ? h("div", { class: "scroller" }, h("div", { class: { 3: "", 14: "wide fortnight" }[length] ?? "wide" }, length === 1 ? forecastHours(area) : forecastDays(area)))
         : h("p", null, "The forecast isn't available."));
   }
 
