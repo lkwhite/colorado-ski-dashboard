@@ -7,7 +7,7 @@
 
   const day = (area) => dayOf(area, $("ski-day").value);
   const blackout = (area) => blackedOut(area, $("ski-day").value);
-  const weekSnow = (area) => snowOver(area, state.dates);
+  const weekSnow = (area) => snowOver(area, state.dates.slice(0, 7));
 
   // value: what sorting compares. text and note: what the cell shows.
   const COLUMNS = [
