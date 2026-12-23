@@ -132,6 +132,7 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .top-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
 .detail-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .small-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 16px; }
+.small-tiles.by-region { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
 
 .selected { --muted: #b9c9d8; background: #12263a; color: #ffffff; }
 .selected h2 { margin-bottom: 6px; }

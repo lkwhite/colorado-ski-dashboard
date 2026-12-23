@@ -3,7 +3,7 @@
 // The tiles view: one large mountain, its forecast, a map, and a small tile for
 // each mountain, with the ones on the visitor's passes first.
 (() => {
-  const { state, recall, remember, mine, others, visible, showsOthers, home, hasDrives, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate, duration,
+  const { state, recall, remember, mine, others, visible, showsOthers, minesFirst, home, hasDrives, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate, duration,
     snowOver, blackedOut, upcomingBlackouts, passText, facing, h, redraw, icon, choices, select } = Ski;
 
   let length = 7; // Forecast length in days.
@@ -215,7 +215,7 @@
         : home()?.failed ? "Drive times couldn't be loaded." : `It's more than 16 hours' drive from ${state.zip}, or there's no road.`)
         : h("button", { "data-key": "add-zip", onclick: () => $("edit-zip").click() }, "Add your ZIP code for the drive time"),
       area.roads.length > 0 && h("p", null, "Usual roads from Denver: ", h("strong", null, area.roads.join(", "))),
-      h("p", { class: "muted" }, state.region.id === "colorado"
+      h("p", { class: "muted" }, area.region === "colorado"
         ? ["Check closures, traction laws and conditions on ", h("a", { href: "https://www.cotrip.org/" }, "COtrip.org")]
         : "Check closures and conditions with the state or province before you go",
       ". Drives avoid the passes that close for winter."));
@@ -321,9 +321,9 @@
     const flip = (key) => () => {
       shown = shown.includes(key) ? shown.filter((k) => k !== key) : [...shown, key];
       remember("facts", shown);
-      draw();
+      Ski.draw(); // All regions may need more of the forecast.
     };
-    const group = (title, areas) => [title && h("h2", { class: "group" }, title), h("div", { class: "small-tiles" }, [...areas].sort(byDrive).map(smallTile))];
+    const group = (title, areas) => [title && h("h2", { class: "group" }, title), h("div", { class: `small-tiles${state.region.parts ? " by-region" : ""}` }, [...areas].sort((a, b) => (state.region.parts ? minesFirst(a, b) : 0) || byDrive(a, b)).map(smallTile))];
     redraw($("tile-facts"), h("fieldset", { class: "checks" }, h("legend", null, "Show on small tiles"), Object.entries(FACTS).map(([key, [label]]) =>
       h("label", null, h("input", { type: "checkbox", "data-key": `fact-${key}`, checked: shown.includes(key), onchange: flip(key) }), label))));
     const root = $("ski-tiles");
@@ -335,7 +335,10 @@
       return;
     }
     const top = [closed(area) ? closedTile(area) : bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())];
-    const small = [
+    // All regions get a row each, with the nearest region first.
+    const nearestIn = (areas) => Math.min(...areas.map((a) => a.drive?.minutes ?? 1e6));
+    const small = state.region.parts ? state.region.parts.map((part) => [part.name, visible().filter((a) => a.region === part.id)])
+      .filter(([, areas]) => areas.length).sort((a, b) => nearestIn(a[1]) - nearestIn(b[1])).flatMap(([name, areas]) => group(name, areas)) : [
       ...group(others().length || state.chosen.length && mine().some((a) => a.pass) ? "On your pass" : null, mine()).filter(Boolean),
       ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : [])];
     redraw(root, ...(phone.matches

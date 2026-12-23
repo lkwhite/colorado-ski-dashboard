@@ -7,6 +7,7 @@ const Data = (() => {
   const DAYS = 14; // The forecast service has up to 16, but counts more than 14 as extra requests.
   const KEEP = 60 * 60 * 1000; // Reuse a forecast for an hour, which spares the free service.
   const CACHE = "ski.forecast"; // Followed by the region.
+  const DAILY = "weather_code,snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset";
 
   async function json(url) {
     const response = await fetch(url);
@@ -31,6 +32,7 @@ const Data = (() => {
 
   // The hourly forecast in three-hour blocks: total snow and highest wind.
   function blocks({ hourly, hourly_units: sent }, date) {
+    if (!hourly) return []; // An outlook has only whole days.
     const result = [];
     for (let i = 0; i < hourly.time.length; i += 3) {
       if (!hourly.time[i].startsWith(date)) continue;
@@ -59,7 +61,28 @@ const Data = (() => {
     hours: Object.fromEntries(hourly.time.map((time, n) => [time, hourly.temperature_2m[n]]).filter(([time], n) => n % 3 === 0 && time.startsWith(date))),
   }]));
 
-  // The forecast for one region's mountains, by name.
+  const middleOf = (r) => ({ lat: r.lat, lon: r.lon, feet: (r.base_ft + r.top_ft) / 2 });
+
+  // Whole days at mid-mountain, for any mountains, by name. It asks for a third as
+  // much as forecast(), so that every region can show at once.
+  async function outlook(resorts) {
+    const cache = `${CACHE}.all`;
+    let saved = {};
+    try {
+      saved = Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(cache)) ?? {}).filter(([, { at }]) => Date.now() - at < KEEP));
+    } catch { /* Nothing usable is saved. */ }
+    const wanted = resorts.filter((r) => !saved[r.name]);
+    if (wanted.length) {
+      const places = await ask(wanted.map(middleOf), { daily: DAILY });
+      wanted.forEach((r, i) => { saved[r.name] = { at: Date.now(), days: days(places[i]) }; });
+      try {
+        localStorage.setItem(cache, JSON.stringify(saved));
+      } catch { /* It is fetched again next time. */ }
+    }
+    return Object.fromEntries(resorts.map((r) => [r.name, { days: saved[r.name].days }]));
+  }
+
+  // The full forecast for one region's mountains, by name. Without a region, it isn't saved.
   async function forecast(region, resorts) {
     const cache = `${CACHE}.${region}`;
     try {
@@ -69,8 +92,8 @@ const Data = (() => {
     const at = (feet) => (r) => ({ lat: r.lat, lon: r.lon, feet: feet(r) });
     const levels = { daily: "temperature_2m_max,temperature_2m_min", hourly: "temperature_2m" };
     const [middle, base, top] = await Promise.all([
-      ask(resorts.map(at((r) => (r.base_ft + r.top_ft) / 2)), {
-        daily: "weather_code,snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset",
+      ask(resorts.map(middleOf), {
+        daily: DAILY,
         hourly: "snowfall,wind_speed_10m",
       }),
       ask(resorts.map(at((r) => r.base_ft)), levels),
@@ -81,7 +104,7 @@ const Data = (() => {
       return [r.name, { days: days(middle[i]), temps: Object.fromEntries(Object.keys(low).map((d) => [d, { base: low[d], top: high[d] }])) }];
     }));
     try {
-      localStorage.setItem(cache, JSON.stringify({ at: Date.now(), areas }));
+      if (region) localStorage.setItem(cache, JSON.stringify({ at: Date.now(), areas }));
     } catch { /* It is fetched again next time. */ }
     return areas;
   }
@@ -126,7 +149,7 @@ const Data = (() => {
       region.areas = region.details.resorts.filter((r) => !region.states || region.states.includes(r.state)).map((resort) => {
         const history = snow?.stations[resort.station?.id]?.map(([date, depth]) => ({ date, inches: depth }));
         return {
-          ...resort, report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
+          ...resort, region: region.id, report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
           tickets: tickets?.mountains[resort.name] ?? null,
           plan: seasonDays?.areas[resort.name] ?? null,
           snow_depth: history?.length ? { ...history.at(-1), history } : null,
@@ -137,5 +160,5 @@ const Data = (() => {
     return { season: loaded[0].season, passes, regions: loaded, drives, places, tickets, seasonDays, errors };
   }
 
-  return { load, forecast, file };
+  return { load, forecast, outlook, file };
 })();
