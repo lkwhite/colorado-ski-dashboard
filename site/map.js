@@ -31,7 +31,9 @@ const SkiMap = (() => {
   const DENVER = [39.74, -104.99];
   const [WIDTH, HEIGHT] = [360, 330];
   const MARGIN = { left: 34, right: 34, top: 62, bottom: 26 };
-  const STAKE = 40; // Height of the tallest stake.
+  // Height of the tallest stake, half its width, and the size of its foot. All regions need them small.
+  const STAKE = { height: 40, half: 4, foot: [7, 3] };
+  const SMALL = { height: 26, half: 2.5, foot: [4, 2] };
 
   // Web Mercator, so that the shape of the state looks right.
   const project = ([lat, lon]) => [(lon * Math.PI) / 180, -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
@@ -82,6 +84,8 @@ const SkiMap = (() => {
   function tile(days, period, layer, setLayer) {
     const areas = visible();
     const colorado = state.region.id === "colorado";
+    const all = Boolean(state.region.parts);
+    const { height, half, foot } = all ? SMALL : STAKE;
     // Where few mountains have a snow station, the depth is the resorts' own.
     const has = (get) => areas.filter((a) => !missing(get(a))).length;
     const station = (a) => a.snow_depth?.inches;
@@ -98,7 +102,7 @@ const SkiMap = (() => {
     // A start far outside the region would shrink the mountains to a dot, so it's left off.
     const from = home()?.point;
     const around = (axis) => areas.map((a) => [a.lat, a.lon][axis]);
-    const start = from && [0, 1].every((axis) => from[axis] > Math.min(...around(axis)) - 3 && from[axis] < Math.max(...around(axis)) + 3) ? from : null;
+    const start = !all && from && [0, 1].every((axis) => from[axis] > Math.min(...around(axis)) - 3 && from[axis] < Math.max(...around(axis)) + 3) ? from : null;
     const mark = start ?? (colorado ? DENVER : null);
     const chosen = areas.find((a) => a.name === state.selected);
     const at = fit([...(mark ? [mark] : []), ...[chosen, ...mine()].map((a) => [a.lat, a.lon])]);
@@ -108,21 +112,24 @@ const SkiMap = (() => {
 
     const stakes = areas.map((area) => {
       const [x, y] = at([area.lat, area.lon]);
-      return { area, x, y, tall: missing(value(area)) ? 2 : Math.max(2, (STAKE * value(area)) / most) };
+      return { area, x, y, tall: missing(value(area)) ? 2 : Math.max(2, (height * value(area)) / most) };
     }).filter(({ x, y }) => x > 8 && x < WIDTH - 8 && y > 0 && y < HEIGHT - 4);
     const [homeX, homeY] = mark ? at(mark) : [-99, -99];
-    const taken = stakes.map(({ x, y, tall }) => ({ left: x - 4, right: x + 4, top: y - tall, bottom: y + 3 }));
+    const taken = stakes.map(({ x, y, tall }) => ({ left: x - half, right: x + half, top: y - tall, bottom: y + foot[1] }));
     taken.push({ left: homeX - 24, right: homeX + 24, top: homeY - 24, bottom: homeY + 7 });
     if (mark) drawing.push(h("rect", { x: homeX - 6, y: homeY - 6, width: 12, height: 12, rx: 2, class: "home" }),
       h("text", { x: homeX, y: homeY - 11, "text-anchor": "middle" }, start ? (home().about ? `${state.zip.slice(0, 3)}xx` : state.zip) : "Denver"));
 
     // The selected mountain and the visitor's own get their labels first, and those without a number last.
-    const rank = ({ area }) => (area === chosen ? 0 : (area.pass ? 1 : area.families.length ? 2 : 3) + (missing(value(area)) ? 3 : 0));
+    // With all regions there isn't room for most labels, so they go to the tallest stakes.
+    const rank = ({ area }) => (area === chosen ? 0 : all ? 1 + 1 / (1 + (value(area) ?? -0.5)) : (area.pass ? 1 : area.families.length ? 2 : 3) + (missing(value(area)) ? 3 : 0));
+    const over = []; // Labels, and the selected stake, go over the other stakes.
     const buttons = [...stakes].sort((a, b) => rank(a) - rank(b)).map(({ area, x, y, tall }) => {
       const none = missing(value(area)); // An empty ring, so that it doesn't look like 0.
       const mark = `stake${area === chosen ? " mine" : ""}${none ? " none" : ""}`;
-      const label = place(x, y, tall, area.name, text(area), taken, area === chosen);
-      drawing.push(!none && h("rect", { x: x - 4, y: y - tall, width: 8, height: tall, rx: 2, class: mark }), h("ellipse", { cx: x, cy: y, rx: 7, ry: 3, class: mark }),
+      const label = !(all && none && area !== chosen) && place(x, y, tall, area.name, text(area), taken, area === chosen);
+      (area === chosen ? over : drawing).push(!none && h("rect", { x: x - half, y: y - tall, width: 2 * half, height: tall, rx: 2, class: mark }), h("ellipse", { cx: x, cy: y, rx: foot[0], ry: foot[1], class: mark }));
+      over.push(
         label && h("text", { x: label.x, y: label.y, "text-anchor": label.anchor, class: "amount" }, text(area)),
         label && h("text", { x: label.x, y: label.y + 14, "text-anchor": label.anchor, class: "small" }, area.name));
       // The button covers the stake and its label.
@@ -134,6 +141,8 @@ const SkiMap = (() => {
         onclick: () => select(area.name),
         style: `left: ${share(left, WIDTH)}; top: ${share(top, HEIGHT)}; width: ${share(right - left, WIDTH)}; height: ${share(bottom - top, HEIGHT)}` });
     });
+
+    drawing.push(...over);
 
     const { station: near } = chosen;
     const gusts = days.map((d) => dayOf(chosen, d)?.gust_mph).filter((v) => !missing(v));
