@@ -10,27 +10,27 @@
      "blackouts": []
     },
     "Fernie": {
-     "access": "7 days, shared across the six Resorts of the Canadian Rockies mountains",
+     "access": "7 days, shared with Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne and Stoneham",
      "blackouts": []
     },
     "Kicking Horse": {
-     "access": "7 days, shared across the six Resorts of the Canadian Rockies mountains",
+     "access": "7 days, shared with Fernie, Kimberley, Nakiska, Mont-Sainte-Anne and Stoneham",
      "blackouts": []
     },
     "Kimberley": {
-     "access": "7 days, shared across the six Resorts of the Canadian Rockies mountains",
+     "access": "7 days, shared with Fernie, Kicking Horse, Nakiska, Mont-Sainte-Anne and Stoneham",
      "blackouts": []
     },
     "Nakiska": {
-     "access": "7 days, shared across the six Resorts of the Canadian Rockies mountains",
+     "access": "7 days, shared with Fernie, Kicking Horse, Kimberley, Mont-Sainte-Anne and Stoneham",
      "blackouts": []
     },
     "Mont-Sainte-Anne": {
-     "access": "7 days, shared across the six Resorts of the Canadian Rockies mountains",
+     "access": "7 days, shared with Fernie, Kicking Horse, Kimberley, Nakiska and Stoneham",
      "blackouts": []
     },
     "Stoneham": {
-     "access": "7 days, shared across the six Resorts of the Canadian Rockies mountains",
+     "access": "7 days, shared with Fernie, Kicking Horse, Kimberley, Nakiska and Mont-Sainte-Anne",
      "blackouts": []
     }
    }
@@ -39,7 +39,7 @@
    "id": "epic-local",
    "areas": {
     "Whistler Blackcomb": {
-     "access": "10 days, shared",
+     "access": "10 days, shared with Vail and Beaver Creek",
      "blackouts": [
       [
        "2026-11-27",
@@ -101,15 +101,15 @@
      "blackouts": []
     },
     "Banff Sunshine": {
-     "access": "7 days, shared across Banff Sunshine, Lake Louise and Mt. Norquay",
+     "access": "7 days, shared with Lake Louise and Mt. Norquay",
      "blackouts": []
     },
     "Lake Louise": {
-     "access": "7 days, shared across Banff Sunshine, Lake Louise and Mt. Norquay",
+     "access": "7 days, shared with Banff Sunshine and Mt. Norquay",
      "blackouts": []
     },
     "Mt. Norquay": {
-     "access": "7 days, shared across Banff Sunshine, Lake Louise and Mt. Norquay",
+     "access": "7 days, shared with Banff Sunshine and Lake Louise",
      "blackouts": []
     },
     "Grouse Mountain": {
@@ -262,7 +262,7 @@
      ]
     },
     "Banff Sunshine": {
-     "access": "5 days, shared across Banff Sunshine, Lake Louise and Mt. Norquay",
+     "access": "5 days, shared with Lake Louise and Mt. Norquay",
      "blackouts": [
       [
        "2026-12-26",
@@ -279,7 +279,7 @@
      ]
     },
     "Lake Louise": {
-     "access": "5 days, shared across Banff Sunshine, Lake Louise and Mt. Norquay",
+     "access": "5 days, shared with Banff Sunshine and Mt. Norquay",
      "blackouts": [
       [
        "2026-12-26",
@@ -296,7 +296,7 @@
      ]
     },
     "Mt. Norquay": {
-     "access": "5 days, shared across Banff Sunshine, Lake Louise and Mt. Norquay",
+     "access": "5 days, shared with Banff Sunshine and Lake Louise",
      "blackouts": [
       [
        "2026-12-26",
@@ -318,7 +318,7 @@
    "id": "ikon-session",
    "areas": {
     "Tremblant": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -335,7 +335,7 @@
      ]
     },
     "Blue Mountain (ON)": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -352,7 +352,7 @@
      ]
     },
     "Revelstoke": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -369,7 +369,7 @@
      ]
     },
     "Sun Peaks": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -386,7 +386,7 @@
      ]
     },
     "SilverStar": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -403,7 +403,7 @@
      ]
     },
     "Panorama": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -420,7 +420,7 @@
      ]
     },
     "RED Mountain": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -437,7 +437,7 @@
      ]
     },
     "Cypress Mountain": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -454,7 +454,7 @@
      ]
     },
     "Le Massif": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -471,7 +471,7 @@
      ]
     },
     "Banff Sunshine": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -488,7 +488,7 @@
      ]
     },
     "Lake Louise": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
@@ -505,7 +505,7 @@
      ]
     },
     "Mt. Norquay": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       [
        "2026-12-26",
