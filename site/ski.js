@@ -21,20 +21,6 @@ const Ski = (() => {
     selected: null, // Name of the mountain in the large tile.
   };
 
-  // Choices are kept in this browser. Private windows can refuse storage.
-  function recall(key, fallback) {
-    try {
-      return JSON.parse(localStorage.getItem(`ski.${key}`)) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  }
-  function remember(key, value) {
-    try {
-      localStorage.setItem(`ski.${key}`, JSON.stringify(value));
-    } catch { /* The choice lasts until the page closes. */ }
-  }
-
   // What the visitor's passes say about a mountain, or null if they don't cover it.
   const passFor = (area) => {
     const pass = state.passes.find((p) => state.chosen.includes(p.id) && p.areas[area.name]);
@@ -164,28 +150,6 @@ const Ski = (() => {
     return text[0].toUpperCase() + text.slice(1);
   }
 
-  // h("p", { class: "muted" }, "text", node) builds an element. Text is never
-  // read as HTML, because some of it comes from outside feeds.
-  const SVG_TAGS = new Set(["svg", "path", "rect", "circle", "ellipse", "text", "line"]);
-  function h(tag, props, ...children) {
-    const node = SVG_TAGS.has(tag) ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
-    for (const [key, value] of Object.entries(props ?? {})) {
-      if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
-      else if (key === "checked" || key === "value") node[key] = value;
-      else if (value !== false && !missing(value)) node.setAttribute(key, value === true ? "" : value);
-    }
-    node.append(...children.flat(2).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  }
-
-  // Redrawing replaces the control that was just used, so put the focus back
-  // on its replacement, which has the same data-key.
-  function redraw(root, ...nodes) {
-    const key = root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
-    root.replaceChildren(...nodes);
-    if (key) root.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
-  }
-
   const CLOUD = "M7 14a4 4 0 0 1 0-8a5.5 5.5 0 0 1 10.5 1.2A3.5 3.5 0 0 1 17 14z";
   const ICONS = {
     sun: "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",
@@ -200,12 +164,6 @@ const Ski = (() => {
     return h("svg", { viewBox: "0 0 24 24", class: "icon", role: "img", "aria-label": sky(code) },
       name && h("path", { d: ICONS[name] }));
   }
-
-  // A row of buttons where one is on.
-  const choices = (label, options, current, pick) => h("div", { class: "choices", role: "group", "aria-label": label },
-    options.map(([value, text]) => h("button", {
-      "data-key": `${label}-${value}`, "aria-pressed": String(value === current), onclick: () => pick(value),
-    }, text)));
 
   // The link carries the passes and the mountain, never the ZIP code.
   function updateLink() {

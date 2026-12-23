@@ -112,6 +112,32 @@ class Tickets(unittest.TestCase):
                 self.assertLessEqual(set(limits), {"none", "full", "window", "unlisted"})
 
 
+class PassPrices(unittest.TestCase):
+    def test_prices_rise_in_order_until_the_last_day(self):
+        data = json.loads((ROOT / "site/data/pass-prices.json").read_text(encoding="utf-8"))
+        ids = {p["id"] for p in data["passes"]}
+        self.assertLessEqual(ids, {p["id"] for p in PLACES["passes"]})
+        date.fromisoformat(data["checked"])
+        for season in data["seasons"]:
+            self.assertEqual(set(season["prices"]), ids)
+            self.assertEqual(set(season["last_day"]), ids)
+            for name, steps in season["prices"].items():
+                with self.subTest(season=season["season"], name=name):
+                    dates = [date.fromisoformat(day) for day, _ in steps] + [date.fromisoformat(season["last_day"][name])]
+                    self.assertEqual(dates, sorted(set(dates)))
+                    self.assertEqual({str(d.year) for d in dates}, {season["season"][:4]})
+                    prices = [price for _, price in steps if price is not None]
+                    self.assertEqual(prices, sorted(set(prices)))
+                    # The page needs both ends to say how much it rose.
+                    self.assertIsNotNone(steps[0][1])
+                    self.assertIsNotNone(steps[-1][1])
+        for season in data["earlier_launches"]["seasons"]:
+            self.assertEqual(set(season["prices"]), ids)
+        for change in data["changes"]:
+            self.assertLessEqual(set(change["passes"]), ids)
+            self.assertTrue(change["url"].startswith("https://"))
+
+
 class Drives(unittest.TestCase):
     DENVER = (39.75, -105.00)
 
@@ -277,10 +303,12 @@ class Slopes(unittest.TestCase):
 
 class Page(unittest.TestCase):
     def test_published_page_is_one_file(self):
-        page = bundle.bundle(ROOT / "site", "7")
-        self.assertIn('data-version="7"', page)
-        self.assertNotIn("<script src", page)
-        self.assertNotIn('rel="stylesheet"', page)
+        for name in ("index.html", "passes.html"):
+            with self.subTest(name):
+                page = bundle.bundle(ROOT / "site", "7", name)
+                self.assertIn('data-version="7"', page)
+                self.assertNotIn("<script src", page)
+                self.assertNotIn('rel="stylesheet"', page)
 
 
 if __name__ == "__main__":
