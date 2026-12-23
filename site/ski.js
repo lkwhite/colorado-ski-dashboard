@@ -12,7 +12,7 @@ const Ski = (() => {
     errors: [],
     passes: [],
     tickets: null, // The rules for tickets bought through a friend, and when they were checked.
-    dates: [], // The seven forecast days, "2026-12-22" first.
+    dates: [], // The forecast days, "2026-12-22" first.
     drives: null, // Minutes and miles from every ZIP code in Colorado.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
     zip: null,
@@ -273,6 +273,17 @@ const Ski = (() => {
     state.showsOthers = !state.showsOthers;
     remember("others", state.showsOthers);
     draw();
+  });
+
+  // The settings menu closes like any other: with Escape, or a click elsewhere.
+  document.addEventListener("click", (event) => {
+    // A checkbox that was just redrawn is no longer in the page, but it was in the menu.
+    if (event.target.isConnected && !$("settings").contains(event.target)) $("settings").open = false;
+  });
+  $("settings").addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    $("settings").open = false;
+    $("settings").querySelector("summary").focus();
   });
 
   $("region").addEventListener("change", (event) => {

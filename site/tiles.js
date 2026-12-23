@@ -8,7 +8,7 @@
 
   let length = 7; // Forecast length in days.
   let date = null; // The day that the one-day forecast shows.
-  let layer = "depth"; // What the map shows: measured depth or the snow forecast.
+  let layer = "depth"; // What the map shows: measured depth, fresh snow or the snow forecast.
   let shown = recall("facts", ["snow", "base", "trails", "drive"]);
 
   let ticketsOpen = false; // Closed until the visitor asks for them.
@@ -32,8 +32,13 @@
     blackout: ["Next blackout", (a) => upcomingBlackouts(a)[0] ?? "None"],
   };
 
+  // On a phone the other mountains come right after the selected one, in rows that scroll sideways.
+  const phone = matchMedia("(max-width: 820px)");
+
   const days = () => (length === 1 ? [date] : state.dates.slice(0, length));
-  const dayName = (d) => (d === state.dates[0] ? "Today" : weekday(d));
+  // "Today", "Wed", and from a week on "Wed 30", because the weekdays repeat.
+  const dayName = (d) => (d === state.dates[0] ? "Today" : state.dates.indexOf(d) < 7 ? weekday(d) : `${weekday(d)} ${dayNumber(d)}`);
+  const dayNumber = (d) => wallClock(d, { day: "numeric" });
   const period = () => (length === 1 ? dayName(date).replace("Today", "today") : `next ${length} days`);
   const temps = (d) => `${degrees(d?.high_f)} / ${degrees(d?.low_f)}`;
   const inWords = (d) => `high ${degrees(d?.high_f)}, low ${degrees(d?.low_f)}`;
@@ -88,6 +93,9 @@
       !missing(share) && h("div", { class: "meter", "aria-hidden": "true" }, h("div", { style: `width: ${100 * share}%` })));
   }
 
+  // "56 green, 52 blue, 36 black", leaving out what has none open.
+  const runsText = (runs) => Object.entries(runs).filter(([, count]) => count).map(([kind, count]) => `${count} ${kind}`).join(", ");
+
   // What a friend's pass gets the visitor at a mountain their own pass doesn't cover.
   function buddyTicket(area, { name, text, url, passes, exceptions }) {
     const limits = exceptions[area.name] ?? [];
@@ -133,7 +141,10 @@
       h("dl", { class: "stats" },
         usesStation(area) ? stat("Snow station depth", snowText(area.snow_depth.inches, 0)) : !missing(report?.base_in) && stat("Base depth", snowText(report.base_in, 0)),
         !missing(report?.last_24h_in) && stat("Last 24 hours", snowText(report.last_24h_in, 0)),
-        share("Trails open", report?.trails_open, report?.trails), share("Lifts open", report?.lifts_open, report?.lifts)),
+        !missing(report?.last_7d_in) && stat("Last 7 days", snowText(report.last_7d_in, 0)),
+        !missing(report?.season_in) && stat("This season", snowText(report.season_in, 0)),
+        share("Trails open", report?.trails_open, report?.trails), share("Lifts open", report?.lifts_open, report?.lifts),
+        report?.open_runs && h("div", { class: "runs" }, h("dt", null, "Open runs"), h("dd", null, runsText(report.open_runs)))),
       h("p", null, report && `Reported ${shortDate(report.date)}. `, gaps.length > 0 && `We don't have the resort's ${list}. `,
         h("a", { href: area.status_url }, `See ${area.name}'s own page`), "."),
       history(area),
@@ -210,20 +221,22 @@
   function forecastDays(area) {
     const list = days().map((d) => dayOf(area, d));
     const tallest = Math.max(6, ...list.map((d) => d?.snow_in ?? 0));
+    const narrow = length === 14; // No room for months, or for "Blackout" in a column.
+    const blackouts = days().some((d) => blackedOut(area, d));
     return [
       h("div", { class: `columns of-${length}`, style: columns(length) },
-        names([["Summit high", "first"], ["Summit low"], ["Base high", "first"], ["Base low"], ["Wind, mph", "first"], ["Gusts, mph"], [""]]),
+        names([["Summit high", "first"], ["Summit low"], ["Base high", "first"], ["Base low"], ["Wind, mph", "first"], ["Gusts, mph"], [narrow && blackouts ? "Blackout" : ""]]),
         days().map((d, i) => {
           const day = list[i];
           const at = area.temps?.[d];
           const blackout = blackedOut(area, d);
           return h("button", { "data-key": `day-${d}`, onclick: set(() => { length = 1; date = d; }),
-            "aria-label": `${dayName(d)}, ${shortDate(d)}: ${sky(day?.code)}, ${snowText(day?.snow_in)} of new snow, summit ${inWords(at?.top)}, `
+            "aria-label": `${d === state.dates[0] ? "Today" : weekday(d)}, ${shortDate(d)}: ${sky(day?.code)}, ${snowText(day?.snow_in)} of new snow, summit ${inWords(at?.top)}, `
               + `base ${inWords(at?.base)}, wind ${whole(day?.wind_mph, "")}, gusts ${whole(day?.gust_mph, " mph")}${blackout ? ", blackout day" : ""}` },
-          h("strong", null, dayName(d)), h("small", null, shortDate(d)), icon(day?.code),
+          h("strong", null, narrow ? weekday(d) : dayName(d)), h("small", null, narrow ? dayNumber(d) : shortDate(d)), icon(day?.code),
           bar(day?.snow_in, tallest),
           lines([[degrees(at?.top?.high_f), "first high"], [degrees(at?.top?.low_f)], [degrees(at?.base?.high_f), "first high"], [degrees(at?.base?.low_f)],
-            [whole(day?.wind_mph, ""), "first"], [whole(day?.gust_mph, "")], [blackout ? "Blackout" : "", "blackout"]]));
+            [whole(day?.wind_mph, ""), "first"], [whole(day?.gust_mph, "")], [blackout ? (narrow ? "Yes" : "Blackout") : "", "blackout"]]));
         })),
       h("p", { class: "muted" }, `Summit is ${feet(area.top_ft)} and base is ${feet(area.base_ft)}. High and low are the warmest and coldest it gets there that day. Snow and wind are for mid-mountain. Select a day for its hours.`),
     ];
@@ -252,11 +265,11 @@
   }
 
   function forecastTile(area) {
-    const title = length === 1 ? `${dayName(date)}, ${shortDate(date)}` : `Next ${length} days`;
+    const title = length === 1 ? `${date === state.dates[0] ? "Today" : weekday(date)}, ${shortDate(date)}` : `Next ${length} days`;
     return h("section", { class: "tile forecast", "aria-label": "Forecast" },
       h("div", { class: "tile-head" }, h("h2", null, title),
-        choices("Forecast length", [[1, "1 day"], [3, "3 days"], [7, "7 days"]], length, (n) => set(() => { length = n; })())),
-      area.days ? h("div", { class: "scroller" }, h("div", { class: length === 3 ? "" : "wide" }, length === 1 ? forecastHours(area) : forecastDays(area)))
+        choices("Forecast length", [[1, "1 day"], [3, "3 days"], [7, "7 days"], [14, "14 days"]], length, (n) => set(() => { length = n; })())),
+      area.days ? h("div", { class: "scroller" }, h("div", { class: { 3: "", 14: "wide fortnight" }[length] ?? "wide" }, length === 1 ? forecastHours(area) : forecastDays(area)))
         : h("p", null, "The forecast isn't available."));
   }
 
@@ -282,15 +295,27 @@
       draw();
     };
     const group = (title, areas) => [title && h("h2", { class: "group" }, title), h("div", { class: "small-tiles" }, [...areas].sort(byDrive).map(smallTile))];
-    redraw($("ski-tiles"),
-      h("div", { class: "top-tiles" }, bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())),
-      detailTiles(area),
-      h("fieldset", { class: "checks" }, h("legend", null, "Show on tiles"), Object.entries(FACTS).map(([key, [label]]) =>
-        h("label", null, h("input", { type: "checkbox", "data-key": `fact-${key}`, checked: shown.includes(key), onchange: flip(key) }), label))),
+    redraw($("tile-facts"), h("fieldset", { class: "checks" }, h("legend", null, "Show on small tiles"), Object.entries(FACTS).map(([key, [label]]) =>
+      h("label", null, h("input", { type: "checkbox", "data-key": `fact-${key}`, checked: shown.includes(key), onchange: flip(key) }), label))));
+    const root = $("ski-tiles");
+    const rows = () => [...root.querySelectorAll(".small-tiles")];
+    const before = rows().map((row) => ({ left: row.scrollLeft, top: row.getBoundingClientRect().top }));
+    const top = [bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())];
+    const small = [
       ...group(others().length || state.chosen.length && mine().some((a) => a.pass) ? "On your pass" : null, mine()).filter(Boolean),
-      ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : []));
+      ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : [])];
+    redraw(root, ...(phone.matches
+      ? [top[0], ...small, ...top.slice(1), detailTiles(area)]
+      : [h("div", { class: "top-tiles" }, top), detailTiles(area), ...small]));
+    if (phone.matches) {
+      // Keep the rows where they were, so that the mountain just tapped stays under the finger.
+      const after = rows();
+      after.forEach((row, i) => { row.scrollLeft = before[i]?.left ?? 0; });
+      if (before[0] && before[0].top < innerHeight && before.at(-1).top > 0) scrollBy(0, after[0].getBoundingClientRect().top - before[0].top);
+    }
     Photos.draw(state.selected);
   }
 
+  phone.addEventListener("change", Ski.draw);
   Ski.views.tiles = draw;
 })();

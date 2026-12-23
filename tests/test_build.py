@@ -200,6 +200,8 @@ Base Depth: 21
         self.assertEqual(reports.eldora(self.ELDORA.replace("Base Depth: 21", "Base Depth: "), dates), {"date": "2026-12-22", "last_24h_in": 1})
         self.assertEqual(reports.eldora(self.ELDORA, ["2026-12-25", "2026-12-24"]), {})
         self.assertEqual(reports.eldora("Down for maintenance", dates), {})
+        longer = self.ELDORA + "7 Day Total: 1 inches\nSeason Total: 24 inches\n"  # A week can't have less than its last two days.
+        self.assertEqual(reports.eldora(longer, dates), {"date": "2026-12-22", "base_in": 21, "last_24h_in": 1, "season_in": 24})
 
     def test_eldora_can_fail_or_be_switched_off(self):
         now = datetime(2026, 12, 22, 20, tzinfo=timezone.utc)
@@ -231,6 +233,30 @@ Base Depth: 21
         self.assertEqual(reports.count_open(shut, "wildcat"), {"trails_open": 1, "trails": 2})
         entry = {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0, "range_inches": "0-0"}}}
         self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
+
+    def test_open_runs_by_color(self):
+        def runs(key, *trails, lift="Open"):
+            trails = [{"Difficulty": name, "IsOpen": is_open} for name, is_open in trails]
+            return reports.count_open({"GroomingAreas": [{"Trails": trails}], "Lifts": [{"Status": lift}]}, key).get("open_runs")
+
+        mixed = [("Green", True), ("advanced_intermediate", True), ("DoubleBlack", True), ("Difficult", True), ("TerrainPark", True), ("Blue", False)]
+        self.assertEqual(runs("vail", *mixed), {"green": 1, "blue": 1, "black": 2, "other": 1})
+        self.assertEqual(runs("tremblant", ("Difficult", True)), {"green": 0, "blue": 1, "black": 0, "other": 0})
+        self.assertIsNone(runs("mammoth", *mixed))
+        self.assertIsNone(runs("alta", *mixed))  # Its trail count is wrong, so this would be too.
+        self.assertIsNone(runs("banff", (None, True)))
+        self.assertIsNone(runs("vail", ("Green", False), lift="Closed"))
+
+    def test_snow_totals_that_cannot_be_right_are_left_out(self):
+        def totals(day, two_days, week, season):
+            fallen = {"24hour_inches": day, "48hour_inches": two_days, "7day_inches": week, "season_total_inches": season}
+            found = reports.snow({"date": "2026-12-22", "data": {"snowfall": fallen}}, ["2026-12-22"])
+            return found.get("last_7d_in"), found.get("season_in")
+
+        self.assertEqual(totals(6, 6, 11, 77), (11, 77))
+        self.assertEqual(totals(10, 32, 0, 129), (None, 129))
+        self.assertEqual(totals(5, 5, 8, 0), (8, None))
+        self.assertEqual(totals(0, 0, 0, 0), (0, 0))
 
 
 class Stations(unittest.TestCase):
