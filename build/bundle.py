@@ -1,4 +1,4 @@
-"""Copy site/ to _site/ for publishing, with the scripts and styles inside index.html.
+"""Copy site/ to _site/ for publishing, with each page's scripts and styles inside it.
 
 Browsers keep each file for ten minutes, so after an update a visitor could get
 the new page with an old script, and the page would break. One file can't be
@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def bundle(site, version):
-    """index.html as one file. Its data requests end in ?v=version."""
-    page = (site / "index.html").read_text(encoding="utf-8")
+def bundle(site, version, name="index.html"):
+    """A page as one file. Its data requests end in ?v=version."""
+    page = (site / name).read_text(encoding="utf-8")
 
     def script(match):
         code = (site / match[1]).read_text(encoding="utf-8")
@@ -33,4 +33,5 @@ if __name__ == "__main__":
     target = ROOT / "_site"
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(ROOT / "site", target, ignore=shutil.ignore_patterns("*.js", "style.css"))
-    (target / "index.html").write_text(bundle(ROOT / "site", sys.argv[1]), encoding="utf-8")
+    for page in (ROOT / "site").glob("*.html"):
+        (target / page.name).write_text(bundle(ROOT / "site", sys.argv[1], page.name), encoding="utf-8")
