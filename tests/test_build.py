@@ -3,6 +3,7 @@ import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
@@ -38,6 +39,57 @@ class Places(unittest.TestCase):
         self.assertEqual(set(areas), {r["name"] for r in RESORTS})
         for shares in areas.values():
             self.assertAlmostEqual(sum(shares.values()), 100, delta=2)
+
+
+class Regions(unittest.TestCase):
+    """Checks the files described in REGIONS.md."""
+
+    FIELDS = set(RESORTS[0]) | {"country", "state", "timezone"}
+    FILES = [f for f in sorted((ROOT / "site/data/regions").glob("*.json")) if not f.stem.endswith("-slopes")]
+
+    def test_mountains_are_complete(self):
+        for file in self.FILES:
+            for resort in json.loads(file.read_text(encoding="utf-8"))["resorts"]:
+                with self.subTest(file=file.name, resort=resort.get("name")):
+                    self.assertEqual(set(resort), self.FIELDS)
+                    self.assertIn(resort["country"], ("US", "CA"))
+                    self.assertRegex(resort["state"], "^[A-Z]{2}$")
+                    ZoneInfo(resort["timezone"])
+                    self.assertLess(resort["base_ft"], resort["top_ft"])
+                    for lat, lon in ((resort["lat"], resort["lon"]), resort["door"]):
+                        self.assertTrue(31 < lat < 65 and -153 < lon < -52)
+                    self.assertLess(abs(resort["lat"] - resort["door"][0]) + abs(resort["lon"] - resort["door"][1]), 0.5)
+                    self.assertTrue(resort["status_url"].startswith("https://"))
+                    if resort["station"]:
+                        self.assertEqual(set(resort["station"]), {"id", "name", "elevation_ft", "miles_away"})
+
+    def test_names_are_used_once(self):
+        names = [r["name"] for r in RESORTS]
+        for file in self.FILES:
+            names += [r["name"] for r in json.loads(file.read_text(encoding="utf-8"))["resorts"]]
+        self.assertEqual(sorted(names), sorted(set(names)))
+
+    def test_passes(self):
+        known = {p["id"] for p in PLACES["passes"]}
+        for file in self.FILES:
+            region = json.loads(file.read_text(encoding="utf-8"))
+            names = {r["name"] for r in region["resorts"]}
+            for a_pass in region["passes"]:
+                with self.subTest(file=file.name, a_pass=a_pass["id"]):
+                    self.assertEqual(set(a_pass), {"id", "areas"} | (set() if a_pass["id"] in known else {"family", "name", "url"}))
+                    self.assertLessEqual(set(a_pass["areas"]), names)
+                    for area in a_pass["areas"].values():
+                        self.assertEqual(set(area), {"access", "blackouts"})
+                        for first, last in area["blackouts"]:
+                            self.assertLessEqual(date.fromisoformat(first), date.fromisoformat(last))
+
+    def test_slope_directions(self):
+        for file in self.FILES:
+            with self.subTest(file=file.name):
+                areas = json.loads(file.with_name(f"{file.stem}-slopes.json").read_text(encoding="utf-8"))["areas"]
+                self.assertLessEqual(set(areas), {r["name"] for r in json.loads(file.read_text(encoding="utf-8"))["resorts"]})
+                for shares in areas.values():
+                    self.assertAlmostEqual(sum(shares.values()), 100, delta=2)
 
 
 class Drives(unittest.TestCase):
