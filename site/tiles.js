@@ -88,6 +88,7 @@
     const first = recall("first", null) === area.name;
     const share = (open, all) => stat(open[0], all ? percent(report[open[1]], all) : "n/a", all && `${report[open[1]]} of ${all}`, all && report[open[1]] / all);
     return h("section", { class: "tile selected", "aria-label": "Selected mountain" },
+      Photos.inBigTile(area.name),
       h("div", null, h("h2", null, area.name), h("p", null, passText(area))),
       mountain(area),
       h("dl", { class: "stats" },
@@ -220,6 +221,7 @@
     const facts = Object.keys(FACTS).filter((key) => shown.includes(key) && (key !== "drive" || state.zip));
     return h("button", { class: "tile small", "data-key": `tile-${area.name}`, "aria-pressed": String(area.name === state.selected),
       onclick: () => select(area.name) },
+    Photos.inSmallTile(area.name),
     h("span", { class: "small-head" }, h("span", { class: "name" }, area.name),
       area.families.map((family) => h("span", { class: `badge ${family.toLowerCase()}` }, family)), icon(day?.code)),
     blackedOut(area, days()[0]) && h("span", { class: "blackout" }, `Blackout ${dayName(days()[0]).replace("Today", "today")}`),
@@ -244,6 +246,7 @@
         h("label", null, h("input", { type: "checkbox", "data-key": `fact-${key}`, checked: shown.includes(key), onchange: flip(key) }), label))),
       ...group(state.chosen.length ? "On your pass" : null, mine()).filter(Boolean),
       ...(others().length && showsOthers() ? group("Other Colorado mountains", others()) : []));
+    Photos.draw(state.selected);
   }
 
   Ski.views.tiles = draw;

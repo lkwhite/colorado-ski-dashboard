@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="backdrop" aria-hidden="true"></div>
 <section id="setup" aria-labelledby="setup-title" hidden>
   <form id="setup-form">
     <h1 id="setup-title" tabindex="-1">Colorado skiing, sorted for you</h1>
@@ -25,6 +26,7 @@
       <button type="button" id="setup-cancel" hidden>Cancel</button>
     </div>
   </form>
+  <p class="setup-credit">Photo, cropped: <a href="https://commons.wikimedia.org/wiki/File:Adventure_Awaits!_(4584589043).jpg">Adventure Awaits! (4584589043)</a> by Zach Dischner, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.</p>
 </section>
 <main id="dashboard" hidden>
   <header class="ski-header">
@@ -41,6 +43,7 @@
     <div id="ski-tabs" class="choices" role="group" aria-label="View">
       <button data-tab="tiles">Tiles</button><button data-tab="week">Week grid</button><button data-tab="tableview">Table</button>
     </div>
+    <div id="photo-controls"></div>
   </header>
   <p id="ski-status" role="status">Loading ski conditions…</p>
   <div id="ski" hidden>
@@ -65,6 +68,7 @@
       <a href="https://github.com/dhimmel/openskistats">OpenSkiStats</a> and <a href="https://openskimap.org/">OpenSkiMap</a> (ODbL),
       from map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
       (<a href="https://www.openstreetmap.org/fixthemap">fix the map</a>).</p>
+    <div id="photo-credits"></div>
     <p>An unofficial page, not connected with any resort or pass. Check with the resort before you go:
       hours, parking, access and blackout dates for <span id="ski-season"></span> were copied by hand and can change.</p>
   </footer>
@@ -72,6 +76,7 @@
 <script src="core.js"></script>
 <script src="data.js"></script>
 <script src="ski.js"></script>
+<script src="photos.js"></script>
 <script src="tiles.js"></script>
 <script src="map.js"></script>
 <script src="week.js"></script>

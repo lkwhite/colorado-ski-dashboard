@@ -58,6 +58,9 @@ jobs:
         continue-on-error: true
         run: python build/snow.py
 
+      - name: Show what was fetched
+        run: python build/summary.py
+
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
