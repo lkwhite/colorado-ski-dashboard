@@ -75,6 +75,22 @@
     "Taos Ski Valley": {
      "access": "7 days",
      "blackouts": []
+    },
+    "Snowy Range": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Tamarack": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
     }
    }
   },
@@ -740,6 +756,62 @@
    "lift_hours": null,
    "parking": null,
    "report_key": "taos"
+  },
+  {
+   "name": "Snowy Range",
+   "country": "US",
+   "state": "WY",
+   "timezone": "America/Denver",
+   "lat": 41.338,
+   "lon": -106.18,
+   "base_ft": 8798,
+   "top_ft": 9663,
+   "door": [41.345, -106.175],
+   "station": {
+    "id": "367:WY:SNTL",
+    "name": "Brooklyn Lake",
+    "elevation_ft": 10250,
+    "miles_away": 3
+   },
+   "roads": [],
+   "status_url": "https://snowyrangeski.com/lifts-and-trails-report/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://snowyrangeski.com/hours-and-directions/",
+    "note": "The Sundance lift closes at 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Tamarack",
+   "country": "US",
+   "state": "ID",
+   "timezone": "America/Denver",
+   "lat": 44.683,
+   "lon": -116.144,
+   "base_ft": 4900,
+   "top_ft": 7700,
+   "door": [44.67, -116.123],
+   "station": {
+    "id": "782:ID:SNTL",
+    "name": "Puhi Flat",
+    "elevation_ft": 6240,
+    "miles_away": 8
+   },
+   "roads": [],
+   "status_url": "https://tamarackidaho.com/the-mountain/snow-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://tamarackidaho.com/the-mountain/snow-report",
+    "note": "Some lifts close at 2:30 or 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
   }
  ]
 }
