@@ -70,6 +70,36 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .scroller { overflow-x: auto; }
 .blackout { color: var(--warn); font-size: .875rem; font-weight: 600; }
 
+/* The page of past pass prices */
+.passes { max-width: 1080px; }
+.ski-header > a { min-height: 40px; line-height: 40px; }
+.passes .ski-header > a { margin-left: auto; }
+#pass-status:empty { display: none; }
+#pass-history:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#pass-history > .tile:first-child { grid-column: 1 / -1; }
+#pass-history th:nth-child(2) { text-align: right; }
+#pass-history td:nth-child(2) { text-align: right; }
+#pass-history th, #pass-history td { padding: 8px; vertical-align: top; }
+#pass-history .column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.column .tile:last-child { flex: 1; }
+.timeline { min-height: 340px; }
+.timeline text { fill: var(--ink); font-size: 14px; }
+.timeline .price { font-weight: 600; }
+.timeline .quiet { fill: var(--muted); }
+.timeline .grid { stroke: var(--line); }
+.timeline path { fill: none; stroke: var(--route); stroke-width: 2; }
+.timeline .season-0 path { stroke: var(--snow); stroke-width: 4; }
+.timeline .season-2 path { stroke-dasharray: 4 4; }
+.changes { display: grid; gap: 14px; }
+.passes footer summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; }
+@media (max-width: 760px) {
+  #pass-history:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .passes .tile { padding: 16px; }
+  .passes .ski-header > a { margin-left: 0; }
+  #pass-history th, #pass-history td { padding: 8px 5px; }
+  #pass-picker .choices button { padding: 0 10px; }
+}
+
 /* Tiles */
 .tile { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 20px; border-radius: 14px; background: var(--card); }
 .tile h2, .tile h3 { margin: 0; }
@@ -234,33 +264,3 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .selected a { color: #9fd0f5; }
 .map .map-area svg { overflow: hidden; }
 .ski-header select { max-width: 100%; min-height: 40px; border-radius: 10px; font-weight: 500; }
-
-/* The page of past pass prices */
-.passes { max-width: 1080px; }
-.ski-header > a { min-height: 40px; line-height: 40px; }
-.passes .ski-header > a { margin-left: auto; }
-#pass-status:empty { display: none; }
-#pass-history:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-#pass-history > .tile:first-child { grid-column: 1 / -1; }
-#pass-history th:nth-child(2) { text-align: right; }
-#pass-history td:nth-child(2) { text-align: right; }
-#pass-history th, #pass-history td { padding: 8px; vertical-align: top; }
-#pass-history .column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.column .tile:last-child { flex: 1; }
-.timeline { min-height: 340px; }
-.timeline text { fill: var(--ink); font-size: 14px; }
-.timeline .price { font-weight: 600; }
-.timeline .quiet { fill: var(--muted); }
-.timeline .grid { stroke: var(--line); }
-.timeline path { fill: none; stroke: var(--route); stroke-width: 2; }
-.timeline .season-0 path { stroke: var(--snow); stroke-width: 4; }
-.timeline .season-2 path { stroke-dasharray: 4 4; }
-.changes { display: grid; gap: 14px; }
-.passes footer summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; }
-@media (max-width: 760px) {
-  #pass-history:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
-  .passes .tile { padding: 16px; }
-  .passes .ski-header > a { margin-left: 0; }
-  #pass-history th, #pass-history td { padding: 8px 5px; }
-  #pass-picker .choices button { padding: 0 10px; }
-}
