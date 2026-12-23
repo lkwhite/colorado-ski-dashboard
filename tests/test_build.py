@@ -93,6 +93,25 @@ class Regions(unittest.TestCase):
                     self.assertAlmostEqual(sum(shares.values()), 100, delta=2)
 
 
+class Tickets(unittest.TestCase):
+    def test_every_mountain_has_a_ticket_page_and_rules_name_real_ones(self):
+        tickets = json.loads((ROOT / "site/data/tickets.json").read_text(encoding="utf-8"))
+        names = {r["name"] for r in load_resorts()}
+        self.assertEqual(set(tickets["mountains"]), names)
+        for name, mountain in tickets["mountains"].items():
+            with self.subTest(name):
+                self.assertEqual(set(mountain), {"url", "part_day"})
+                self.assertTrue(mountain["url"].startswith("https://"))
+                self.assertNotIn("$", mountain["part_day"] or "")
+        known = {p["id"] for p in PLACES["passes"]}
+        date.fromisoformat(tickets["checked"])
+        for buddy in tickets["buddy"]:
+            self.assertLessEqual(set(buddy["passes"]), known)
+            self.assertLessEqual(set(buddy["exceptions"]), names)
+            for limits in buddy["exceptions"].values():
+                self.assertLessEqual(set(limits), {"none", "full", "window", "unlisted"})
+
+
 class Drives(unittest.TestCase):
     DENVER = (39.75, -105.00)
 

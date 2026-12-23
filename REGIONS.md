@@ -2,7 +2,8 @@
 
 Each region is two files, so that regions can be added without touching each other.
 Colorado is in `site/data/resorts.json` and `slopes.json`. `site/data/regions.json`
-lists the regions on the page's menu. After adding one, run `build/places.py`.
+lists the regions on the page's menu. After adding one, run `build/places.py`
+and add its mountains to `site/data/tickets.json`.
 
 | Region | Files in `site/data/regions/` |
 | --- | --- |

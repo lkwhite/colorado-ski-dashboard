@@ -1,0 +1,300 @@
+{
+  "season": "2026-27",
+  "checked": "2026-12-23",
+  "buddy": [
+    {
+      "family": "Epic",
+      "name": "Epic Friend Ticket",
+      "passes": [],
+      "text": "Half off the window price, or a quarter off a child's ticket, through a friend whose Epic pass came with Friend Tickets. Your friend has to be there with the pass. Blackout dates don't matter.",
+      "url": "https://www.epicpass.com/benefits/friend-tickets.aspx",
+      "exceptions": {
+        "Telluride": [
+          "none"
+        ],
+        "Fernie": [
+          "none"
+        ],
+        "Kicking Horse": [
+          "none"
+        ],
+        "Kimberley": [
+          "none"
+        ],
+        "Nakiska": [
+          "none"
+        ],
+        "Mont-Sainte-Anne": [
+          "none"
+        ],
+        "Stoneham": [
+          "none"
+        ]
+      }
+    },
+    {
+      "family": "Ikon",
+      "name": "Ikon Friends & Family ticket",
+      "passes": [
+        "ikon",
+        "ikon-base"
+      ],
+      "text": "A quarter off the window price, through a friend with the pass, who doesn't have to be there. An ordinary ticket bought online ahead can cost less.",
+      "url": "https://www.ikonpass.com/en/friends-and-family-discount/",
+      "exceptions": {
+        "Alta": [
+          "full",
+          "window"
+        ],
+        "Snowmass": [
+          "full"
+        ],
+        "Aspen Mountain": [
+          "full"
+        ],
+        "Aspen Highlands": [
+          "full"
+        ],
+        "Buttermilk": [
+          "full"
+        ],
+        "Jackson Hole": [
+          "full"
+        ],
+        "Snowbasin": [
+          "full"
+        ],
+        "Sun Valley (Bald Mountain)": [
+          "full"
+        ],
+        "Sun Valley (Dollar Mountain)": [
+          "full"
+        ],
+        "Sierra-at-Tahoe": [
+          "window"
+        ],
+        "Alyeska": [
+          "window"
+        ],
+        "Banff Sunshine": [
+          "window"
+        ],
+        "Lake Louise": [
+          "window"
+        ],
+        "Mt. Norquay": [
+          "window"
+        ],
+        "Revelstoke": [
+          "window"
+        ],
+        "RED Mountain": [
+          "window"
+        ],
+        "Sun Peaks": [
+          "window"
+        ],
+        "Camelback": [
+          "window"
+        ],
+        "Blue Mountain (PA)": [
+          "window"
+        ],
+        "Taos Ski Valley": [
+          "window"
+        ],
+        "SilverStar": [
+          "window"
+        ],
+        "Snowriver: Jackson Creek Summit": [
+          "window"
+        ],
+        "Snowriver: Black River Basin": [
+          "window"
+        ],
+        "Lutsen Mountains": [
+          "window"
+        ],
+        "Granite Peak": [
+          "window"
+        ],
+        "Grouse Mountain": [
+          "unlisted"
+        ],
+        "Cranmore": [
+          "unlisted"
+        ],
+        "Jiminy Peak": [
+          "unlisted"
+        ],
+        "Ski Butternut": [
+          "unlisted"
+        ],
+        "Caberfae Peaks": [
+          "unlisted"
+        ],
+        "Devil's Head": [
+          "unlisted"
+        ],
+        "Little Switzerland": [
+          "unlisted"
+        ],
+        "Nordic Mountain": [
+          "unlisted"
+        ],
+        "Crystal Ridge": [
+          "unlisted"
+        ],
+        "Buck Hill": [
+          "unlisted"
+        ],
+        "Giants Ridge": [
+          "unlisted"
+        ],
+        "Wild Mountain": [
+          "unlisted"
+        ],
+        "Snowy Range": [
+          "unlisted"
+        ],
+        "Tamarack": [
+          "unlisted"
+        ],
+        "Le Massif": [
+          "none"
+        ]
+      }
+    }
+  ],
+  "mountains": {
+    "Vail": {"url": "https://www.vail.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Beaver Creek": {"url": "https://www.beavercreek.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Breckenridge": {"url": "https://www.breckenridge.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Keystone": {"url": "https://www.keystoneresort.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Crested Butte": {"url": "https://www.skicb.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Telluride": {"url": "https://shop.tellurideskiresort.com/lift-ticket", "part_day": "Half day from 12:30 PM"},
+    "Winter Park": {"url": "https://www.winterparkresort.com/plan-your-trip/lift-tickets-ski-pass", "part_day": null},
+    "Copper Mountain": {"url": "https://www.coppercolorado.com/tickets-passes/lift-tickets/tickets/", "part_day": null},
+    "Arapahoe Basin": {"url": "https://www.arapahoebasin.com/tickets-and-passes/", "part_day": null},
+    "Eldora": {"url": "https://www.eldora.com/tickets-passes/tickets/", "part_day": null},
+    "Steamboat": {"url": "https://www.steamboat.com/plan-your-trip/lift-tickets-ski-pass", "part_day": "Early afternoon, late afternoon and night"},
+    "Snowmass": {"url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets", "part_day": null},
+    "Aspen Mountain": {"url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets", "part_day": null},
+    "Aspen Highlands": {"url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets", "part_day": null},
+    "Buttermilk": {"url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets", "part_day": null},
+    "Loveland": {"url": "https://skiloveland.com/lift-tickets/", "part_day": "Half day from 11:30 AM"},
+    "Echo Mountain": {"url": "https://echomntn.com/", "part_day": null},
+    "Granby Ranch": {"url": "https://granbyranch.com/tickets-passes/", "part_day": null},
+    "Howelsen Hill": {"url": "https://www.steamboatsprings.net/298/Lift-Tickets", "part_day": null},
+    "Ski Cooper": {"url": "https://www.skicooper.com/cooper-day-pass/", "part_day": null},
+    "Sunlight": {"url": "https://sunlightmtn.com/lift-tickets/", "part_day": null},
+    "Powderhorn": {"url": "https://www.powderhorn.com/tickets27/", "part_day": null},
+    "Monarch": {"url": "https://skimonarch.com/tickets/", "part_day": "Afternoon"},
+    "Wolf Creek": {"url": "https://wolfcreekski.com/tickets-passes/", "part_day": "Half day from 12:30 PM"},
+    "Purgatory": {"url": "https://www.purgatory.ski/mountain/lift-tickets/", "part_day": "None sold"},
+    "Silverton Mountain": {"url": "https://silvertonmountain.com/shop/lift-tickets/guided-day", "part_day": null},
+    "Park City": {"url": "https://www.parkcitymountain.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Deer Valley": {"url": "https://www.deervalley.com/plan-your-trip/tickets-and-passes/lift-tickets", "part_day": "Half day from 12:30 PM, sold that day at the resort"},
+    "Alta": {"url": "https://www.alta.com/tickets-and-passes", "part_day": null},
+    "Snowbird": {"url": "https://www.snowbird.com/tickets-passes/tickets/", "part_day": "Half day"},
+    "Solitude": {"url": "https://www.solitudemountain.com/plan-your-trip/snowboarding-ski-lift-tickets-passes", "part_day": "Half day from 12:30 PM, sold at the ticket window"},
+    "Brighton": {"url": "https://www.brightonresort.com/lift-tickets/winter-lift-tickets", "part_day": "Afternoon from noon, night from 4 PM"},
+    "Snowbasin": {"url": "https://www.snowbasin.com/tickets-passes/lift-tickets", "part_day": "Half day from noon, sold at the ticket window"},
+    "Jackson Hole": {"url": "https://www.jacksonhole.com/lift-tickets", "part_day": "Half day from noon"},
+    "Big Sky": {"url": "https://www.bigskyresort.com/winter-tickets/lift-ticket", "part_day": "Half day from 12:30 PM at some times of the season, sold in person"},
+    "Schweitzer": {"url": "https://www.schweitzer.com/plan-your-trip/tickets-and-passes", "part_day": "Afternoon from 12:30 PM Sunday to Thursday, twilight on Fridays and Saturdays"},
+    "Sun Valley (Bald Mountain)": {"url": "https://www.sunvalley.com/tickets-passes", "part_day": null},
+    "Sun Valley (Dollar Mountain)": {"url": "https://www.sunvalley.com/tickets-passes", "part_day": null},
+    "Taos Ski Valley": {"url": "https://www.skitaos.com/tickets", "part_day": null},
+    "Snowy Range": {"url": "https://snowyrangeski.com/lift-tickets/", "part_day": null},
+    "Tamarack": {"url": "https://tamarackidaho.com/activities/lift-tickets", "part_day": "Half day from 1 PM, sold at the resort"},
+    "Heavenly": {"url": "https://www.skiheavenly.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Northstar": {"url": "https://www.northstarcalifornia.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Kirkwood": {"url": "https://www.kirkwood.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Palisades Tahoe": {"url": "https://www.palisadestahoe.com/plan-your-visit/lift-tickets-season-pass", "part_day": "Afternoon from 1 PM"},
+    "Sierra-at-Tahoe": {"url": "https://sierraattahoe.com/lift-tickets/", "part_day": "Afternoon from 12:30 PM"},
+    "Mammoth Mountain": {"url": "https://www.mammothmountain.com/plan-your-trip/tickets/winter-lift-tickets", "part_day": "Afternoon from 12:30 PM, sold that day at the ticket window"},
+    "June Mountain": {"url": "https://www.junemountain.com/plan-your-trip/lift-tickets", "part_day": "Half day from 12:15 PM, sold that day at the ticket window"},
+    "Snow Summit": {"url": "https://www.bigbearmountainresort.com/ski-and-snowboard/lift-tickets", "part_day": "Night from 3 PM on select dates"},
+    "Bear Mountain": {"url": "https://www.bigbearmountainresort.com/ski-and-snowboard/lift-tickets", "part_day": null},
+    "Snow Valley": {"url": "https://www.bigbearmountainresort.com/ski-and-snowboard/lift-tickets", "part_day": "Night from 3 PM on select dates"},
+    "Stevens Pass": {"url": "https://www.stevenspass.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Crystal Mountain (WA)": {"url": "https://www.crystalmountainresort.com/plan-your-trip/tickets-and-passes/day-tickets/winter-lift-tickets", "part_day": "Afternoon from 1 PM"},
+    "Summit at Snoqualmie": {"url": "https://www.summitatsnoqualmie.com/tickets", "part_day": "Afternoon from 1 PM, night from 4 PM"},
+    "Mt. Bachelor": {"url": "https://www.mtbachelor.com/tickets-passes/lift-tickets/", "part_day": "Late arrival from noon"},
+    "Alyeska": {"url": "https://www.alyeskaresort.com/lift-tickets/", "part_day": "Half day from 2 PM, night from 4 PM"},
+    "Stowe": {"url": "https://www.stowe.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Okemo": {"url": "https://www.okemo.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Mount Snow": {"url": "https://www.mountsnow.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Hunter Mountain": {"url": "https://www.huntermtn.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Attitash": {"url": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Wildcat": {"url": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Mount Sunapee": {"url": "https://www.mountsunapee.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Crotched Mountain": {"url": "https://www.crotchedmtn.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Seven Springs": {"url": "https://www.7springs.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Hidden Valley (PA)": {"url": "https://www.hiddenvalleyresort.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Laurel Mountain": {"url": "https://www.laurelmountainski.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Liberty Mountain": {"url": "https://www.libertymountainresort.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Roundtop Mountain": {"url": "https://www.skiroundtop.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Whitetail": {"url": "https://www.skiwhitetail.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Jack Frost": {"url": "https://www.jfbb.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Big Boulder": {"url": "https://www.jfbb.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Afton Alps": {"url": "https://www.aftonalps.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Mt. Brighton": {"url": "https://www.mtbrighton.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Wilmot Mountain": {"url": "https://www.wilmotmountain.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Alpine Valley (OH)": {"url": "https://www.alpinevalleyohio.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Boston Mills": {"url": "https://www.bmbw.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Brandywine": {"url": "https://www.bmbw.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Mad River Mountain": {"url": "https://www.skimadriver.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Snow Creek": {"url": "https://www.skisnowcreek.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Hidden Valley (MO)": {"url": "https://www.hiddenvalleyski.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Paoli Peaks": {"url": "https://www.paolipeaks.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Killington": {"url": "https://killington.com/lift-tickets", "part_day": null},
+    "Pico": {"url": "https://www.picomountain.com/tickets-passes/winter-tickets/lift-ticket", "part_day": null},
+    "Stratton": {"url": "https://www.stratton.com/plan-your-trip/lift-tickets-season-pass", "part_day": null},
+    "Sugarbush": {"url": "https://www.sugarbush.com/plan-your-trip/lift-tickets", "part_day": null},
+    "Loon Mountain": {"url": "https://www.loonmtn.com/lift-tickets", "part_day": "Afternoon from noon, 1, 2 or 3 PM"},
+    "Sugarloaf": {"url": "https://www.sugarloaf.com/lift-tickets", "part_day": "Half day from noon"},
+    "Sunday River": {"url": "https://www.sundayriver.com/lift-tickets", "part_day": "Half day from noon, twilight from 3 PM on select dates"},
+    "Snowshoe": {"url": "https://www.snowshoemtn.com/plan-your-trip/lift-tickets-season-pass", "part_day": null},
+    "Blue Mountain (PA)": {"url": "https://skibluemt.com/winter-sports/skiing-snowboarding/purchase-lift-tickets", "part_day": "4 hours, morning or afternoon, and night from 4 PM"},
+    "Camelback": {"url": "https://www.camelbackresort.com/lift-tickets-and-passes", "part_day": "Twilight"},
+    "Boyne Mountain": {"url": "https://www.boynemountain.com/winter-lift-tickets/daily-lift-tickets", "part_day": null},
+    "The Highlands (MI)": {"url": "https://highlandsharborsprings.com/tickets", "part_day": "Night from 5 PM on select dates"},
+    "Snowriver: Jackson Creek Summit": {"url": "https://www.snowriver.com/plan-purchase/tickets-passes-1", "part_day": null},
+    "Snowriver: Black River Basin": {"url": "https://www.snowriver.com/plan-purchase/tickets-passes-1", "part_day": null},
+    "Granite Peak": {"url": "https://www.skigranitepeak.com/lift-tickets", "part_day": "Night from 4 PM"},
+    "Lutsen Mountains": {"url": "https://www.lutsen.com/plan-purchase/tickets-passes", "part_day": null},
+    "Cranmore": {"url": "https://cranmore.com/tickets", "part_day": "Any 4 hours, twilight from 2 PM on scheduled dates"},
+    "Jiminy Peak": {"url": "https://www.jiminypeak.com/skiing-riding/tickets-passes/lift-tickets/", "part_day": "Any 4 hours, twilight from 3 PM"},
+    "Ski Butternut": {"url": "https://skibutternut.com/tickets-passes/lift-tickets", "part_day": "Morning, or afternoon from 12:30 PM, on weekends and holidays"},
+    "Caberfae Peaks": {"url": "https://store.caberfaepeaks.com/tickets-calendar/caberfae-peaks-1-day-lift-tickets", "part_day": null},
+    "Devil's Head": {"url": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/", "part_day": "Night from 4 PM"},
+    "Little Switzerland": {"url": "https://www.littleswitz.com/tickets-passes/tickets", "part_day": "4 hours, night from 4 PM Monday to Thursday"},
+    "Nordic Mountain": {"url": "https://www.nordicmountain.com/tickets-passes/tickets", "part_day": "Night from 4:30 PM"},
+    "Crystal Ridge": {"url": "https://shop.crystalridge.com/lifttickets", "part_day": null},
+    "Buck Hill": {"url": "https://buckhill.com/skiing-snowboarding/rates/", "part_day": "Weekday mornings from 10 AM, late night from 7 PM, weekends from 3 PM"},
+    "Giants Ridge": {"url": "https://www.giantsridge.com/lift-tickets-season-passes/", "part_day": "Half day"},
+    "Wild Mountain": {"url": "https://wildmountain.com/ski-ride/lift-tickets", "part_day": null},
+    "Whistler Blackcomb": {"url": "https://www.whistlerblackcomb.com/plan-your-trip/lift-access/tickets.aspx", "part_day": null},
+    "Fernie": {"url": "https://skifernie.com/purchase/lift-tickets/", "part_day": null},
+    "Kicking Horse": {"url": "https://kickinghorseresort.com/tickets/", "part_day": "Half day from 1 PM"},
+    "Kimberley": {"url": "https://skikimberley.com/tickets/", "part_day": "Half day from 1 PM, sold at the resort"},
+    "Nakiska": {"url": "https://skinakiska.com/purchase/lift-tickets/", "part_day": null},
+    "Mont-Sainte-Anne": {"url": "https://mont-sainte-anne.com/en/alpine-skiing-rates-and-schedules/", "part_day": "Half day from 12:30 PM, night from 4 PM"},
+    "Stoneham": {"url": "https://ski-stoneham.com/en/rates-and-schedules/", "part_day": "Half day from 12:30 PM, and night"},
+    "Revelstoke": {"url": "https://www.revelstokemountainresort.com/tickets-passes/winter-tickets/", "part_day": "Afternoon from 1 PM"},
+    "Sun Peaks": {"url": "https://www.sunpeaksresort.com/ski-ride/tickets-passes/day-tickets", "part_day": "Half day from 11:45 AM, afternoon from 1:45 PM"},
+    "SilverStar": {"url": "https://www.skisilverstar.com/tickets-passes/winter-tickets/", "part_day": null},
+    "Panorama": {"url": "https://www.panoramaresort.com/planning/tickets-and-passes/lift-tickets", "part_day": "Afternoon; the page gives two start times"},
+    "RED Mountain": {"url": "https://www.redresort.com/day-tickets/", "part_day": "Half day from 11:45 AM, sold at the ticket window"},
+    "Cypress Mountain": {"url": "https://www.cypressmountain.com/downhill-tickets", "part_day": "Afternoon and night"},
+    "Grouse Mountain": {"url": "https://www.grousemountain.com/tickets-passes-winter", "part_day": "Night"},
+    "Banff Sunshine": {"url": "https://www.skibanff.com/tickets-passes/lift-tickets/lift-tickets", "part_day": "Afternoon from 12:30 PM"},
+    "Lake Louise": {"url": "https://www.skilouise.com/tickets-passes/winter-tickets/single-day-lift-tickets/", "part_day": "Half day from 1 PM"},
+    "Mt. Norquay": {"url": "https://banffnorquay.com/lift-tickets/", "part_day": "Afternoon from 12:15 PM, night from 6 PM on select dates"},
+    "Tremblant": {"url": "https://www.tremblant.ca/plan/tickets-and-passes/winter-lift-tickets", "part_day": "Half day from noon"},
+    "Le Massif": {"url": "https://www.lemassif.com/en/tickets-passes/winter/lift-tickets", "part_day": "Half day from noon"},
+    "Blue Mountain (ON)": {"url": "https://bluemountain.ca/plan-your-trip/day-tickets/winter-lift-tickets", "part_day": "Night from 3:30 PM"}
+  }
+}

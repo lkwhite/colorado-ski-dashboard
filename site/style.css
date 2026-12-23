@@ -28,7 +28,7 @@ form { display: flex; flex-wrap: wrap; gap: 8px; }
 input, button, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; }
 button { cursor: pointer; }
 button:hover { border-color: var(--muted); }
-:is(button, input, select, a):focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
+:is(button, input, select, a, summary):focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
 #ski-status:empty { display: none; }
 #ski-status { margin-top: 20px; }
 dl { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }
@@ -97,6 +97,9 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .selected .line { fill: none; stroke: #9fd0f5; stroke-width: 2; stroke-linejoin: round; }
 .selected .end { fill: #ffffff; }
 .selected .ends { display: flex; justify-content: space-between; gap: 12px; }
+.selected summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.selected details strong { color: #ffffff; }
+.selected details p { margin: 0 0 10px; }
 .selected > button { margin-top: auto; min-height: 44px; border-color: #6d879e; background: none; text-align: left; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
 .stats .big { font-size: 1.875rem; }
