@@ -107,6 +107,8 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .forecast .scroller { flex: 1; display: flex; }
 .forecast .scroller > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .forecast .scroller > .wide { min-width: 470px; }
+/* Keeps the note readable on a phone while the days scroll sideways. */
+.forecast .wide > .muted { position: sticky; left: 0; max-width: calc(100vw - 68px); }
 .columns { flex: 1; display: grid; gap: 4px; }
 .columns > * { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 12px 2px; border: 0; border-radius: 10px; background: var(--inset); text-align: center; }
 .columns button:hover { box-shadow: inset 0 0 0 2px var(--line); }
@@ -199,10 +201,22 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 #photo-credits li { display: inline; }
 #photo-credits li + li::before { content: "; "; }
 .backdrop-photo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.photo-page :is(.ski-header, .checks, .group, .filters, #ski-status, footer) { padding: 12px 20px; border: 0; border-radius: 14px; background: var(--card); }
-/* A strip of the page where nothing covers the photo. */
-.photo-page .ski-header { margin-bottom: clamp(120px, 26vh, 280px); }
-.photo-page .ski-header .choices, .photo-page #photo-controls .choices { background: var(--bg); }
+/* The full-page look: see-through panels over the photo. Their text is darker
+   than usual (lighter in dark mode), to stay readable over any part of it. */
+.photo-page { --glass: rgb(255 255 255 / .6); --glass-navy: rgb(18 38 58 / .69); --inset: rgb(255 255 255 / .34); --line: rgb(18 38 58 / .22);
+  --ink: #0b1a29; --muted: #1d2f3e; --link: #0d437a; --warn: #7d2903; --route: #4b647a; --snow: #1f6db0; }
+.photo-page :is(.ski-header, .checks, .group, .filters, #ski-status, footer) { padding: 12px 20px; border: 0; border-radius: 14px; }
+.photo-page :is(.ski-header, .checks, .group, .filters, #ski-status, footer, .tile, #ski-week, .scroll, .now, #ski-tableview details) { background: var(--glass); backdrop-filter: blur(7px) saturate(1.3); }
+.photo-page .tile.selected { --muted: #e3ecf4; --glass: var(--glass-navy); }
+.photo-page :is(.selected .meter, .selected .below) { background: rgb(255 255 255 / .25); }
+.photo-page .selected .area { fill: rgb(159 208 245 / .25); }
+.photo-page .choices, .photo-page .ski-header .choices, .photo-page #photo-controls .choices, .photo-page .ski-header > button { background: rgb(255 255 255 / .4); }
+.photo-page :is(#ski-tiles, .top-tiles, .detail-tiles, .small-tiles) { gap: 22px; }
+.photo-page .ski-header { margin-bottom: 22px; }
+.photo-page #ski-tableview > p { padding: 8px 14px; border-radius: 10px; background: var(--glass); backdrop-filter: blur(7px); }
+@media (min-width: 1180px) {
+  .photo-page :is(#ski-week .week th:first-child, .columns > .names) { background: none; }
+}
 .tile.selected:has(.tile-photo) { position: relative; isolation: isolate; overflow: hidden; padding-top: 130px; }
 .tile-photo { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 300px; object-fit: cover; mask-image: linear-gradient(#000 35%, transparent); }
 .tile.selected:has(.tile-photo)::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 300px; background: linear-gradient(transparent 60px, #12263ad9 130px, #12263a 280px); }
@@ -210,6 +224,10 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .strip-photo { display: block; width: calc(100% + 40px); height: 104px; margin: -20px -20px 4px; object-fit: cover; }
 @media (prefers-color-scheme: dark) {
   .backdrop-photo, .strip-photo { filter: brightness(.7); }
+  .backdrop-photo { filter: brightness(.55); }
+  .photo-page { --glass: rgb(16 32 47 / .6); --inset: rgb(255 255 255 / .07); --line: rgb(255 255 255 / .22);
+    --ink: #f4f8fb; --muted: #d3dfe9; --link: #a9d8fa; --warn: #ffc3a3; --route: #a9bfce; --snow: #6cb9f0; }
+  .photo-page .choices, .photo-page .ski-header .choices, .photo-page #photo-controls .choices, .photo-page .ski-header > button { background: rgb(0 0 0 / .25); }
 }
 
 @media (max-width: 1320px) {
@@ -254,4 +272,3 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .selected a { color: #9fd0f5; }
 .map .map-area svg { overflow: hidden; }
 .photo-page #ski-tiles > .group { width: max-content; max-width: 100%; margin: 12px 0 0; }
-.photo-page .ski-header > button { background: var(--bg); }
