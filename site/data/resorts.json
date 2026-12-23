@@ -1,0 +1,1045 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-22",
+ "passes": [
+  {
+   "id": "epic",
+   "family": "Epic",
+   "name": "Epic Pass",
+   "url": "https://www.epicpass.com/info/telluride-faqs.aspx",
+   "areas": {
+    "Vail": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Beaver Creek": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Breckenridge": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Keystone": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Crested Butte": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Telluride": {
+     "access": "7 days",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "epic-local",
+   "family": "Epic",
+   "name": "Epic Local Pass",
+   "url": "https://www.epicpass.com/info/peak-restricted-dates.aspx",
+   "areas": {
+    "Vail": {
+     "access": "10 days, shared",
+     "blackouts": [
+      ["2026-11-27", "2026-11-28"],
+      ["2026-12-26", "2026-12-31"],
+      ["2027-01-16", "2027-01-16"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Beaver Creek": {
+     "access": "10 days, shared",
+     "blackouts": [
+      ["2026-11-27", "2026-11-28"],
+      ["2026-12-26", "2026-12-31"],
+      ["2027-01-16", "2027-01-16"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Breckenridge": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Keystone": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Crested Butte": {
+     "access": "Unlimited",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "ikon",
+   "family": "Ikon",
+   "name": "Ikon Pass",
+   "url": "https://www.ikonpass.com/en/access-details",
+   "areas": {
+    "Winter Park": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Copper Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Arapahoe Basin": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Eldora": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Steamboat": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Snowmass": {
+     "access": "7 days, shared across the four Aspen mountains",
+     "blackouts": []
+    },
+    "Aspen Mountain": {
+     "access": "7 days, shared across the four Aspen mountains",
+     "blackouts": []
+    },
+    "Aspen Highlands": {
+     "access": "7 days, shared across the four Aspen mountains",
+     "blackouts": []
+    },
+    "Buttermilk": {
+     "access": "7 days, shared across the four Aspen mountains",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "ikon-base",
+   "family": "Ikon",
+   "name": "Ikon Base Pass",
+   "url": "https://www.ikonpass.com/en/access-details",
+   "areas": {
+    "Winter Park": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Copper Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Arapahoe Basin": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Eldora": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Steamboat": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowmass": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-session",
+   "family": "Ikon",
+   "name": "Ikon Session Pass",
+   "url": "https://www.ikonpass.com/en/access-details",
+   "areas": {
+    "Winter Park": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Copper Mountain": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Arapahoe Basin": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Eldora": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Steamboat": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  }
+ ],
+ "resorts": [
+  {
+   "name": "Vail",
+   "lat": 39.62,
+   "lon": -106.37,
+   "base_ft": 8120,
+   "top_ft": 11570,
+   "door": [39.64, -106.374],
+   "station": {
+    "id": "842:CO:SNTL",
+    "name": "Vail Mountain",
+    "elevation_ft": 10290,
+    "miles_away": 1
+   },
+   "roads": [
+    "I-70"
+   ],
+   "status_url": "https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "08:30",
+    "close": "15:30",
+    "url": "https://www.vail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.vail.com/travel-guide/where-to-park-at-vail.aspx",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Vail Village and Lionshead garages",
+      "cost": "$10 an hour, up to $30, or $50 on peak days",
+      "note": "Free if you arrive after 3 PM"
+     },
+     {
+      "name": "North Frontage Road lots",
+      "cost": "Free",
+      "note": "Ride the free town bus"
+     }
+    ]
+   },
+   "report_key": "vail"
+  },
+  {
+   "name": "Beaver Creek",
+   "lat": 39.59,
+   "lon": -106.52,
+   "base_ft": 8100,
+   "top_ft": 11440,
+   "door": [39.604, -106.517],
+   "station": {
+    "id": "1040:CO:SNTL",
+    "name": "McCoy Park",
+    "elevation_ft": 9500,
+    "miles_away": 2
+   },
+   "roads": [
+    "I-70"
+   ],
+   "status_url": "https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "08:30",
+    "close": "16:00",
+    "url": "https://www.beavercreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here.aspx",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Elk and Bear lots",
+      "cost": "$13, or free after 1 PM",
+      "note": "Free shuttle to the village"
+     },
+     {
+      "name": "Ford Hall and Villa Montane garages",
+      "cost": "Paid by the hour",
+      "note": "In the village; the resort's page gives no price"
+     }
+    ]
+   },
+   "report_key": "beavercreek"
+  },
+  {
+   "name": "Breckenridge",
+   "lat": 39.48,
+   "lon": -106.08,
+   "base_ft": 9600,
+   "top_ft": 12998,
+   "door": [39.481, -106.067],
+   "station": {
+    "id": "415:CO:SNTL",
+    "name": "Copper Mountain",
+    "elevation_ft": 10500,
+    "miles_away": 5
+   },
+   "roads": ["I-70", "CO 9"],
+   "status_url": "https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "08:30",
+    "close": "16:00",
+    "url": "https://www.breckenridge.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "The gondola from town runs 8 AM to 5 PM, with the last ride up at 4:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.breckpark.com/skier-parking",
+    "note": "The page still shows last season's prices, so none are listed here. North Gondola, Beaver Run and Stables can be reserved.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Free Skier Shuttle Lot, McCain Drive",
+      "cost": "Free",
+      "note": "6 AM to 11 PM, free bus"
+     },
+     {
+      "name": "North and South Gondola lots",
+      "cost": "Paid",
+      "note": "In town, by the gondola"
+     },
+     {
+      "name": "Beaver Run and Stables lots",
+      "cost": "Paid",
+      "note": "By Peak 9 and Peak 8"
+     }
+    ]
+   },
+   "report_key": "breckenridge"
+  },
+  {
+   "name": "Keystone",
+   "lat": 39.59,
+   "lon": -105.94,
+   "base_ft": 9280,
+   "top_ft": 12408,
+   "door": [39.605, -105.954],
+   "station": {
+    "id": "505:CO:SNTL",
+    "name": "Grizzly Peak",
+    "elevation_ft": 11110,
+    "miles_away": 5
+   },
+   "roads": ["I-70", "US 6"],
+   "status_url": "https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "08:30",
+    "close": "16:00",
+    "url": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Night skiing isn't included: this season's dates weren't confirmed.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "River Run Gondola Lot",
+      "cost": "Free",
+      "note": "Often full by 10 AM on weekends and holidays"
+     },
+     {
+      "name": "Mountain House lots D and E",
+      "cost": "Free",
+      "note": ""
+     },
+     {
+      "name": "North Shuttle Lot",
+      "cost": "Free",
+      "note": "Free shuttle to both base areas"
+     },
+     {
+      "name": "Mountain House West, lot A",
+      "cost": "$16, or $27 Friday to Sunday and peak days",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "keystone"
+  },
+  {
+   "name": "Crested Butte",
+   "lat": 38.89,
+   "lon": -106.95,
+   "base_ft": 9115,
+   "top_ft": 12170,
+   "door": [38.899, -106.966],
+   "station": {
+    "id": "380:CO:SNTL",
+    "name": "Butte",
+    "elevation_ft": 10190,
+    "miles_away": 0
+   },
+   "roads": [
+    "US 285",
+    "US 50",
+    "CO 135"
+   ],
+   "status_url": "https://www.skicb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.skicb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.parkcrestedbutte.com/crestedbuttemountainresort",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main Lot",
+      "cost": "$20, or $30 Friday to Sunday and holidays",
+      "note": "7 AM to 3 PM, November 23 to April 7"
+     },
+     {
+      "name": "Snowmass and Matterhorn lots",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "crestedbutte"
+  },
+  {
+   "name": "Telluride",
+   "lat": 37.92,
+   "lon": -107.83,
+   "base_ft": 8725,
+   "top_ft": 13150,
+   "door": [37.937, -107.847],
+   "station": {
+    "id": "538:CO:SNTL",
+    "name": "Idarado",
+    "elevation_ft": 9800,
+    "miles_away": 8
+   },
+   "roads": [
+    "US 285",
+    "US 50",
+    "US 550",
+    "CO 145"
+   ],
+   "status_url": "https://tellurideskiresort.com/ski/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://tellurideskiresort.com/ski/",
+    "note": "The free gondola between town and Mountain Village runs 6:30 AM to midnight.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://tellurideskiresort.com/ski/",
+    "note": "The page gives no prices.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Carhenge lot",
+      "cost": "Free",
+      "note": "In town, at the base of Lift 7"
+     },
+     {
+      "name": "Gondola Parking Garage",
+      "cost": "Paid",
+      "note": "Mountain Village"
+     },
+     {
+      "name": "Meadows Lot",
+      "cost": "Paid",
+      "note": "Mountain Village"
+     },
+     {
+      "name": "Heritage Parking Garage",
+      "cost": "Paid",
+      "note": "Mountain Village"
+     }
+    ]
+   },
+   "report_key": "telluride"
+  },
+  {
+   "name": "Winter Park",
+   "lat": 39.87,
+   "lon": -105.77,
+   "base_ft": 9000,
+   "top_ft": 12060,
+   "door": [39.887, -105.763],
+   "station": {
+    "id": "335:CO:SNTL",
+    "name": "Berthoud Summit",
+    "elevation_ft": 11300,
+    "miles_away": 5
+   },
+   "roads": ["I-70", "US 40"],
+   "status_url": "https://www.winterparkresort.com/the-mountain/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:00",
+    "url": "https://www.winterparkresort.com/the-mountain/hours-of-operation",
+    "note": "These hours run through April 4.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.winterparkresort.com/plan-your-trip/getting-here/drive-to-wp",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "North Bench, G Lot, Old Town and Mary Jane lots",
+      "cost": "Free",
+      "note": "Walk from North Bench; free shuttles from the others, weekends and holidays only from Old Town"
+     },
+     {
+      "name": "Vintage Lot",
+      "cost": "$10, or $35 weekends and holidays",
+      "note": "Free cabriolet to the Village"
+     },
+     {
+      "name": "Village garage",
+      "cost": "$40, or $50 weekends",
+      "note": "$25 from noon, free after 3 PM"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Copper Mountain",
+   "lat": 39.49,
+   "lon": -106.16,
+   "base_ft": 9712,
+   "top_ft": 12441,
+   "door": [39.502, -106.151],
+   "station": {
+    "id": "415:CO:SNTL",
+    "name": "Copper Mountain",
+    "elevation_ft": 10550,
+    "miles_away": 1
+   },
+   "roads": [
+    "I-70"
+   ],
+   "status_url": "https://www.coppercolorado.com/the-mountain/trail-lift-info/lift-hours/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.coppercolorado.com/the-mountain/trail-lift-info/lift-hours/",
+    "note": "Upper lifts close between 2:30 and 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.coppercolorado.com/copper-cup/plan-your-visit/parking-shuttles/",
+    "note": "The page gives no prices for the paid lots.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Alpine and Far East lots",
+      "cost": "Free",
+      "note": "Free shuttles; overnight costs $20 at Alpine"
+     },
+     {
+      "name": "Ten Mile, Chapel and Beeler lots",
+      "cost": "Paid",
+      "note": "Center Village"
+     }
+    ]
+   },
+   "report_key": "copper"
+  },
+  {
+   "name": "Arapahoe Basin",
+   "lat": 39.63,
+   "lon": -105.87,
+   "base_ft": 10520,
+   "top_ft": 13050,
+   "door": [39.642, -105.872],
+   "station": {
+    "id": "505:CO:SNTL",
+    "name": "Grizzly Peak",
+    "elevation_ft": 11100,
+    "miles_away": 1
+   },
+   "roads": ["I-70", "US 6"],
+   "status_url": "https://www.arapahoebasin.com/operating-hours-/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://www.arapahoebasin.com/operating-hours-/",
+    "note": "Some lifts close at 3:15 or 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.arapahoebasin.com/parking/",
+    "note": "Cars with four or more people park free on weekends, but still need a reservation.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Early Riser, High Noon and Last Chance lots",
+      "cost": "Free on weekdays",
+      "note": "Reservation needed Saturdays and Sundays, January 2 to May 2"
+     },
+     {
+      "name": "Drop-Off Lot",
+      "cost": "$40",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "abasin"
+  },
+  {
+   "name": "Eldora",
+   "lat": 39.94,
+   "lon": -105.59,
+   "base_ft": 9200,
+   "top_ft": 10600,
+   "door": [39.937, -105.583],
+   "station": {
+    "id": "564:CO:SNTL",
+    "name": "Lake Eldora",
+    "elevation_ft": 9700,
+    "miles_away": 0
+   },
+   "roads": [
+    "CO 119"
+   ],
+   "status_url": "https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://www.eldora.com/the-mountain/questions/hours-faq/",
+    "note": "The page doesn't say which season these hours are for.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.eldora.com/the-mountain/questions/getting-to-eldora/",
+    "note": "RTD's NB bus runs to the lifts from Boulder and Nederland.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lots, two or more people",
+      "cost": "Free",
+      "note": "The Elk Lot is kept for cars with three or more"
+     },
+     {
+      "name": "Main lots, driving alone",
+      "cost": "Fee on weekends, some holidays and big powder days",
+      "note": "The page gives no price"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Steamboat",
+   "lat": 40.46,
+   "lon": -106.78,
+   "base_ft": 6900,
+   "top_ft": 10568,
+   "door": [40.458, -106.805],
+   "station": {
+    "id": "457:CO:SNTL",
+    "name": "Dry Lake",
+    "elevation_ft": 8400,
+    "miles_away": 5
+   },
+   "roads": [
+    "I-70",
+    "CO 9",
+    "US 40"
+   ],
+   "status_url": "https://www.steamboat.com/",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.steamboat.com/winter-parking/faqs",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Meadows",
+      "cost": "Free Monday to Thursday",
+      "note": "Paid Friday to Sunday and holidays; free with three or more people, or after 1 PM. Free shuttle"
+     },
+     {
+      "name": "Upper Knoll",
+      "cost": "$15, or $20 Friday to Sunday",
+      "note": "Reserve by 10 PM the night before; free after 1 PM"
+     },
+     {
+      "name": "Steamboat Square Garage",
+      "cost": "$55, or $65 Friday to Sunday",
+      "note": "Closest to the lifts"
+     }
+    ]
+   },
+   "report_key": "steamboat"
+  },
+  {
+   "name": "Snowmass",
+   "lat": 39.17,
+   "lon": -106.96,
+   "base_ft": 8104,
+   "top_ft": 12510,
+   "door": [39.209, -106.949],
+   "station": {
+    "id": "737:CO:SNTL",
+    "name": "Schofield Pass",
+    "elevation_ft": 10700,
+    "miles_away": 12
+   },
+   "roads": ["I-70", "CO 82"],
+   "status_url": "https://www.aspensnowmass.com/four-mountains/snowmass/lift-status",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "15:30",
+    "url": "https://www.aspensnowmass.com/four-mountains/snowmass/lift-status",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.aspensnowmass.com/visit/getting-around",
+    "note": "The page still shows some of last season's dates, so no prices are listed here.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Brush Creek Lot",
+      "cost": "Free",
+      "note": "On Highway 82, free bus"
+     },
+     {
+      "name": "Town Park Station",
+      "cost": "Free",
+      "note": "Free shuttle"
+     },
+     {
+      "name": "Two Creeks Lot and Lot E",
+      "cost": "Paid",
+      "note": "Free at Two Creeks with four or more people"
+     },
+     {
+      "name": "Base Village Parking Garage",
+      "cost": "Paid by the hour",
+      "note": "First hour free, and free after 4 PM"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Aspen Mountain",
+   "lat": 39.175,
+   "lon": -106.82,
+   "base_ft": 7945,
+   "top_ft": 11212,
+   "door": [39.186, -106.818],
+   "station": {
+    "id": "1101:CO:SNTL",
+    "name": "Chapman Tunnel",
+    "elevation_ft": 10110,
+    "miles_away": 12
+   },
+   "roads": ["I-70", "CO 82"],
+   "status_url": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/lift-status",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "aspenmountain"
+  },
+  {
+   "name": "Aspen Highlands",
+   "lat": 39.16,
+   "lon": -106.862,
+   "base_ft": 8040,
+   "top_ft": 12392,
+   "door": [39.182, -106.856],
+   "station": {
+    "id": "1101:CO:SNTL",
+    "name": "Chapman Tunnel",
+    "elevation_ft": 10110,
+    "miles_away": 14
+   },
+   "roads": ["I-70", "CO 82"],
+   "status_url": "https://www.aspensnowmass.com/four-mountains/aspen-highlands",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "aspenhighlands"
+  },
+  {
+   "name": "Buttermilk",
+   "lat": 39.195,
+   "lon": -106.866,
+   "base_ft": 7870,
+   "top_ft": 9900,
+   "door": [39.206, -106.861],
+   "station": {
+    "id": "1101:CO:SNTL",
+    "name": "Chapman Tunnel",
+    "elevation_ft": 10110,
+    "miles_away": 13
+   },
+   "roads": ["I-70", "CO 82"],
+   "status_url": "https://www.aspensnowmass.com/four-mountains/buttermilk",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "buttermilk"
+  },
+  {
+   "name": "Loveland",
+   "lat": 39.68,
+   "lon": -105.905,
+   "base_ft": 10800,
+   "top_ft": 13010,
+   "door": [39.68, -105.898],
+   "station": {
+    "id": "602:CO:SNTL",
+    "name": "Loveland Basin",
+    "elevation_ft": 11400,
+    "miles_away": 0
+   },
+   "roads": [
+    "I-70"
+   ],
+   "status_url": "https://www.skiloveland.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Echo Mountain",
+   "lat": 39.685,
+   "lon": -105.52,
+   "base_ft": 10050,
+   "top_ft": 10650,
+   "door": [39.685, -105.519],
+   "station": {
+    "id": "936:CO:SNTL",
+    "name": "Echo Lake",
+    "elevation_ft": 10600,
+    "miles_away": 4
+   },
+   "roads": ["I-70", "CO 103"],
+   "status_url": "https://echomntn.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Granby Ranch",
+   "lat": 40.041,
+   "lon": -105.903,
+   "base_ft": 8202,
+   "top_ft": 9202,
+   "door": [40.047, -105.906],
+   "station": {
+    "id": "1187:CO:SNTL",
+    "name": "High Lonesome",
+    "elevation_ft": 10620,
+    "miles_away": 8
+   },
+   "roads": ["I-70", "US 40"],
+   "status_url": "https://granbyranch.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Howelsen Hill",
+   "lat": 40.482,
+   "lon": -106.839,
+   "base_ft": 6696,
+   "top_ft": 7136,
+   "door": [40.484, -106.838],
+   "station": {
+    "id": "457:CO:SNTL",
+    "name": "Dry Lake",
+    "elevation_ft": 8400,
+    "miles_away": 5
+   },
+   "roads": [
+    "I-70",
+    "CO 9",
+    "US 40"
+   ],
+   "status_url": "https://steamboatsprings.net/131/Howelsen-Hill-Ski-Area",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Ski Cooper",
+   "lat": 39.355,
+   "lon": -106.29,
+   "base_ft": 10500,
+   "top_ft": 11700,
+   "door": [39.361, -106.301],
+   "station": {
+    "id": "485:CO:SNTL",
+    "name": "Fremont Pass",
+    "elevation_ft": 11400,
+    "miles_away": 5
+   },
+   "roads": [
+    "I-70",
+    "CO 91",
+    "US 24"
+   ],
+   "status_url": "https://www.skicooper.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Sunlight",
+   "lat": 39.393,
+   "lon": -107.339,
+   "base_ft": 7885,
+   "top_ft": 9895,
+   "door": [39.4, -107.339],
+   "station": {
+    "id": "618:CO:SNTL",
+    "name": "McClure Pass",
+    "elevation_ft": 9500,
+    "miles_away": 18
+   },
+   "roads": [
+    "I-70"
+   ],
+   "status_url": "https://sunlightmtn.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Powderhorn",
+   "lat": 39.061,
+   "lon": -108.152,
+   "base_ft": 8200,
+   "top_ft": 9850,
+   "door": [39.069, -108.151],
+   "station": {
+    "id": "622:CO:SNTL",
+    "name": "Mesa Lakes",
+    "elevation_ft": 10000,
+    "miles_away": 5
+   },
+   "roads": ["I-70", "CO 65"],
+   "status_url": "https://www.powderhorn.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Monarch",
+   "lat": 38.511,
+   "lon": -106.338,
+   "base_ft": 10727,
+   "top_ft": 11952,
+   "door": [38.512, -106.332],
+   "station": {
+    "id": "701:CO:SNTL",
+    "name": "Porphyry Creek",
+    "elevation_ft": 10760,
+    "miles_away": 2
+   },
+   "roads": ["US 285", "US 50"],
+   "status_url": "https://skimonarch.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Wolf Creek",
+   "lat": 37.466,
+   "lon": -106.79,
+   "base_ft": 10300,
+   "top_ft": 11904,
+   "door": [37.473, -106.793],
+   "station": {
+    "id": "874:CO:SNTL",
+    "name": "Wolf Creek Summit",
+    "elevation_ft": 11000,
+    "miles_away": 1
+   },
+   "roads": ["US 285", "US 160"],
+   "status_url": "https://wolfcreekski.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Purgatory",
+   "lat": 37.627,
+   "lon": -107.835,
+   "base_ft": 8793,
+   "top_ft": 10822,
+   "door": [37.63, -107.814],
+   "station": {
+    "id": "387:CO:SNTL",
+    "name": "Cascade #2",
+    "elevation_ft": 8920,
+    "miles_away": 3
+   },
+   "roads": ["US 160", "US 550"],
+   "status_url": "https://www.purgatory.ski/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Silverton Mountain",
+   "lat": 37.88,
+   "lon": -107.66,
+   "base_ft": 10400,
+   "top_ft": 13487,
+   "door": [37.884, -107.666],
+   "station": {
+    "id": "713:CO:SNTL",
+    "name": "Red Mountain Pass",
+    "elevation_ft": 11200,
+    "miles_away": 3
+   },
+   "roads": [
+    "US 550"
+   ],
+   "status_url": "https://www.silvertonmountain.com/page/home",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  }
+ ]
+}

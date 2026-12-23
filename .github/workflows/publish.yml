@@ -1,0 +1,66 @@
+name: Publish
+
+# Fetches the snow data and publishes the site. GitHub stops the schedule after
+# 60 days without a commit; press "Enable workflow" on the Actions tab to resume.
+on:
+  schedule:
+    - cron: "17 0,3,12,14,16,18,20,22 * * *" # UTC. Mostly mornings and afternoons in Colorado.
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover tests
+
+      # Drive times change only when the places do, so they are kept between runs.
+      - name: Look for saved drive times
+        id: drives
+        uses: actions/cache/restore@v6
+        with:
+          path: site/data/drives.json
+          key: drives-${{ hashFiles('build/drives.py', 'build/zips.json', 'site/data/resorts.json') }}
+      - name: Measure drive times
+        id: measure
+        if: steps.drives.outputs.cache-hit != 'true'
+        continue-on-error: true # The page works without them.
+        run: python build/drives.py
+      - name: Save drive times
+        if: steps.measure.outcome == 'success' && steps.drives.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: site/data/drives.json
+          key: ${{ steps.drives.outputs.cache-primary-key }}
+
+      - name: Fetch resort reports
+        continue-on-error: true
+        run: python build/reports.py
+      - name: Fetch snow stations
+        continue-on-error: true
+        run: python build/snow.py
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

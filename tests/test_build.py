@@ -1,0 +1,113 @@
+import json
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "build"))
+
+import drives  # noqa: E402
+import reports  # noqa: E402
+import slopes  # noqa: E402
+import snow  # noqa: E402
+from common import load_resorts  # noqa: E402
+
+RESORTS = load_resorts()
+PLACES = json.loads((ROOT / "site/data/resorts.json").read_text())
+
+
+class Places(unittest.TestCase):
+    def test_passes_name_known_mountains_and_real_dates(self):
+        names = {r["name"] for r in RESORTS}
+        for a_pass in PLACES["passes"]:
+            self.assertLessEqual(set(a_pass["areas"]), names)
+            for area in a_pass["areas"].values():
+                for first, last in area["blackouts"]:
+                    self.assertLessEqual(date.fromisoformat(first), date.fromisoformat(last))
+
+    def test_everything_is_in_colorado_and_uphill(self):
+        for resort in RESORTS:
+            for lat, lon in ((resort["lat"], resort["lon"]), resort["door"]):
+                self.assertTrue(36.9 < lat < 41.1 and -109.1 < lon < -102.0, resort["name"])
+            self.assertLess(resort["base_ft"], resort["top_ft"])
+
+    def test_every_mountain_has_slope_directions(self):
+        areas = json.loads((ROOT / "site/data/slopes.json").read_text())["areas"]
+        self.assertEqual(set(areas), {r["name"] for r in RESORTS})
+        for shares in areas.values():
+            self.assertAlmostEqual(sum(shares.values()), 100, delta=2)
+
+
+class Drives(unittest.TestCase):
+    DENVER = (39.75, -105.00)
+
+    def test_closed_passes_are_avoided(self):
+        self.assertEqual(drives.ways(self.DENVER, "Snowmass"), ["Glenwood Springs", "Redstone"])
+        self.assertEqual(drives.ways(self.DENVER, "Crested Butte")[0], "East of Gunnison")
+        self.assertEqual(drives.ways((40.398, -105.615), "Winter Park"), ["Lyons"])  # Estes Park
+        self.assertEqual(drives.ways(self.DENVER, "Vail"), [None])
+
+    def test_neighbors_drive_straight_there(self):
+        self.assertEqual(drives.ways((39.213, -106.943), "Snowmass"), [None])
+        self.assertEqual(drives.ways((38.880, -106.933), "Crested Butte"), [None])
+
+    def test_legs_are_added_and_the_quickest_wins(self):
+        resorts = [{"name": "Vail", "door": [39.64, -106.37]}, {"name": "Snowmass", "door": [39.21, -106.95]}]
+        gates = list(drives.GATES)
+
+        def measure(starts, ends):
+            if len(starts) == 1:  # From the ZIP code: both mountains, then every town.
+                minutes = [100, 1] + [200 if g == "Glenwood Springs" else 300 for g in gates]
+                return [[(m * 60, 1609.344) for m in minutes]]
+            return [[(3600, 1609.344), (2400, 1609.344 * 40)] for _ in starts]
+
+        found = drives.drives({"80202": self.DENVER}, resorts, measure)
+        self.assertEqual(found["zips"]["80202"], [*self.DENVER, [[100, 1], [240, 41]]])
+
+    def test_no_road_is_left_empty(self):
+        found = drives.drives({"80202": self.DENVER}, [{"name": "Vail", "door": [39.64, -106.37]}],
+                              lambda starts, ends: [[None] * len(ends) for _ in starts])
+        self.assertEqual(found["zips"]["80202"][2], [None])
+
+
+class Reports(unittest.TestCase):
+    TERRAIN = {"GroomingAreas": [{"Trails": [{"IsOpen": True, "TrailType": "Skiing"}, {"IsOpen": False},
+                                            {"IsOpen": True, "TrailType": "uphill_trail"}]}],
+               "Lifts": [{"Status": "Scheduled"}, {"Status": "Closed"}]}
+
+    def test_counts(self):
+        self.assertEqual(reports.count_open(self.TERRAIN, "vail"), {"trails_open": 1, "trails": 2, "lifts_open": 1, "lifts": 2})
+        self.assertNotIn("lifts", reports.count_open(self.TERRAIN, "telluride"))
+
+    def test_old_and_removed_reports_are_left_out(self):
+        entry = {"date": "2026-04-01", "data": {"baseDepth": {"inches": 50}}}
+        self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
+
+        def fetch(url):
+            if url.endswith("latest-snow.json"):
+                return {"vail": {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0}}}}
+            raise OSError("not found")
+
+        found = reports.reports([{"name": "Vail", "report_key": "vail"}, {"name": "Eldora", "report_key": None}], ["2026-12-22"], fetch)
+        self.assertEqual(found, {"Vail": {"date": "2026-12-22", "base_in": 0}})
+
+
+class Stations(unittest.TestCase):
+    def test_readings_are_sorted_and_gaps_dropped(self):
+        report = [{"stationTriplet": "1:CO:SNTL", "data": [{"values": [
+            {"date": "2026-12-22", "value": 30}, {"date": "2026-12-21", "value": 28}, {"date": "2026-12-20", "value": None}]}]},
+            {"stationTriplet": "2:CO:SNTL", "data": []}]
+        self.assertEqual(snow.readings(report), {"1:CO:SNTL": [["2026-12-21", 28], ["2026-12-22", 30]]})
+
+
+class Slopes(unittest.TestCase):
+    def test_shares_become_percentages(self):
+        area = {"ski_area_name": "Vail", "country_subdiv_code": "US-CO", **{f"run_proportion_4_{w}": s for w, s in
+                (("north", .411), ("east", .129), ("south", .195), ("west", .265))}}
+        found = slopes.slopes([{"name": "Vail"}], {"ski_areas": [area], "data_updated_at": "2026-12-19T11:18:44Z"})
+        self.assertEqual(found["areas"]["Vail"], {"north": 41, "east": 13, "south": 20, "west": 26})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,29 @@
+"""Shared by the build scripts, which need only Python's standard library."""
+
+import json
+import time
+import urllib.request
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "site" / "data"
+
+
+def fetch_json(url, tries=3):
+    """GET a JSON document, waiting and trying again if the service fails."""
+    request = urllib.request.Request(url, headers={"User-Agent": "colorado-ski-dashboard/1.0"})
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except (OSError, ValueError):
+            if attempt == tries:
+                raise
+            time.sleep(10 * attempt)
+
+
+def load_resorts():
+    return json.loads((DATA / "resorts.json").read_text(encoding="utf-8"))["resorts"]
+
+
+def save(name, data):
+    (DATA / name).write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")

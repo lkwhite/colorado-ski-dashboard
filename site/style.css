@@ -1,0 +1,231 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url("fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 500; src: url("fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; src: url("fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); }
+:root {
+  color-scheme: light dark;
+  --bg: #e6edf3; --card: #ffffff; --ink: #12263a; --muted: #46596a; --line: #d3dee7; --link: #1b62a0;
+  --inset: #f3f7fa; --snow: #2f7fc4; --pick: #e0591b; --warn: #a33c0c; --route: #6d879e;
+  --step-1: #dcebf8; --step-2: #a9cfee; --step-3: #5c9fd6; --step-4: #17589a; --on-step-3: #12263a; --on-step-4: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1a26; --card: #162838; --ink: #eaf2f8; --muted: #a9bccb; --line: #2c4457; --link: #8ecbf6;
+    --inset: #1d3347; --snow: #5fb0ea; --pick: #ff9a5c; --warn: #ffb38a; --route: #8fabbd;
+    --step-1: #1f3d56; --step-2: #28587f; --step-3: #69aee0; --step-4: #c3e4fa; --on-step-3: #0d1a26; --on-step-4: #0d1a26;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+main { max-width: 1480px; margin: 0 auto; padding: 24px clamp(14px, 2.2vw, 32px) 40px; }
+header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: start; }
+h1 { font-size: 1.6rem; margin: 0; }
+h2, h3 { font-size: 1.1rem; margin: 32px 0 12px; }
+p { margin: 4px 0; }
+a { color: var(--link); }
+.muted { color: var(--muted); font-size: .875rem; }
+form { display: flex; flex-wrap: wrap; gap: 8px; }
+input, button, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+:is(button, input, select, a):focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
+#ski-status:empty { display: none; }
+#ski-status { margin-top: 20px; }
+dl { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; }
+dt { color: var(--muted); font-size: .875rem; }
+dd { margin: 0; }
+.scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 11px; text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-size: .8125rem; font-weight: 500; }
+th:nth-child(-n+2), td:nth-child(2) { text-align: left; }
+tbody th { color: var(--ink); font-size: 1rem; text-align: left; }
+tbody tr { border-top: 1px solid var(--line); }
+footer { margin-top: 28px; }
+#ski .scroll { margin: 20px 0 8px; }
+#ski-table .prose { text-align: left; white-space: normal; min-width: 150px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+#ski-table td, #ski-table tbody th { vertical-align: top; }
+thead button { background: none; border: 0; padding: 0; font-size: inherit; text-align: inherit; }
+thead button:hover { text-decoration: underline; }
+td small, tbody th small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+
+/* Shared by the ski views */
+.ski-header { align-items: center; justify-content: flex-start; gap: 8px 18px; margin-bottom: 16px; }
+.ski-header h1, .tile h2, .big, .small .name, #ski-week h2 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; line-height: 1.1; }
+.ski-header h1 { font-size: 2.125rem; }
+.ski-header .choices { background: var(--card); }
+.ski-header .units:first-of-type { margin-left: auto; }
+.ski-header .units button { padding: 0 11px; }
+.ski-view[hidden] { display: none; }
+#ski-tiles:not([hidden]) { display: flex; flex-direction: column; gap: 16px; }
+.choices { display: flex; padding: 3px; border-radius: 10px; background: var(--bg); }
+.choices button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-weight: 500; }
+.choices [aria-pressed="true"] { background: var(--card); color: var(--ink); }
+.ski-header .choices [aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.checks { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; margin: 0; padding: 0; border: 0; }
+.checks legend { float: left; padding: 0 6px 0 0; font-weight: 600; }
+.checks label { display: flex; align-items: center; gap: 7px; min-height: 40px; cursor: pointer; }
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--link); }
+.icon { width: 30px; height: 30px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.scroller { overflow-x: auto; }
+.blackout { color: var(--warn); font-size: .875rem; font-weight: 600; }
+
+/* Tiles */
+.tile { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 20px; border-radius: 14px; background: var(--card); }
+.tile h2, .tile h3 { margin: 0; }
+.tile h2 { font-size: 1.625rem; }
+.tile ul { margin: 0; padding: 0; list-style: none; }
+.tile figure { margin: 0; }
+.tile svg { display: block; }
+.tile-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.tile small, #ski-week small { display: block; color: var(--muted); font-size: .875rem; }
+.top-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.detail-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.small-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 16px; }
+
+.selected { --muted: #b9c9d8; background: #12263a; color: #ffffff; }
+.selected h2 { margin-bottom: 6px; }
+.tile.selected h2 { font-size: 2.875rem; line-height: 1; }
+.selected h3 { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.selected p, .selected dt, .selected figcaption { color: var(--muted); font-size: 1rem; }
+.selected figure svg { width: 100%; overflow: visible; }
+.selected svg text { fill: #ffffff; font-size: 14px; }
+.selected svg .value { font-size: 16px; font-weight: 600; }
+.selected .ground { stroke: #35506a; stroke-width: 2; }
+.selected .slope { fill: #f2f7fa; }
+.selected .area { fill: #264460; }
+.selected .line { fill: none; stroke: #9fd0f5; stroke-width: 2; stroke-linejoin: round; }
+.selected .end { fill: #ffffff; }
+.selected .ends { display: flex; justify-content: space-between; gap: 12px; }
+.selected > button { margin-top: auto; min-height: 44px; border-color: #6d879e; background: none; text-align: left; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.stats .big { font-size: 1.875rem; }
+.meter { height: 6px; margin-top: 5px; border-radius: 3px; background: #35506a; }
+.meter div { height: 6px; border-radius: 3px; background: #9fd0f5; }
+
+.forecast .scroller { flex: 1; display: flex; }
+.forecast .scroller > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.forecast .scroller > .wide { min-width: 470px; }
+.columns { flex: 1; display: grid; gap: 4px; }
+.columns > * { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 12px 2px; border: 0; border-radius: 10px; background: var(--inset); text-align: center; }
+.columns button:hover { box-shadow: inset 0 0 0 2px var(--line); }
+.columns .row { height: 22px; line-height: 22px; white-space: nowrap; }
+.columns .row.first { margin-top: 6px; }
+.columns .row.high { font-weight: 600; }
+.columns .row.blackout { font-size: .75rem; }
+.columns > .names { position: sticky; left: 0; z-index: 1; align-items: flex-start; padding: 12px 4px 12px 0; border-radius: 0; background: var(--card); color: var(--muted); font-size: .875rem; }
+.names .snow-name { margin-top: auto; }
+.columns strong { white-space: nowrap; }
+.columns .big { font-size: 1.5rem; line-height: 1; }
+.of-3 .icon { width: 52px; height: 52px; }
+.bar-room { flex: 1; align-self: stretch; min-height: 112px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; border-bottom: 1px solid var(--route); }
+.bar { width: 56%; max-width: 52px; border-radius: 4px 4px 0 0; background: var(--snow); }
+.days { display: flex; gap: 4px; }
+.days button { flex: 1; min-width: 0; min-height: 44px; padding: 0; }
+.days [aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.lead { font-size: 1.125rem; }
+
+.map-area { position: relative; }
+.map svg { width: 100%; overflow: visible; }
+.map text { fill: var(--ink); font-size: 14px; stroke: var(--card); stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+.map text.amount { font-size: 15px; font-weight: 600; }
+.map text.small { fill: var(--muted); font-size: 13px; }
+.route { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.route.mine { stroke: var(--route); stroke-width: 4; }
+.stake { fill: var(--snow); }
+.stake.mine { fill: var(--pick); }
+.home { fill: var(--ink); }
+.map-area button { position: absolute; padding: 0; border: 0; border-radius: 8px; background: none; }
+
+.tile .lots { display: grid; gap: 8px; }
+.lots li { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+.lots strong { font-weight: 600; }
+.facing { display: flex; align-items: center; gap: 24px; }
+.compass { width: 164px; flex: none; }
+.compass text { fill: var(--ink); font-size: 15px; font-weight: 600; }
+.compass .ring { fill: none; stroke: var(--line); }
+.compass .wedge { fill: var(--snow); stroke: var(--card); stroke-width: 2; }
+.facing dl { display: grid; gap: 4px; }
+.facing dl div { display: grid; grid-template-columns: 4em auto; }
+.facing dt { font-size: 1rem; text-transform: capitalize; }
+.facing dd { font-weight: 600; }
+
+.tile.small { gap: 10px; border: 0; box-shadow: 0 0 0 1px var(--line); text-align: left; justify-content: flex-start; }
+.tile.small:hover { box-shadow: 0 0 0 2px var(--route); }
+.tile.small[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pick); }
+.small-head, .fact { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.small-head { align-items: center; gap: 6px; }
+.small-head .icon { width: 26px; height: 26px; }
+.small .name { font-size: 1.5rem; }
+.fact span { color: var(--muted); }
+.fact strong { font-weight: 600; text-align: right; }
+
+/* Week grid */
+#ski-week { padding: 20px; border-radius: 14px; background: var(--card); }
+#ski-week h2 { font-size: 1.625rem; }
+.week-controls { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-bottom: 12px; }
+.week-controls .checks { margin-right: auto; }
+#ski-week :is(th, td) { color: var(--ink); font-size: 1rem; text-align: left; vertical-align: top; }
+#ski-week thead th { vertical-align: bottom; }
+#ski-week tbody th { font-weight: 600; }
+#ski-week small { font-weight: 400; }
+.week { min-width: 1080px; }
+#ski-week .week th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; background: var(--card); }
+.week th label { display: flex; gap: 10px; cursor: pointer; }
+.week th input { margin-top: 3px; }
+#ski-week .week td:nth-child(n+5) { padding: 2px; }
+.day { min-height: 60px; padding: 8px 9px; border-radius: 6px; }
+.day > * { display: block; }
+.day strong { font-size: 1.375rem; line-height: 1.15; font-weight: 600; }
+.snow-1 { background: var(--step-1); } .snow-2 { background: var(--step-2); }
+.snow-3 { background: var(--step-3); color: var(--on-step-3); } .snow-4 { background: var(--step-4); color: var(--on-step-4); }
+.day .blackout { color: inherit; width: max-content; border-bottom: 2px dashed currentColor; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; }
+.legend > span { display: flex; align-items: center; gap: 6px; }
+.swatch { width: 26px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+#ski-week .compare :is(th, td) { white-space: normal; padding-left: 0; }
+#ski-week .compare tbody th { width: 170px; color: var(--muted); font-weight: 400; }
+#ski-week .compare thead th { font-size: 1.375rem; font-weight: 600; }
+.compare ul { margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 1320px) {
+  .detail-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1180px) {
+  .top-tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .top-tiles .map { grid-column: 1 / -1; }
+  .map .map-area { width: 100%; max-width: 460px; }
+}
+@media (max-width: 820px) {
+  .top-tiles, .detail-tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Opening questions */
+#setup:not([hidden]) { min-height: 100vh; display: grid; place-items: center; padding: 24px 14px; background: linear-gradient(#12263a, #2a5377 60%, #dce8f1 60.2%, #f3f7fa); }
+#setup form { display: block; width: min(680px, 100%); padding: clamp(20px, 5vw, 40px); border-radius: 18px; background: var(--card); }
+#setup h1 { font: 600 clamp(2.125rem, 7vw, 3rem)/1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+#setup h1:focus { outline: none; }
+#setup h2 { margin: 28px 0 2px; font-size: 1.25rem; }
+#pass-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; margin-top: 12px; }
+#pass-choices fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#pass-choices legend { padding: 0 0 6px; font-weight: 600; }
+#pass-choices label { display: flex; align-items: center; gap: 10px; min-height: 46px; margin-bottom: 6px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+#pass-choices label:has(:checked) { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); font-weight: 600; }
+#pass-choices label:has(:focus-visible) { outline: 3px solid var(--pick); outline-offset: 2px; }
+#pass-choices input { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--link); outline: none; }
+#zip { width: 9em; min-height: 46px; margin-top: 10px; font-size: 1.125rem; }
+#zip-error { color: var(--warn); }
+.setup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.setup-actions button { min-height: 48px; padding: 0 20px; border-radius: 10px; }
+.setup-actions .main-action { border-color: var(--link); background: var(--link); color: var(--card); font-weight: 600; }
+
+.ski-header > button { min-height: 40px; border-radius: 10px; font-weight: 500; }
+.ski-header > button[hidden], .setup-actions button[hidden] { display: none; }
+.small-head .name { margin-right: auto; }
+.badge { padding: 1px 8px; border-radius: 6px; font-size: .8125rem; font-weight: 600; }
+.badge.epic { background: var(--step-1); }
+.badge.ikon { background: var(--step-4); color: var(--on-step-4); }
+#ski-tiles > .group { margin: 12px 0 -4px; font: 600 1.625rem/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.selected a { color: #9fd0f5; }
+.map .map-area svg { overflow: hidden; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado Ski Dashboard</title>
+<meta name="description" content="Snow, forecasts, blackout dates, drive times and parking for Colorado's ski mountains, sorted around your pass and ZIP code.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="setup" aria-labelledby="setup-title" hidden>
+  <form id="setup-form">
+    <h1 id="setup-title" tabindex="-1">Colorado skiing, sorted for you</h1>
+    <h2 id="pass-question">Which pass do you have?</h2>
+    <p>Pick one from each if you have both.</p>
+    <div id="pass-choices" role="group" aria-labelledby="pass-question"></div>
+    <h2><label for="zip">Where are you starting from?</label></h2>
+    <p>A Colorado ZIP code, for drive times. It stays in this browser.</p>
+    <input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" aria-describedby="zip-error">
+    <p id="zip-error" role="alert"></p>
+    <div class="setup-actions">
+      <button class="main-action">Show my mountains</button>
+      <button type="button" id="setup-skip">Skip, show me all the Colorado mountains</button>
+      <button type="button" id="setup-cancel" hidden>Cancel</button>
+    </div>
+  </form>
+</section>
+<main id="dashboard" hidden>
+  <header class="ski-header">
+    <h1>Colorado skiing</h1>
+    <button id="edit-pass"></button>
+    <button id="edit-zip"></button>
+    <button id="others"></button>
+    <div class="choices units" role="group" aria-label="Temperature unit">
+      <button data-unit="temp" value="F">°F</button><button data-unit="temp" value="C">°C</button>
+    </div>
+    <div class="choices units" role="group" aria-label="Snow unit">
+      <button data-unit="snow" value="in">in</button><button data-unit="snow" value="cm">cm</button>
+    </div>
+    <div id="ski-tabs" class="choices" role="group" aria-label="View">
+      <button data-tab="tiles">Tiles</button><button data-tab="week">Week grid</button><button data-tab="tableview">Table</button>
+    </div>
+  </header>
+  <p id="ski-status" role="status">Loading ski conditions…</p>
+  <div id="ski" hidden>
+    <div id="ski-tiles" class="ski-view"></div>
+    <div id="ski-week" class="ski-view" hidden></div>
+    <div id="ski-tableview" class="ski-view" hidden>
+      <div class="filters">
+        <label>Day <select id="ski-day" autocomplete="off" disabled></select></label>
+        <span class="muted">Select a column heading to sort.</span>
+      </div>
+      <div class="scroll"><table id="ski-table"><thead><tr></tr></thead><tbody></tbody></table></div>
+      <p class="muted">Forecasts are for mid-mountain. Base depth, last 24 hours, trails, and lifts are what each
+        mountain reported, whichever day you pick. Lifts due to run that day count as open. "Station" is the
+        depth at a federal snow station nearby.</p>
+    </div>
+  </div>
+  <footer class="muted">
+    <p>Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
+      Snow stations by <a href="https://www.nrcs.usda.gov/programs-initiatives/sswsf-snow-survey-and-water-supply-forecasting-program">USDA NRCS</a>.
+      Resort reports by <a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a>.
+      Drive times by <a href="https://project-osrm.org/">OSRM</a> and slope directions by
+      <a href="https://github.com/dhimmel/openskistats">OpenSkiStats</a> and <a href="https://openskimap.org/">OpenSkiMap</a> (ODbL),
+      from map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
+      (<a href="https://www.openstreetmap.org/fixthemap">fix the map</a>).</p>
+    <p>An unofficial page, not connected with any resort or pass. Check with the resort before you go:
+      hours, parking, access and blackout dates for <span id="ski-season"></span> were copied by hand and can change.</p>
+  </footer>
+</main>
+<script src="core.js"></script>
+<script src="data.js"></script>
+<script src="ski.js"></script>
+<script src="tiles.js"></script>
+<script src="map.js"></script>
+<script src="week.js"></script>
+<script src="table.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>
