@@ -2,7 +2,8 @@
 
 Snow, forecasts, blackout dates, drive times and parking for ski
 mountains across North America: all of Colorado's larger ones, and those on Epic or Ikon elsewhere.
-The page shows one region at a time and opens on the one nearest the visitor. Visitors say which Epic or Ikon pass they have and their ZIP code,
+The page shows one region at a time and opens on the one nearest the visitor. Visitors say which Epic or Ikon pass they have and where
+they start from, as a town, address or ZIP code,
 or skip both. With a pass, its mountains show first and one button
 adds the rest.
 
@@ -25,7 +26,7 @@ After that it republishes with fresh snow data several times a day, and whenever
     python3 -m http.server 8000 --directory site
 
 Then open http://localhost:8000. It needs Python 3.9 or newer and nothing else.
-Run the tests with `python3 -m unittest discover tests`.
+Run the tests with `python3 -m unittest discover tests` and `node --test tests/towns.test.js`.
 
 ## Tests
 
@@ -77,7 +78,7 @@ Run `python3 build/slopes.py` to refresh Colorado's slope directions.
   `report_key` to `null` in `resorts.json`.
 - **Snow stations:** USDA NRCS SNOTEL, at the nearest suitable station.
 - **Drive times:** [OSRM](https://project-osrm.org/), measured once from every ZIP
-  code in Colorado and the seven states that touch it to the Colorado mountains, and from the
+  code in Colorado and the seven states that touch it, and from Colorado's own towns, to the Colorado mountains, and from the
   middle of each three-digit ZIP area for everything else, and then looked up in the browser. They ignore traffic, and are routed
   around Independence, Cottonwood and Kebler passes and Trail Ridge Road, which close
   for winter.
@@ -91,11 +92,16 @@ Run `python3 build/slopes.py` to refresh Colorado's slope directions.
   [us-zips](https://www.npmjs.com/package/us-zips) (MIT, © 2021 Blake Knight). Where that is
   the middle of a large rural area, the town is used instead, from
   [zipcodes](https://www.npmjs.com/package/zipcodes) (BSD).
+- **Towns:** `site/data/towns.json` gives each US town a ZIP code, from
+  [zipcodes](https://www.npmjs.com/package/zipcodes) (BSD) and
+  [cities.json](https://www.npmjs.com/package/cities.json), which is
+  [GeoNames](https://www.geonames.org/) data (CC BY 4.0). `build/towns.py` writes it. Only the town
+  in an address is used, not the street.
 - **Typeface:** Barlow, under the SIL Open Font License (`site/fonts/OFL.txt`).
 
 Colorado's very small town hills, and Hesperus, aren't included. Canadian postal codes don't work yet.
 
 ## Privacy
 
-The visitor's ZIP code and pass are kept in their own browser. The ZIP code is never
-sent anywhere, and isn't in the link they share.
+The visitor's town or ZIP code, and pass, are kept in their own browser. A street address is
+used once to find its town, and isn't kept. None of it is sent anywhere, or is in the link they share.

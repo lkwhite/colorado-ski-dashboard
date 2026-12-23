@@ -65,7 +65,8 @@ function fetched(now) {
     reports: { areas: Object.fromEntries(resorts.filter((r) => r.report_key).map((r) => [r.name,
       { date: today, base_in: 40, last_24h_in: 5, last_7d_in: 14, season_in: 90,
         ...(r.report_key !== "eldora" && { trails_open: 30, trails: 120, lifts_open: 6, lifts: 12, open_runs: { green: 5, blue: 12, black: 11, other: 2 } }) }])) },
-    drives: { resorts: colorado.map((r) => r.name), zips: { 80207: [39.76, -104.92, near(colorado)] } },
+    drives: { resorts: colorado.map((r) => r.name), zips: { 80207: [39.76, -104.92, near(colorado)] },
+      towns: { "Frisco, CO": [39.574, -106.098, colorado.map((_, i) => [12 + i, 7 + i])] } },
     neighbors: { resorts: colorado.map((r) => r.name), zips: { 82001: [41.14, -104.82, near(colorado)] } },
     ...Object.fromEntries(regions.map((region) => [`far-${region.id}`, {
       resorts: region.resorts.map((r) => r.name),

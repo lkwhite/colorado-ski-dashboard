@@ -3,7 +3,8 @@
 // The opening questions, which the two buttons at the top of the dashboard
 // bring back, and the start of the page.
 (() => {
-  const { state, recall, remember, others, visible, setZip, nearest, regionOf, findRegion, openRegion, load } = Ski;
+  const { state, h, start, recall, remember, others, visible, setZip, nearest, regionOf, findRegion, openRegion, load } = Ski;
+  const MOST_CHOICES = 6; // Towns of the same name.
   const ready = load();
 
   function drawPasses() {
@@ -23,8 +24,8 @@
       const inFamily = state.passes.filter((p) => p.family === input.name).some((p) => state.chosen.includes(p.id));
       input.checked = input.value ? state.chosen.includes(input.value) : !inFamily;
     }
-    $("zip").value = state.zip ?? "";
-    $("zip-error").textContent = "";
+    $("zip").value = start() ?? "";
+    explain("");
     $("setup-skip").hidden = !first;
     $("setup-cancel").hidden = first;
     $("dashboard").hidden = true;
@@ -42,15 +43,63 @@
     return openRegion(region);
   }
 
-  $("setup-form").addEventListener("submit", (event) => {
+  function explain(problem, choices = []) {
+    $("zip-error").textContent = problem;
+    $("zip-choices").replaceChildren(...choices.map((town) => h("button", { type: "button", onclick: () => {
+      $("zip").value = town.name;
+      $("setup-form").requestSubmit();
+    } }, town.name)));
+  }
+
+  // How far a town is from skiing, to list Frisco, Colorado before Frisco, Texas.
+  function fromSkiing({ zip }) {
+    const place = state.places?.[zip.slice(0, 3)];
+    if (!place) return Infinity;
+    return Math.min(...state.regions.flatMap((r) => r.areas).map((a) => Math.hypot(a.lat - place[0], (a.lon - place[1]) * Math.cos(place[0] / 57.3))));
+  }
+
+  // Sets where the visitor starts. False, with the reason on the page, if that isn't clear.
+  async function setStart(text) {
+    explain("");
+    if (text === (start() ?? "")) return true;
+    const zip = Towns.zipIn(text);
+    if (!text || zip) {
+      if (setZip(zip)) return true;
+      explain(`There's no ZIP code like ${zip}. Check the digits, or leave this empty.`);
+      return false;
+    }
+    if (/^[\d\s-]+$/.test(text)) {
+      explain("Enter a five-digit ZIP code, or a town.");
+      return false;
+    }
+    try {
+      await Towns.load();
+    } catch {
+      explain("Town names couldn't be loaded. Try again, or enter a ZIP code.");
+      return false;
+    }
+    const found = Towns.find(text);
+    if (found.length === 1) return setZip(found[0].zip, found[0].name);
+    if (found.length) {
+      const nearestFirst = found.map((town) => [fromSkiing(town), town]).sort((a, b) => a[0] - b[0]).map(([, town]) => town);
+      explain(found.length > MOST_CHOICES ? "Which one? If it isn't here, add the state." : "Which one?", nearestFirst.slice(0, MOST_CHOICES));
+    } else {
+      explain(/\d/.test(text) ? "Add the town and state, like 100 Main St, Frisco, CO." : "There's no US town by that name. Check the spelling, or try a larger town nearby.");
+    }
+    return false;
+  }
+
+  let asking = false;
+  $("zip").addEventListener("focus", () => Towns.load().catch(() => {})); // Ready by the time they've typed.
+  $("setup-form").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const zip = $("zip").value.trim();
+    if (asking) return;
+    asking = true;
     const before = state.zip;
-    const problem = zip && !/^\d{5}$/.test(zip) ? "Enter a five-digit ZIP code, or leave this empty."
-      : !setZip(zip || null) && `There's no ZIP code like ${zip}. Check the digits, or leave this empty.`;
-    if (problem) {
-      $("zip-error").textContent = problem;
-      $("zip").focus();
+    const clear = await setStart($("zip").value.trim());
+    asking = false;
+    if (!clear) {
+      ($("zip-choices").querySelector("button") ?? $("zip")).focus();
       return;
     }
     state.chosen = [...document.querySelectorAll("#pass-choices input:checked")].map((input) => input.value).filter(Boolean);
@@ -58,6 +107,7 @@
     const moved = state.zip !== before;
     remember("passes", state.chosen);
     remember("zip", state.zip);
+    remember("town", state.town);
     // A new ZIP code moves to its nearest region. Otherwise stay put.
     if (moved || !state.region) remember("region", nearest());
     show(recall("region", nearest()));
@@ -75,7 +125,7 @@
     const link = new URLSearchParams(location.search);
     const known = (ids) => ids.filter((id) => state.passes.some((p) => p.id === id));
     const saved = recall("passes", null);
-    setZip(recall("zip", null));
+    setZip(recall("zip", null), recall("town", null));
     state.showsOthers = recall("others", false);
     const linked = link.has("pass") || link.has("mountain");
     state.chosen = known(linked ? (link.get("pass") ?? "").split(",") : saved ?? []);

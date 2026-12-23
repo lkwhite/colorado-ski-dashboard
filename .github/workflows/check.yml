@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover tests
+      - run: node --test tests/towns.test.js
       - name: Look for saved drive times
         id: drives
         uses: actions/cache@v6
@@ -26,7 +27,7 @@ jobs:
             site/data/drives.json
             site/data/neighbors.json
             site/data/far-*.json
-          key: drives-${{ hashFiles('build/drives.py', 'build/*zips.json', 'site/data/resorts.json', 'site/data/regions.json', 'site/data/regions/*.json', 'site/data/places.json') }}
+          key: drives-${{ hashFiles('build/drives.py', 'build/*zips.json', 'build/colorado-towns.json', 'site/data/resorts.json', 'site/data/regions.json', 'site/data/regions/*.json', 'site/data/places.json') }}
       - name: Measure drive times
         if: steps.drives.outputs.cache-hit != 'true'
         run: python build/drives.py

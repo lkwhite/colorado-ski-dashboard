@@ -116,9 +116,11 @@ const SkiMap = (() => {
     }).filter(({ x, y }) => x > 8 && x < WIDTH - 8 && y > 0 && y < HEIGHT - 4);
     const [homeX, homeY] = mark ? at(mark) : [-99, -99];
     const taken = stakes.map(({ x, y, tall }) => ({ left: x - half, right: x + half, top: y - tall, bottom: y + foot[1] }));
-    taken.push({ left: homeX - 24, right: homeX + 24, top: homeY - 24, bottom: homeY + 7 });
+    // The start's name goes under its marker if a mountain's stake and name are in the way.
+    const crowded = homeY < HEIGHT - 24 && stakes.some(({ x, y }) => Math.abs(x - homeX) < 40 && Math.abs(y - homeY) < 40);
+    taken.push({ left: homeX - 24, right: homeX + 24, top: homeY - (crowded ? 7 : 24), bottom: homeY + (crowded ? 21 : 7) });
     if (mark) drawing.push(h("rect", { x: homeX - 6, y: homeY - 6, width: 12, height: 12, rx: 2, class: "home" }),
-      h("text", { x: homeX, y: homeY - 11, "text-anchor": "middle" }, start ? (home().about ? `${state.zip.slice(0, 3)}xx` : state.zip) : "Denver"));
+      h("text", { x: homeX, y: crowded ? homeY + 18 : homeY - 11, "text-anchor": "middle" }, start ? state.town?.slice(0, -4) ?? (home().about ? `${state.zip.slice(0, 3)}xx` : state.zip) : "Denver"));
 
     // The selected mountain and the visitor's own get their labels first, and those without a number last.
     // With all regions there isn't room for most labels, so they go to the tallest stakes.

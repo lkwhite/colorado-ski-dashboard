@@ -19,6 +19,7 @@ const Ski = (() => {
     drives: null, // Minutes and miles from every ZIP code in Colorado.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
     zip: null,
+    town: null, // "Frisco, CO", if the visitor gave a town or address.
     home: null, // Where that is, and the drives from there.
     showsOthers: false, // With a pass, whether the mountains it doesn't cover are shown too.
     selected: null, // Name of the mountain in the large tile.
@@ -39,10 +40,11 @@ const Ski = (() => {
 
   const minesFirst = (a, b) => (state.chosen.length ? Boolean(b.pass) - Boolean(a.pass) : 0);
 
-  // Sets the ZIP code. False if there is no such three-digit area.
-  function setZip(zip) {
+  // Sets the ZIP code, and the town if that's what the visitor gave. False if there is no such three-digit area.
+  function setZip(zip, town = null) {
     if (zip && state.places && !state.places[zip.slice(0, 3)]) return false;
     state.zip = zip;
+    state.town = town;
     return true;
   }
 
@@ -52,11 +54,18 @@ const Ski = (() => {
     return null;
   }));
 
+  const start = () => state.town ?? state.zip;
+  // What drives that go by three-digit area are measured from.
+  const startArea = () => (state.town ? `the ${state.town} area` : `the ${state.zip.slice(0, 3)} ZIP area`);
+
   // Finds the drives from the ZIP code to one region's mountains. Colorado has them
+  // for its own towns, because the middle of a ZIP code can be ten miles away, and
   // for each ZIP code there and in the states around it, which is a larger file
   // that is loaded only when needed. Everything else goes by three-digit area.
-  async function drivesTo(region, zip, place) {
+  async function drivesTo(region, zip, town, place) {
     if (region.id === "colorado") {
+      const own = state.drives?.towns?.[town];
+      if (own) return { point: own.slice(0, 2), drives: state.drives.resorts.map((name, i) => [name, own[2][i]]) };
       const inside = ([lat, lon]) => lat > 31 && lat < 46 && lon > -115 && lon < -94;
       const exact = state.drives?.zips[zip] ? state.drives : place && inside(place) ? await driveFile("neighbors") : null;
       const found = exact?.zips[zip];
@@ -67,12 +76,12 @@ const Ski = (() => {
   }
 
   async function locate() {
-    const { zip, region, places } = state;
+    const { zip, town, region, places } = state;
     state.home = null;
     if (!zip) return;
     const place = places?.[zip.slice(0, 3)];
-    const parts = await Promise.all((region.parts ?? [region]).map((part) => drivesTo(part, zip, place)));
-    if (state.region !== region || state.zip !== zip) return; // The visitor has moved on.
+    const parts = await Promise.all((region.parts ?? [region]).map((part) => drivesTo(part, zip, town, place)));
+    if (state.region !== region || state.zip !== zip || state.town !== town) return; // The visitor has moved on.
     const exact = parts.find((p) => p.point);
     state.home = { point: exact?.point ?? place?.slice(0, 2), about: !exact, failed: parts.every((p) => p.failed),
       drives: new Map(parts.flatMap(({ about, drives }) => drives.map(([name, drive]) => [name, drive && { minutes: drive[0], miles: drive[1], about }]))) };
@@ -233,7 +242,7 @@ const Ski = (() => {
       name && h("path", { d: ICONS[name] }));
   }
 
-  // The link carries the passes and the mountain, never the ZIP code.
+  // The link carries the passes and the mountain, never the starting point.
   function updateLink() {
     const params = new URLSearchParams();
     if (state.chosen.length) params.set("pass", state.chosen.join(","));
@@ -245,7 +254,7 @@ const Ski = (() => {
   function drawHeader() {
     const names = state.passes.filter((p) => state.chosen.includes(p.id)).map((p) => p.name.replace(" Pass", ""));
     $("edit-pass").textContent = names.length ? `Pass: ${names.join(" + ")}` : "Add ski pass";
-    $("edit-zip").textContent = state.zip ? `From ${state.zip}` : "Add location";
+    $("edit-zip").textContent = state.zip ? `From ${start()}` : "Add location";
     // Each region says how many of the visitor's mountains it has.
     $("region").replaceChildren(...[state.everywhere, ...state.regions].map((r) => {
       const count = state.chosen.length ? r.areas.filter(passFor).length : r.areas.length;
@@ -331,7 +340,7 @@ const Ski = (() => {
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, nearest, regionOf, findRegion, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, findRegion, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ski Pass Dashboard</title>
-<meta name="description" content="Snow, forecasts, blackout dates, drive times and parking for ski mountains across North America, sorted around your pass and ZIP code.">
+<meta name="description" content="Snow, forecasts, blackout dates, drive times and parking for ski mountains across North America, sorted around your pass and starting point.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,9 +17,10 @@
     <p>Pick one from each if you have both.</p>
     <div id="pass-choices" role="group" aria-labelledby="pass-question"></div>
     <h2><label for="zip">Where are you starting from?</label></h2>
-    <p>A US ZIP code, for drive times and your nearest region. It stays in this browser.</p>
-    <input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" aria-describedby="zip-error">
+    <p>A US town, address or ZIP code, for drive times and your nearest region. It stays in this browser.</p>
+    <input id="zip" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Town, address or ZIP" aria-describedby="zip-error">
     <p id="zip-error" role="alert"></p>
+    <div id="zip-choices" role="group" aria-labelledby="zip-error"></div>
     <div class="setup-actions">
       <button class="main-action">Show my mountains</button>
       <button type="button" id="setup-skip">Skip, show me every mountain</button>
@@ -76,6 +77,7 @@
       Snow stations by <a href="https://www.nrcs.usda.gov/programs-initiatives/sswsf-snow-survey-and-water-supply-forecasting-program">USDA NRCS</a>.
       Resort reports by <a href="https://github.com/jacobschulman/ski-run-scraper">ski-run-scraper</a>, and by <a href="https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/">Eldora</a> for Eldora.
       State and province outlines by <a href="https://www.naturalearthdata.com/">Natural Earth</a>.
+      Towns by <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).
       Drive times by <a href="https://project-osrm.org/">OSRM</a> and slope directions by
       <a href="https://github.com/dhimmel/openskistats">OpenSkiStats</a> and <a href="https://openskimap.org/">OpenSkiMap</a> (ODbL),
       from map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
@@ -88,6 +90,7 @@
 <script src="core.js"></script>
 <script src="data.js"></script>
 <script src="ski.js"></script>
+<script src="towns.js"></script>
 <script src="photos.js"></script>
 <script src="tiles.js"></script>
 <script src="map.js"></script>

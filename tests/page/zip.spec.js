@@ -8,7 +8,7 @@ for (const [zip, region, says] of [
   ["82001", "rockies", "from the 820 ZIP area, without traffic"],
   ["10001", null, "from the 100 ZIP area, without traffic"],
   ["02134", null, "from the 021 ZIP area, without traffic"],
-  ["", "colorado", "Add your ZIP code"],
+  ["", "colorado", "Add your location"],
 ]) {
   test(`${zip || "no ZIP code"} opens the nearest region and explains the drive`, async ({ site, page }) => {
     await site.open();
@@ -30,7 +30,7 @@ test("a far ZIP code still gets Colorado, with a reason for no drive time", asyn
   await expect(driveTile(page)).toContainText("more than 16 hours' drive from 10001");
 });
 
-for (const [zip, message] of [["8020", "Enter a five-digit ZIP code"], ["abcde", "Enter a five-digit ZIP code"], ["00000", "There's no ZIP code like 00000"]]) {
+for (const [zip, message] of [["8020", "Enter a five-digit ZIP code"], ["abcde", "no US town by that name"], ["00000", "There's no ZIP code like 00000"]]) {
   test(`"${zip}" is explained, and the visitor can still get in`, async ({ site, page }) => {
     await site.open();
     await site.answer({ zip });

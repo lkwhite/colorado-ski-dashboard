@@ -294,8 +294,11 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 #pass-choices label:has(:checked) { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); font-weight: 600; }
 #pass-choices label:has(:focus-visible) { outline: 3px solid var(--pick); outline-offset: 2px; }
 #pass-choices input { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--link); outline: none; }
-#zip { width: 9em; min-height: 46px; margin-top: 10px; font-size: 1.125rem; }
+#zip { width: min(22em, 100%); min-height: 46px; margin-top: 10px; font-size: 1.125rem; }
 #zip-error { color: var(--warn); }
+#zip-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+#zip-choices:not(:empty) { margin-top: 10px; }
+#zip-choices button { min-height: 44px; border-radius: 10px; }
 .setup-credit { margin-top: 14px; padding: 4px 12px; border-radius: 8px; background: var(--card); font-size: .875rem; }
 .setup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .setup-actions button { min-height: 48px; padding: 0 20px; border-radius: 10px; }
