@@ -7,6 +7,15 @@ test("every region loads with a forecast for every mountain", async ({ page }) =
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("request", (request) => { if (request.url().includes("api.open-meteo.com")) forecasts.push(request.url()); });
 
+  // The run's log says how the forecast service answered.
+  page.on("requestfinished", async (request) => {
+    if (!request.url().includes("api.open-meteo.com")) return;
+    const response = await request.response();
+    const points = new URL(request.url()).searchParams.get("latitude").split(",").length;
+    console.log(`Forecast for ${points} points: ${response?.status()} after ${Math.round(request.timing().responseEnd)} ms`);
+  });
+  page.on("requestfailed", (request) => console.log(`Failed: ${request.url().slice(0, 80)} ${request.failure()?.errorText}`));
+
   await page.goto("./");
   await page.locator("#zip").fill("80207");
   await page.locator(".main-action").click();
