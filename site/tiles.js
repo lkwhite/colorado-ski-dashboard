@@ -8,7 +8,7 @@
 
   let length = 7; // Forecast length in days.
   let date = null; // The day that the one-day forecast shows.
-  let layer = "depth"; // What the map shows: measured depth or new snow.
+  let layer = "depth"; // What the map shows: measured depth or the snow forecast.
   let shown = recall("facts", ["snow", "base", "trails", "drive"]);
 
   let ticketsOpen = false; // Closed until the visitor asks for them.
@@ -18,7 +18,7 @@
 
   // What a small tile can show.
   const FACTS = {
-    snow: ["New snow", (a) => snowText(snowOver(a, days()))],
+    snow: ["Snow forecast", (a) => snowText(snowOver(a, days()))],
     base: ["Base depth", (a) => (usesStation(a) ? `${snowText(a.snow_depth.inches, 0)} at station` : snowText(a.report?.base_in, 0))],
     trails: ["Trails open", (a) => (a.report?.trails ? percent(a.report.trails_open, a.report.trails) : "n/a")],
     lifts: ["Lifts open", (a) => (a.report?.lifts ? `${a.report.lifts_open} of ${a.report.lifts}` : "n/a")],
@@ -273,7 +273,7 @@
       area.families.map((family) => h("span", { class: `badge ${family.toLowerCase()}` }, family)), icon(day?.code)),
     blackedOut(area, days()[0]) && h("span", { class: "blackout" }, `Blackout ${dayName(days()[0]).replace("Today", "today")}`),
     facts.map((key) => h("span", { class: "fact" },
-      h("span", null, key === "snow" ? `New, ${period()}` : FACTS[key][0]), h("strong", null, FACTS[key][1](area)))));
+      h("span", null, key === "snow" ? `Snow, ${period()}` : FACTS[key][0]), h("strong", null, FACTS[key][1](area)))));
   }
 
   function draw() {

@@ -2,17 +2,20 @@
 
 The resorts publish these on their own sites. They come from an MIT-licensed
 project that collects them: https://github.com/jacobschulman/ski-run-scraper
+It has nothing for Eldora, whose own daily report is read instead.
 
 To take a mountain's numbers off the page, set its "report_key" to null in
 site/data/resorts.json. The publish workflow runs this every few hours.
 """
 
+import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from common import fetch_json, load_resorts, save
+from common import fetch_json, fetch_text, load_resorts, save
 
 BASE = "https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data"
+ELDORA = "https://api.eldora.com/api/v1/dor/agent-friendly/snow-reports"
 NOT_DOWNHILL = {"uphill_trail", "cross_country_trail", "nordic"}
 OPEN = {"open", "scheduled", "expected"}
 # These say everything is closed while the mountain is running, or once the
@@ -115,14 +118,34 @@ def snow(entry, dates):
     return {"date": entry["date"], **found} if found else {}
 
 
-def reports(resorts, now, fetch):
+def eldora(text, dates):
+    """Base depth and 24-hour snow from Eldora's report, which is labeled lines above a written part.
+
+    It has no count of open trails or lifts. A number whose label is missing is left out.
+    """
+    published = re.search(r"Published Date: (\d{4}-\d\d-\d\d)", text)
+    if not published or published[1] not in dates:
+        return {}
+    labels = {"base_in": r"Base Depth: (\d+(?:\.\d+)?)", "last_24h_in": r"24 Hour Total: (\d+(?:\.\d+)?) inches"}
+    found = {name: float(match[1]) for name, label in labels.items() if (match := re.search(label, text))}
+    return {"date": published[1], **{name: int(n) if n.is_integer() else n for name, n in found.items()}} if found else {}
+
+
+def reports(resorts, now, fetch, fetch_page):
     latest = fetch(f"{BASE}/latest-snow.json")
     result = {}
     for resort in resorts:
         key = resort["report_key"]
         if key:
             zone = ZoneInfo(resort.get("timezone", "America/Denver"))
-            found = {**snow(latest.get(key), days(now, zone)), **terrain(key, now, zone, fetch)}
+            if key == "eldora":
+                try:
+                    found = eldora(fetch_page(ELDORA), days(now, zone))
+                except (OSError, ValueError) as error:
+                    print(f"Eldora's report couldn't be read: {error}")
+                    found = {}
+            else:
+                found = {**snow(latest.get(key), days(now, zone)), **terrain(key, now, zone, fetch)}
             if found.get("base_in") == 0 and found.get("trails_open"):
                 del found["base_in"]  # Some send 0 when they mean that they have no number.
             if found:
@@ -131,7 +154,7 @@ def reports(resorts, now, fetch):
 
 
 if __name__ == "__main__":
-    found = reports(load_resorts(), datetime.now(timezone.utc), lambda url: fetch_json(url, tries=1))
+    found = reports(load_resorts(), datetime.now(timezone.utc), lambda url: fetch_json(url, tries=1), fetch_text)
     if not found:
         raise SystemExit("There were no recent resort reports, so the last ones are kept.")
     save("reports.json", {"areas": found})
