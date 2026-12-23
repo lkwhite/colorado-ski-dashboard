@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass prices | Ski Pass Dashboard</title>
+<meta name="description" content="What Epic and Ikon passes cost in past seasons, when their prices rose, and what changed on each pass.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="passes">
+  <header class="ski-header">
+    <h1>Pass prices</h1>
+    <div id="pass-picker"></div>
+    <a href="./">Back to the dashboard</a>
+  </header>
+  <p id="pass-status" role="status">Loading pass prices…</p>
+  <div id="pass-history" hidden></div>
+  <footer class="muted">
+    <p>Adult prices for new buyers, before tax. Renewal, child, young adult, military and group prices differ.
+      They come from news reports and price trackers, checked <span id="pass-checked"></span>, and a rise's date can be off by a few days.</p>
+    <details><summary>Where each season's prices come from</summary><div id="pass-sources"></div></details>
+    <p>An unofficial page, not connected with any resort or pass. Check
+      <a href="https://www.epicpass.com/">epicpass.com</a> or <a href="https://www.ikonpass.com/">ikonpass.com</a> before you buy.</p>
+  </footer>
+</main>
+<script src="core.js"></script>
+<script src="data.js"></script>
+<script src="passes.js"></script>
+</body>
+</html>

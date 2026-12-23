@@ -44,6 +44,10 @@ ticket isn't accepted there, `full` that it takes a full Ikon Pass, `window` tha
 - **Fall:** from August, put next winter's opening days in `first`, and update `checked`. Before the season starts, clear the old `last`,
   and move `season`, `last_shown_from` and `off_season` on a year.
 
+`site/data/pass-prices.json` has past pass prices for `passes.html`: adult, new buyer, before tax. Each is the first day
+of a price, then the price, or `null` if the price wasn't found. Add a season at the top when passes launch in March, and check it after
+each rise (Memorial Day, Labor Day, early October and mid-November for Epic; mid-April and early October for Ikon) and in
+December for the last day sold. Reports often give the renewal price as the launch price.
 Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 
 ## Where the numbers come from

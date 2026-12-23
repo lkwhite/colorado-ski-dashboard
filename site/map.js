@@ -87,9 +87,14 @@ const SkiMap = (() => {
     const station = (a) => a.snow_depth?.inches;
     const resort = (a) => a.report?.base_in;
     const depth = has(resort) > has(station) && !colorado ? resort : station;
-    const value = (a) => (layer === "depth" ? depth(a) : snowOver(a, days));
-    const text = (a) => snowText(value(a), layer === "depth" ? 0 : 1);
-    const most = Math.max(layer === "depth" ? 30 : 12, ...areas.map((a) => value(a) ?? 0));
+    // What each choice shows, and the least that fills a stake.
+    const { title, value, digits, least } = {
+      depth: { title: "Snow depth", value: depth, digits: 0, least: 30 },
+      fresh: { title: "New snow, last 24 hours", value: (a) => a.report?.last_24h_in, digits: 0, least: 12 },
+      forecast: { title: `Snow forecast, ${period}`, value: (a) => snowOver(a, days), digits: 1, least: 12 },
+    }[layer];
+    const text = (a) => snowText(value(a), digits);
+    const most = Math.max(least, ...areas.map((a) => value(a) ?? 0));
     // A start far outside the region would shrink the mountains to a dot, so it's left off.
     const from = home()?.point;
     const around = (axis) => areas.map((a) => [a.lat, a.lon][axis]);
@@ -111,12 +116,13 @@ const SkiMap = (() => {
     if (mark) drawing.push(h("rect", { x: homeX - 6, y: homeY - 6, width: 12, height: 12, rx: 2, class: "home" }),
       h("text", { x: homeX, y: homeY - 11, "text-anchor": "middle" }, start ? (home().about ? `${state.zip.slice(0, 3)}xx` : state.zip) : "Denver"));
 
-    // The selected mountain and the visitor's own get their labels first.
-    const rank = ({ area }) => (area === chosen ? 0 : area.pass ? 1 : area.families.length ? 2 : 3);
+    // The selected mountain and the visitor's own get their labels first, and those without a number last.
+    const rank = ({ area }) => (area === chosen ? 0 : (area.pass ? 1 : area.families.length ? 2 : 3) + (missing(value(area)) ? 3 : 0));
     const buttons = [...stakes].sort((a, b) => rank(a) - rank(b)).map(({ area, x, y, tall }) => {
-      const mark = area === chosen ? "stake mine" : "stake";
+      const none = missing(value(area)); // An empty ring, so that it doesn't look like 0.
+      const mark = `stake${area === chosen ? " mine" : ""}${none ? " none" : ""}`;
       const label = place(x, y, tall, area.name, text(area), taken, area === chosen);
-      drawing.push(h("rect", { x: x - 4, y: y - tall, width: 8, height: tall, rx: 2, class: mark }), h("ellipse", { cx: x, cy: y, rx: 7, ry: 3, class: mark }),
+      drawing.push(!none && h("rect", { x: x - 4, y: y - tall, width: 8, height: tall, rx: 2, class: mark }), h("ellipse", { cx: x, cy: y, rx: 7, ry: 3, class: mark }),
         label && h("text", { x: label.x, y: label.y, "text-anchor": label.anchor, class: "amount" }, text(area)),
         label && h("text", { x: label.x, y: label.y + 14, "text-anchor": label.anchor, class: "small" }, area.name));
       // The button covers the stake and its label.
@@ -133,10 +139,11 @@ const SkiMap = (() => {
     const gusts = days.map((d) => dayOf(chosen, d)?.gust_mph).filter((v) => !missing(v));
     const note = layer === "depth"
       ? depth === resort ? `${chosen.name}: ${text(chosen)}. The resorts' own base depth.` : !near ? `There's no federal snow station near ${chosen.name}.` : `${chosen.name}: ${text(chosen)} at ${near.name}, ${feet(near.elevation_ft)}${chosen.snow_depth ? `, ${shortDate(chosen.snow_depth.date)}` : ""}. Measured at federal snow stations, not the resorts' own base depth.`
+      : layer === "fresh" ? `${chosen.name}: ${missing(value(chosen)) ? "no report" : `${text(chosen)}, reported ${shortDate(chosen.report.date)}`}.`
       : `${chosen.name}: ${text(chosen)}${gusts.length ? `, gusts to ${Math.round(Math.max(...gusts))} mph` : ""}. Forecast for ${period}, following the forecast length.`;
     return h("section", { class: "tile map", "aria-label": "Map" },
-      h("div", { class: "tile-head" }, h("h2", null, layer === "depth" ? "Snow depth" : `Snow forecast, ${period}`),
-        choices("Map shows", [["depth", "Depth"], ["new", "Forecast"]], layer, setLayer)),
+      h("div", { class: "tile-head" }, h("h2", null, title),
+        choices("Map shows", [["depth", "Depth"], ["fresh", "Last 24 h"], ["forecast", "Forecast"]], layer, setLayer)),
       h("div", { class: "map-area" }, h("svg", { viewBox: `0 0 ${WIDTH} ${HEIGHT}`, "aria-hidden": "true" }, drawing), buttons),
       h("p", { class: "muted" }, note));
   }
