@@ -1,0 +1,817 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-22",
+ "passes": [
+  {
+   "id": "epic",
+   "areas": {
+    "Park City": {
+     "access": "Unlimited",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "epic-local",
+   "areas": {
+    "Park City": {
+     "access": "Unlimited",
+     "blackouts": [
+      ["2026-11-27", "2026-11-28"],
+      ["2026-12-26", "2026-12-31"],
+      ["2027-01-16", "2027-01-16"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon",
+   "areas": {
+    "Deer Valley": {
+     "access": "7 days, reservation needed",
+     "blackouts": []
+    },
+    "Alta": {
+     "access": "7 days, shared between Alta and Snowbird",
+     "blackouts": []
+    },
+    "Snowbird": {
+     "access": "7 days, shared between Alta and Snowbird",
+     "blackouts": []
+    },
+    "Solitude": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Brighton": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Snowbasin": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Jackson Hole": {
+     "access": "7 days, reservation needed",
+     "blackouts": []
+    },
+    "Big Sky": {
+     "access": "7 days, without the tram",
+     "blackouts": []
+    },
+    "Schweitzer": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Sun Valley (Bald Mountain)": {
+     "access": "7 days, shared between Bald and Dollar mountains",
+     "blackouts": []
+    },
+    "Sun Valley (Dollar Mountain)": {
+     "access": "7 days, shared between Bald and Dollar mountains",
+     "blackouts": []
+    },
+    "Taos Ski Valley": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Snowy Range": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Tamarack": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-base",
+   "areas": {
+    "Deer Valley": {
+     "access": "3 days, reservation needed",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowbird": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Solitude": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Brighton": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Big Sky": {
+     "access": "5 days, without the tram",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Schweitzer": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Taos Ski Valley": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-session",
+   "areas": {
+    "Solitude": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Brighton": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Big Sky": {
+     "access": "2 to 4 days in all, by pass, without the tram",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Schweitzer": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Taos Ski Valley": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  }
+ ],
+ "resorts": [
+  {
+   "name": "Park City",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 40.654,
+   "lon": -111.551,
+   "base_ft": 6800,
+   "top_ft": 10026,
+   "door": [40.651, -111.508],
+   "station": {
+    "id": "814:UT:SNTL",
+    "name": "Thaynes Canyon",
+    "elevation_ft": 9260,
+    "miles_away": 2
+   },
+   "roads": [],
+   "status_url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "Mountain Village needs a reservation until noon, and is free after that.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "First Time and Main lots, Mountain Village",
+      "cost": "$29",
+      "note": "December 14 to April 3. Free with four or more people, while spaces last"
+     },
+     {
+      "name": "Mountain Village garage",
+      "cost": "$50",
+      "note": "Reserve up to 72 hours ahead"
+     },
+     {
+      "name": "Canyons Village garage",
+      "cost": "$29",
+      "note": "Free after noon"
+     },
+     {
+      "name": "Ecker Hill and Richardson Flat park-and-rides",
+      "cost": "Free",
+      "note": "Free bus"
+     }
+    ]
+   },
+   "report_key": "parkcity"
+  },
+  {
+   "name": "Deer Valley",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 40.618,
+   "lon": -111.478,
+   "base_ft": 6530,
+   "top_ft": 9570,
+   "door": [40.637, -111.478],
+   "station": {
+    "id": "814:UT:SNTL",
+    "name": "Thaynes Canyon",
+    "elevation_ft": 9260,
+    "miles_away": 3
+   },
+   "roads": [],
+   "status_url": "https://www.deervalley.com/explore-the-mountain/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.deervalley.com/about-us/faqs",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.deervalley.com/plan-your-trip/getting-here",
+    "note": "The page still shows some of an earlier season's dates.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Snow Park Lodge lots",
+      "cost": "Free",
+      "note": "Lot 2 is kept for cars with three or more people on busy days"
+     },
+     {
+      "name": "Deer Valley East Village",
+      "cost": "Free",
+      "note": ""
+     },
+     {
+      "name": "Richardson Flat park-and-ride",
+      "cost": "Free",
+      "note": "Overflow, with a free bus"
+     }
+    ]
+   },
+   "report_key": "deervalley"
+  },
+  {
+   "name": "Alta",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 40.579,
+   "lon": -111.624,
+   "base_ft": 8530,
+   "top_ft": 11068,
+   "door": [40.588, -111.638],
+   "station": {
+    "id": "766:UT:SNTL",
+    "name": "Snowbird",
+    "elevation_ft": 9170,
+    "miles_away": 2
+   },
+   "roads": [],
+   "status_url": "https://www.alta.com/lift-terrain-status",
+   "lift_hours": {
+    "open": "09:15",
+    "close": "16:30",
+    "url": "https://www.alta.com/about",
+    "note": "Supreme closes at 3:30 PM, and Sugarloaf and Wildcat at 4 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.alta.com/getting-here/parking-info",
+    "note": "Reservations are needed 8 AM to 1 PM, Friday to Sunday and holidays, December 11 to April 4.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "All lots, with a reservation",
+      "cost": "$25",
+      "note": "$10 with a lift ticket bought online"
+     },
+     {
+      "name": "All lots, Monday to Thursday",
+      "cost": "Free",
+      "note": "After 8 AM, except holidays"
+     },
+     {
+      "name": "All lots after 1 PM",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "alta"
+  },
+  {
+   "name": "Snowbird",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 40.568,
+   "lon": -111.653,
+   "base_ft": 7760,
+   "top_ft": 11000,
+   "door": [40.581, -111.656],
+   "station": {
+    "id": "766:UT:SNTL",
+    "name": "Snowbird",
+    "elevation_ft": 9170,
+    "miles_away": 0
+   },
+   "roads": [],
+   "status_url": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.snowbird.com/the-mountain/parking/parking-overview/",
+    "note": "Paid prices vary by date and lot. Unsold paid spaces are free from 1 PM.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Entry 1, Wilbere Hill, Main Lot and Bypass Road",
+      "cost": "Free",
+      "note": "First come, first served"
+     },
+     {
+      "name": "Lower Gad Valley, Pond and Tower lots",
+      "cost": "From $30",
+      "note": "Reserve online"
+     },
+     {
+      "name": "Upper Gad Valley Lot",
+      "cost": "Free for season passholders",
+      "note": "Reservation needed"
+     }
+    ]
+   },
+   "report_key": "snowbird"
+  },
+  {
+   "name": "Solitude",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 40.613,
+   "lon": -111.603,
+   "base_ft": 7994,
+   "top_ft": 10488,
+   "door": [40.62, -111.592],
+   "station": {
+    "id": "366:UT:SNTL",
+    "name": "Brighton",
+    "elevation_ft": 8790,
+    "miles_away": 1
+   },
+   "roads": [],
+   "status_url": "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps",
+   "lift_hours": {
+    "open": "08:00",
+    "close": "16:00",
+    "url": "https://www.solitudemountain.com/mountain-and-village/mountain-information/hours-of-operation",
+    "note": "Apex, Moonbeam and Link open at 8 AM; the others open at 9 AM. Summit and Honeycomb close at 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.solitudemountain.com/discover-solitude/getting-here-parking",
+    "note": "Reservations are needed before 11 AM, Friday to Sunday and holidays, until March 28.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Moonbeam Lot, Monday to Thursday",
+      "cost": "Free",
+      "note": "Except holidays"
+     },
+     {
+      "name": "Moonbeam Lot, Friday to Sunday and holidays",
+      "cost": "$35",
+      "note": "Free with four or more people, or after 11 AM"
+     }
+    ]
+   },
+   "report_key": "solitude"
+  },
+  {
+   "name": "Brighton",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 40.593,
+   "lon": -111.581,
+   "base_ft": 8755,
+   "top_ft": 10500,
+   "door": [40.598, -111.583],
+   "station": {
+    "id": "366:UT:SNTL",
+    "name": "Brighton",
+    "elevation_ft": 8790,
+    "miles_away": 0
+   },
+   "roads": [],
+   "status_url": "https://www.brightonresort.com/conditions",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.brightonresort.com/hours",
+    "note": "Night skiing runs until 9 PM every day but Tuesday, except Christmas Eve, Christmas Day and New Year's Eve.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide",
+    "note": "Reservations are needed before noon, Friday to Sunday and holidays, until April 18.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Friday to Sunday and holidays",
+      "cost": "$25",
+      "note": "$10 with four or more people; free from noon"
+     },
+     {
+      "name": "Monday to Thursday",
+      "cost": "Free",
+      "note": "Except holidays"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Snowbasin",
+   "country": "US",
+   "state": "UT",
+   "timezone": "America/Denver",
+   "lat": 41.199,
+   "lon": -111.862,
+   "base_ft": 6316,
+   "top_ft": 9570,
+   "door": [41.216, -111.857],
+   "station": {
+    "id": "332:UT:SNTL",
+    "name": "Ben Lomond Peak",
+    "elevation_ft": 7690,
+    "miles_away": 13
+   },
+   "roads": [],
+   "status_url": "https://www.snowbasin.com/the-mountain/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.snowbasin.com/the-mountain/mountain-report",
+    "note": "Opens at 10 AM on Christmas Day. Some lifts close at 3 or 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.snowbasin.com/about/faqs",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Earl's, Maples, Canyon Rim, Wildcat and Green Pond lots",
+      "cost": "Free",
+      "note": "Free shuttles; the front of Earl's is kept for cars with three or more people"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Jackson Hole",
+   "country": "US",
+   "state": "WY",
+   "timezone": "America/Denver",
+   "lat": 43.596,
+   "lon": -110.847,
+   "base_ft": 6311,
+   "top_ft": 10450,
+   "door": [43.588, -110.828],
+   "station": {
+    "id": "689:WY:SNTL",
+    "name": "Phillips Bench",
+    "elevation_ft": 8170,
+    "miles_away": 6
+   },
+   "roads": [],
+   "status_url": "https://jacksonhole.com/mountain-status.html",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://www.jacksonhole.com/help",
+    "note": "The tram's last ride is at 3:30 PM. Only Apres Vous, Teewinot and Sweetwater open at 8:30 on weekends.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.jacksonhole.com/by-car",
+    "note": "Peak days are December 26 to 31, January 16 to 17, February 12 to 15, and weekends from January 2 to March 21.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Stilson",
+      "cost": "Free",
+      "note": "About 7 miles away, with a free shuttle"
+     },
+     {
+      "name": "Ranch Lot",
+      "cost": "$18, or $25 on peak days",
+      "note": "Less with three people, and free with four or more"
+     },
+     {
+      "name": "Base, Mid and Upper Village lots",
+      "cost": "$35, or $45 on peak days",
+      "note": "$10 from 1 to 3 PM"
+     }
+    ]
+   },
+   "report_key": "jacksonhole"
+  },
+  {
+   "name": "Big Sky",
+   "country": "US",
+   "state": "MT",
+   "timezone": "America/Denver",
+   "lat": 45.283,
+   "lon": -111.423,
+   "base_ft": 7500,
+   "top_ft": 11166,
+   "door": [45.284, -111.401],
+   "station": {
+    "id": "590:MT:SNTL",
+    "name": "Lone Mountain",
+    "elevation_ft": 8820,
+    "miles_away": 1
+   },
+   "roads": [],
+   "status_url": "https://bigskyresort.com/lifts",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.bigskyresort.com/hours",
+    "note": "The page doesn't say which season these hours are for.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.bigskyresort.com/getting-here/parking",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Mountain Village and Madison Base lots",
+      "cost": "Free",
+      "note": "Free shuttles 8 AM to 6 PM from the Mountain Village lots"
+     },
+     {
+      "name": "The Exchange",
+      "cost": "Paid",
+      "note": "Closest to the lifts; the page gives no price"
+     }
+    ]
+   },
+   "report_key": "bigsky"
+  },
+  {
+   "name": "Schweitzer",
+   "country": "US",
+   "state": "ID",
+   "timezone": "America/Los_Angeles",
+   "lat": 48.381,
+   "lon": -116.623,
+   "base_ft": 3960,
+   "top_ft": 6400,
+   "door": [48.369, -116.623],
+   "station": {
+    "id": "738:ID:SNTL",
+    "name": "Schweitzer Basin",
+    "elevation_ft": 6090,
+    "miles_away": 1
+   },
+   "roads": [],
+   "status_url": "https://www.schweitzer.com/mountain-info/mountain-report",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.schweitzer.com/mountain-info/shuttles-parking",
+    "note": "A free shuttle also runs from the Red Barn at the bottom of the mountain road.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lakeview Lot",
+      "cost": "Free Monday to Thursday",
+      "note": "$25 Friday to Sunday and holidays"
+     },
+     {
+      "name": "Gateway Lot",
+      "cost": "Free",
+      "note": "Short walk to the Village"
+     },
+     {
+      "name": "Fall Line Lot",
+      "cost": "Free",
+      "note": "Take the Creekside Express lift or the shuttle"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Sun Valley (Bald Mountain)",
+   "country": "US",
+   "state": "ID",
+   "timezone": "America/Denver",
+   "lat": 43.664,
+   "lon": -114.393,
+   "base_ft": 5750,
+   "top_ft": 9150,
+   "door": [43.672, -114.366],
+   "station": {
+    "id": "895:ID:SNTL",
+    "name": "Chocolate Gulch",
+    "elevation_ft": 6310,
+    "miles_away": 7
+   },
+   "roads": [],
+   "status_url": "https://www.sunvalley.com/the-mountain/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.sunvalley.com/the-mountain/hours-of-operation",
+    "note": "Upper lifts close between 2:45 and 3:45 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.sunvalley.com/about/getting-around/",
+    "note": "The page doesn't name the lots.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Mountain base areas and Sun Valley Village",
+      "cost": "Free",
+      "note": "Free Mountain Rides bus between them"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Sun Valley (Dollar Mountain)",
+   "country": "US",
+   "state": "ID",
+   "timezone": "America/Denver",
+   "lat": 43.684,
+   "lon": -114.345,
+   "base_ft": 6010,
+   "top_ft": 6638,
+   "door": [43.688, -114.352],
+   "station": {
+    "id": "895:ID:SNTL",
+    "name": "Chocolate Gulch",
+    "elevation_ft": 6310,
+    "miles_away": 7
+   },
+   "roads": [],
+   "status_url": "https://www.sunvalley.com/the-mountain/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.sunvalley.com/the-mountain/hours-of-operation",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.sunvalley.com/about/getting-around/",
+    "note": "The page doesn't name the lots.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Mountain base areas and Sun Valley Village",
+      "cost": "Free",
+      "note": "Free Mountain Rides bus between them"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Taos Ski Valley",
+   "country": "US",
+   "state": "NM",
+   "timezone": "America/Denver",
+   "lat": 36.58,
+   "lon": -105.451,
+   "base_ft": 9350,
+   "top_ft": 12481,
+   "door": [36.596, -105.454],
+   "station": {
+    "id": "1168:NM:SNTL",
+    "name": "Taos Powderhorn",
+    "elevation_ft": 11020,
+    "miles_away": 0
+   },
+   "roads": [],
+   "status_url": "https://www.skitaos.com/weather",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "taos"
+  },
+  {
+   "name": "Snowy Range",
+   "country": "US",
+   "state": "WY",
+   "timezone": "America/Denver",
+   "lat": 41.338,
+   "lon": -106.18,
+   "base_ft": 8798,
+   "top_ft": 9663,
+   "door": [41.345, -106.175],
+   "station": {
+    "id": "367:WY:SNTL",
+    "name": "Brooklyn Lake",
+    "elevation_ft": 10250,
+    "miles_away": 3
+   },
+   "roads": [],
+   "status_url": "https://snowyrangeski.com/lifts-and-trails-report/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://snowyrangeski.com/hours-and-directions/",
+    "note": "The Sundance lift closes at 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Tamarack",
+   "country": "US",
+   "state": "ID",
+   "timezone": "America/Denver",
+   "lat": 44.683,
+   "lon": -116.144,
+   "base_ft": 4900,
+   "top_ft": 7700,
+   "door": [44.67, -116.123],
+   "station": {
+    "id": "782:ID:SNTL",
+    "name": "Puhi Flat",
+    "elevation_ft": 6240,
+    "miles_away": 8
+   },
+   "roads": [],
+   "status_url": "https://tamarackidaho.com/the-mountain/snow-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://tamarackidaho.com/the-mountain/snow-report",
+    "note": "Some lifts close at 2:30 or 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  }
+ ]
+}
