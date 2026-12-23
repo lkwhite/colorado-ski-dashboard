@@ -18,6 +18,22 @@
    "name": "Ikon Base Pass"
   }
  ],
+ "session": {
+  "id": "ikon-session",
+  "name": "Ikon Session Pass",
+  "days": [
+   {"days": 2, "launch": 299, "last": 369},
+   {"days": 3, "launch": 399, "last": 499},
+   {"days": 4, "launch": 499, "last": 599}
+  ],
+  "sources": ["https://blog.sugarbush.com/guides/26-27-season-passes-are-launching-heres-the-guide/", "https://snowguide.com/passes/ikon"]
+ },
+ "limits": {
+  "epic": [{"days": 7, "mountains": ["Telluride"]}],
+  "epic-local": [{"days": 10, "mountains": ["Vail", "Beaver Creek"]}],
+  "ikon": [{"days": 7, "mountains": ["Snowmass", "Aspen Mountain", "Aspen Highlands", "Buttermilk"]}],
+  "ikon-base": [{"days": 5, "mountains": ["Steamboat"]}, {"days": 5, "mountains": ["Snowmass"]}]
+ },
  "seasons": [
   {
    "season": "2026-27",

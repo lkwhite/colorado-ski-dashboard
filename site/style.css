@@ -68,12 +68,32 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .scroller { overflow-x: auto; }
 .blackout { color: var(--warn); font-size: .875rem; font-weight: 600; }
 
-/* The page of past pass prices */
+/* The passes page */
 .passes { max-width: 1080px; }
 .ski-header > a { min-height: 40px; line-height: 40px; }
 .passes .ski-header > a { margin-left: auto; }
 #pass-status:empty { display: none; }
-#pass-history:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pass-view:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#pass-plan:not([hidden]) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+.plan-row { display: grid; grid-template-columns: minmax(0, 1fr) 68px 68px 44px; gap: 8px; align-items: center; }
+.plan-row input { width: 100%; min-height: 44px; padding: 0 8px; }
+.plan-row button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.25rem; }
+.plan-row.head { align-items: end; }
+.tile .plan-rows { display: grid; gap: 8px; }
+#pass-plan select { width: 100%; min-height: 44px; }
+#pass-plan .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#pass-plan .actions button, #pass-plan .more { min-height: 44px; }
+#pass-plan summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.results { display: grid; gap: 16px; }
+#pass-plan .own { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; }
+#pass-plan .own input { width: 110px; min-height: 44px; }
+.tile .mixes { display: grid; }
+.mixes li { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+.mixes li:first-child { border-top: 0; padding-top: 0; }
+.mixes .fact { font-size: 1.125rem; }
+.mixes .fact span { color: var(--ink); font-weight: 600; }
+.mixes .meter { margin: 0; background: var(--line); }
+.mixes .meter div { background: var(--snow); }
 #pass-history > .tile:first-child { grid-column: 1 / -1; }
 #pass-history th:nth-child(2) { text-align: right; }
 #pass-history td:nth-child(2) { text-align: right; }
@@ -91,11 +111,11 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .changes { display: grid; gap: 14px; }
 .passes footer summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; }
 @media (max-width: 760px) {
-  #pass-history:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .pass-view:not([hidden]), #pass-plan:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   .passes .tile { padding: 16px; }
   .passes .ski-header > a { margin-left: 0; }
   #pass-history th, #pass-history td { padding: 8px 5px; }
-  #pass-picker .choices button { padding: 0 10px; }
+  .passes .choices button { padding: 0 10px; }
 }
 
 /* Tiles */

@@ -1,7 +1,8 @@
 "use strict";
 
-// The page of past pass prices: a timeline of the chosen pass, its price
-// rises, every pass's launch price, and what changed on the chosen pass.
+// The passes page. It has the planner in plan.js, and past prices: a timeline
+// of the chosen pass, its price rises, every pass's launch price, and what
+// changed on the chosen pass.
 (() => {
   const dollars = (n) => `$${n.toLocaleString("en-US")}`;
   const shortDate = (date) => wallClock(date, { month: "short", day: "numeric" });
@@ -90,14 +91,13 @@
 
   function draw() {
     const { name } = data.passes.find((p) => p.id === chosen);
-    redraw($("pass-picker"), choices("Pass", data.passes.map((p) => [p.id, p.name.replace(" Pass", "")]), chosen, (id) => {
+    const picker = choices("Pass", data.passes.map((p) => [p.id, p.name.replace(" Pass", "")]), chosen, (id) => {
       chosen = id;
-      history.replaceState(null, "", `?pass=${id}`);
-      draw();
-    }));
+      open("prices");
+    });
     const tile = (title, ...content) => h("section", { class: "tile" }, h("h2", null, title), content);
-    $("pass-history").replaceChildren(
-      tile(`${name} through the year`, h("div", { class: "timeline" }),
+    redraw($("pass-history"),
+      h("section", { class: "tile" }, h("div", { class: "tile-head" }, h("h2", null, `${name} through the year`), picker), h("div", { class: "timeline" }),
         h("p", { class: "muted" }, "The scale starts at the lowest price shown, not at zero.",
           seasons().some((s) => s.steps.some(([, price]) => missing(price))) && " A gap means the price then wasn't found.")),
       tile(`Each ${name} price`, rises()),
@@ -107,23 +107,34 @@
     drawTimeline();
   }
 
+  // The address says which view is open, and which pass, so that either can be linked to.
+  function open(view) {
+    history.replaceState(null, "", view === "prices" ? `?pass=${chosen}` : location.pathname);
+    redraw($("pass-views"), choices("View", [["plan", "Plan a season"], ["prices", "Past prices"]], view, open));
+    $("pass-plan").hidden = view !== "plan";
+    $("pass-history").hidden = view !== "prices";
+    if (view === "prices") draw();
+  }
+
   const host = (url) => new URL(url).hostname.replace("www.", "").replace("headless.", "");
   const links = (urls) => urls.flatMap((url, i) => [i > 0 && ", ", h("a", { href: url }, host(url))]);
 
-  Data.file("pass-prices").then((loaded) => {
+  Promise.all([Data.file("pass-prices"), Data.file("resorts"), Data.file("drives").catch(() => null)]).then(([loaded, places, drives]) => {
     data = loaded;
+    const asked = new URLSearchParams(location.search).get("pass");
     const known = (id) => data.passes.some((p) => p.id === id);
-    chosen = [new URLSearchParams(location.search).get("pass"), ...recall("passes", []), data.passes[0].id].find(known);
+    chosen = [asked, ...recall("passes", []), data.passes[0].id].find(known);
     $("pass-checked").textContent = wallClock(data.checked, { month: "long", day: "numeric", year: "numeric" });
     $("pass-sources").replaceChildren(
       ...data.seasons.map((s) => h("p", null, `${s.season}: `, links(s.sources), ".")),
+      h("p", null, "Ikon Session Pass: ", links(data.session.sources), "."),
       h("p", null, "Earlier launches: ", links(data.earlier_launches.sources), "."));
     $("pass-status").textContent = "";
-    $("pass-history").hidden = false;
-    draw();
+    Plan.start($("pass-plan"), data, places, drives);
+    open(known(asked) ? "prices" : "plan");
     let width = chartWidth();
     addEventListener("resize", () => {
-      if (chartWidth() === width) return;
+      if (!chartWidth() || chartWidth() === width) return;
       width = chartWidth();
       drawTimeline();
     });

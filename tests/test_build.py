@@ -133,9 +133,34 @@ class PassPrices(unittest.TestCase):
                     self.assertIsNotNone(steps[-1][1])
         for season in data["earlier_launches"]["seasons"]:
             self.assertEqual(set(season["prices"]), ids)
+        for option in data["session"]["days"]:
+            self.assertLess(option["launch"], option["last"])
         for change in data["changes"]:
             self.assertLessEqual(set(change["passes"]), ids)
             self.assertTrue(change["url"].startswith("https://"))
+
+
+    def test_day_limits_match_what_the_dashboard_says(self):
+        limits = json.loads((ROOT / "site/data/pass-prices.json").read_text(encoding="utf-8"))["limits"]
+        for a_pass in PLACES["passes"]:
+            if a_pass["id"] == "ikon-session":
+                continue  # Its days are the pass itself.
+            limited = {name: area["access"] for name, area in a_pass["areas"].items() if area["access"] != "Unlimited"}
+            groups = limits.get(a_pass["id"], [])
+            self.assertEqual(sorted(limited), sorted(name for group in groups for name in group["mountains"]))
+            for group in groups:
+                for name in group["mountains"]:
+                    with self.subTest(a_pass=a_pass["id"], name=name):
+                        self.assertTrue(limited[name].startswith(f"{group['days']} days"))
+                        shared = {other for other in a_pass["areas"] if other != name and other in limited[name]}
+                        self.assertEqual(shared, set(group["mountains"]) - {name})
+
+    def test_epic_and_ikon_share_no_mountain(self):
+        # The planner adds up a mix's days without checking for overlap.
+        found = {}
+        for a_pass in PLACES["passes"]:
+            found.setdefault(a_pass["family"], set()).update(a_pass["areas"])
+        self.assertFalse(found["Epic"] & found["Ikon"])
 
 
 class Drives(unittest.TestCase):
