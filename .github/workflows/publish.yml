@@ -21,7 +21,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -40,7 +40,8 @@ jobs:
           path: |
             site/data/drives.json
             site/data/neighbors.json
-          key: drives-${{ hashFiles('build/drives.py', 'build/*zips.json', 'site/data/resorts.json') }}
+            site/data/far-*.json
+          key: drives-${{ hashFiles('build/drives.py', 'build/*zips.json', 'site/data/resorts.json', 'site/data/regions.json', 'site/data/regions/*.json', 'site/data/places.json') }}
       - name: Measure drive times
         id: measure
         if: steps.drives.outputs.cache-hit != 'true'
@@ -53,6 +54,7 @@ jobs:
           path: |
             site/data/drives.json
             site/data/neighbors.json
+            site/data/far-*.json
           key: ${{ steps.drives.outputs.cache-primary-key }}
 
       # If a source can't be reached, the page keeps its last numbers, with their dates.

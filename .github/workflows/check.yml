@@ -1,0 +1,34 @@
+name: Check
+
+# Tests a pull request, and measures and fetches its numbers without publishing them.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover tests
+      - name: Look for saved drive times
+        id: drives
+        uses: actions/cache@v6
+        with:
+          path: |
+            site/data/drives.json
+            site/data/neighbors.json
+            site/data/far-*.json
+          key: drives-${{ hashFiles('build/drives.py', 'build/*zips.json', 'site/data/resorts.json', 'site/data/regions.json', 'site/data/regions/*.json', 'site/data/places.json') }}
+      - name: Measure drive times
+        if: steps.drives.outputs.cache-hit != 'true'
+        run: python build/drives.py
+      - run: python build/reports.py
+      - run: python build/snow.py
+      - run: python build/summary.py
+      - run: python build/bundle.py check

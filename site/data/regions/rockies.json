@@ -155,7 +155,7 @@
    "id": "ikon-session",
    "areas": {
     "Solitude": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -163,7 +163,7 @@
      ]
     },
     "Brighton": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -171,7 +171,7 @@
      ]
     },
     "Big Sky": {
-     "access": "2 to 4 days in all, by pass, without the tram",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain, without the tram",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -179,7 +179,7 @@
      ]
     },
     "Schweitzer": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -187,7 +187,7 @@
      ]
     },
     "Taos Ski Valley": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],

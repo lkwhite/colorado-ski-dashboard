@@ -5,7 +5,7 @@ The figures are from OpenSkiStats, which measures the ski runs in OpenStreetMap.
 They are shares of the runs' vertical drop, and are licensed ODbL 1.0.
 """
 
-from common import fetch_json, load_resorts, save
+from common import fetch_json, load_regions, save
 
 URL = "https://raw.githubusercontent.com/dhimmel/openskistats/gh-pages/data/ski-areas.json"
 
@@ -31,4 +31,4 @@ def slopes(resorts, report):
 
 
 if __name__ == "__main__":
-    save("slopes.json", slopes(load_resorts(), fetch_json(URL)))
+    save("slopes.json", slopes(load_regions()[0]["resorts"], fetch_json(URL)))

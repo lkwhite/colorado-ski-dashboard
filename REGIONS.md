@@ -1,8 +1,8 @@
 # Adding a region
 
 Each region is two files, so that regions can be added without touching each other.
-Colorado is still in `site/data/resorts.json` and `slopes.json`. The page doesn't
-read the region files yet.
+Colorado is in `site/data/resorts.json` and `slopes.json`. `site/data/regions.json`
+lists the regions on the page's menu. After adding one, run `build/places.py`.
 
 | Region | Files in `site/data/regions/` |
 | --- | --- |

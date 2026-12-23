@@ -17,7 +17,7 @@ NOT_DOWNHILL = {"uphill_trail", "cross_country_trail", "nordic"}
 OPEN = {"open", "scheduled", "expected"}
 # These say everything is closed while the mountain is running, or once the
 # lifts stop for the day, so a count would look as if the mountain were shut.
-NO_LIFT_COUNT = {"telluride", "alta", "jacksonhole", "northstar", "mammoth", "junemountain", "stevenspass"}
+NO_LIFT_COUNT = {"telluride", "alta", "jacksonhole", "northstar", "mammoth", "junemountain", "stevenspass", "stratton"}
 NO_TRAIL_COUNT = {"alta", "stevenspass", "revelstoke"}
 
 
@@ -81,6 +81,8 @@ def reports(resorts, now, fetch):
         if key:
             zone = ZoneInfo(resort.get("timezone", "America/Denver"))
             found = {**snow(latest.get(key), days(now, zone)), **terrain(key, now, zone, fetch)}
+            if found.get("base_in") == 0 and found.get("trails_open"):
+                del found["base_in"]  # Some send 0 when they mean that they have no number.
             if found:
                 result[resort["name"]] = found
     return result

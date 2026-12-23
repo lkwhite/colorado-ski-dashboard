@@ -3,6 +3,11 @@
 Colorado goes in site/data/drives.json. The neighbors go in neighbors.json, which
 the browser loads only for a ZIP code that isn't in the first.
 
+For everywhere else, and for the other regions, it measures from the middle of
+each three-digit ZIP area instead. Those drives are rounded, and go in one
+far-<region>.json for each region. Measuring every ZIP code to every mountain
+would ask far too much of the route service.
+
 The browser looks a visitor's ZIP code up in these files, so the ZIP code never
 leaves it. The publish workflow runs this only when this file, the ZIP codes or
 resorts.json change, because the OSRM route service is for light use.
@@ -17,7 +22,8 @@ import json
 import time
 from pathlib import Path
 
-from common import fetch_json, load_resorts, save
+from common import fetch_json, load_regions, read, save
+from places import miles
 
 URL = "https://router.project-osrm.org/table/v1/driving/"
 MOST_POINTS = 100  # The most the service takes at once.
@@ -34,6 +40,24 @@ GATES = {
     "Empire": (39.761, -105.685),  # US 40, before Berthoud Pass.
     "Walden": (40.732, -106.283),  # CO 125 from the north, over Willow Creek Pass.
 }
+# Mountains elsewhere whose quickest summer road closes: the towns that winter
+# drives go through, and the area (south, north, west, east) that needs no detour.
+WINTER = {
+    "Mammoth Mountain": (["Carson Valley", "Inyokern"], (35.7, 38.6, -119.3, -105)),  # Tioga and Sonora passes
+    "June Mountain": (["Carson Valley", "Inyokern"], (35.7, 38.6, -119.3, -105)),
+    "Crystal Mountain (WA)": (["Enumclaw"], (46.8, 47.25, -122.1, -121.3)),  # Chinook and Cayuse passes
+    "Mt. Bachelor": (["Bend"], (43.9, 44.2, -121.8, -121.2)),  # Cascade Lakes Highway
+    "Stowe": (["Stowe village"], (44.4, 44.56, -72.9, -72.6)),  # Smugglers' Notch
+    "Brighton": (["Cottonwood Heights"], (40.57, 40.66, -111.8, -111.56)),  # Guardsman Pass
+    "Solitude": (["Cottonwood Heights"], (40.57, 40.66, -111.8, -111.56)),
+    "Snowy Range": (["Laramie"], (41.2, 41.5, -106.3, -105.4)),  # WY 130
+}
+GATES |= {
+    "Carson Valley": (38.954, -119.766), "Inyokern": (35.647, -117.813), "Enumclaw": (47.204, -121.991),
+    "Bend": (44.058, -121.315), "Stowe village": (44.465, -72.687), "Cottonwood Heights": (40.620, -111.788),
+    "Laramie": (41.311, -105.591),
+}
+FARTHEST = 16 * 60  # Minutes. Nobody needs a longer drive than this.
 ASPEN = {"Aspen Mountain", "Aspen Highlands", "Buttermilk", "Snowmass"}
 SOUTHWEST = {"Telluride", "Purgatory", "Silverton Mountain"}
 GRAND = {"Winter Park", "Granby Ranch"}  # Just west of Trail Ridge Road.
@@ -57,6 +81,9 @@ def ways(start, resort):
         return ["Empire"] if estes else ["Empire", "Walden"]
     if estes:
         return ["Lyons"]
+    if resort in WINTER:
+        towns, free = WINTER[resort]
+        return [None] if inside(start, *free) else towns
     return [None]
 
 
@@ -81,11 +108,12 @@ def add(first, second):
 
 
 def drives(zips, resorts, measure=table):
+    """For each ZIP code: latitude, longitude, and minutes and miles to every mountain."""
     doors = [tuple(r["door"]) for r in resorts]
     starts = [tuple(point) for point in zips.values()]
-    names = list(GATES)
-    from_start = measure(starts, doors + list(GATES.values()))
-    from_gate = dict(zip(names, measure(list(GATES.values()), doors)))
+    names = sorted({way for r in resorts for start in starts for way in ways(start, r["name"]) if way})
+    from_start = measure(starts, doors + [GATES[n] for n in names])
+    from_gate = dict(zip(names, measure([GATES[n] for n in names], doors))) if names else {}
     result = {}
     for (code, start), row in zip(zips.items(), from_start):
         to_gate = dict(zip(names, row[len(doors):]))
@@ -98,6 +126,21 @@ def drives(zips, resorts, measure=table):
     return {"resorts": [r["name"] for r in resorts], "zips": result}
 
 
+def far(places, resorts, measure=table):
+    """Rounded drives from the three-digit ZIP areas within reach of a region's mountains."""
+    near = {code: (lat, lon) for code, (lat, lon, _) in places.items()
+            if min(miles((lat, lon), r["door"]) for r in resorts) < 800}
+    areas = {}
+    for some in (resorts[i:i + 30] for i in range(0, len(resorts), 30)):
+        for code, (_, _, row) in drives(near, some, measure)["zips"].items():
+            areas.setdefault(code, []).extend(
+                d and d[0] <= FARTHEST and [10 * round(d[0] / 10), 5 * round(d[1] / 5)] or None for d in row)
+    return {"resorts": [r["name"] for r in resorts], "areas": {code: row for code, row in areas.items() if any(row)}}
+
+
 if __name__ == "__main__":
+    regions = load_regions()
     for zips, name in (("zips.json", "drives.json"), ("neighbor-zips.json", "neighbors.json")):
-        save(name, drives(json.loads((Path(__file__).parent / zips).read_text()), load_resorts()))
+        save(name, drives(json.loads((Path(__file__).parent / zips).read_text()), regions[0]["resorts"]))
+    for region in regions:
+        save(f"far-{region['id']}.json", far(read("places"), region["resorts"]))
