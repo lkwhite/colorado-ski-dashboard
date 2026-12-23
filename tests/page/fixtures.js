@@ -38,13 +38,13 @@ function forecast(url, now) {
   return lats.map((lat, i) => {
     const resort = resorts.find((r) => String(r.lat) === lat && String(r.lon) === lons[i]);
     const today = localDate(now, resort.timezone ?? "America/Denver");
-    const time = Array.from({ length: 7 }, (_, n) => dayAfter(today, n));
+    const time = Array.from({ length: Number(params.get("forecast_days")) }, (_, n) => dayAfter(today, n));
     const hours = time.flatMap((date) => Array.from({ length: 24 }, (_, hour) => `${date}T${String(hour).padStart(2, "0")}:00`));
     const cooler = Math.round(Number(heights[i]) / 200); // Higher is colder.
     return {
       daily_units: { snowfall_sum: "inch" }, hourly_units: { snowfall: "inch" },
       daily: {
-        time, weather_code: time.map((_, n) => [73, 0, 3, 45, 61, 85, 2][n]), snowfall_sum: time.map((_, n) => n),
+        time, weather_code: time.map((_, n) => [73, 0, 3, 45, 61, 85, 2][n % 7]), snowfall_sum: time.map((_, n) => n % 7),
         temperature_2m_max: time.map(() => 50 - cooler), temperature_2m_min: time.map(() => 32 - cooler),
         wind_speed_10m_max: time.map(() => 12), wind_gusts_10m_max: time.map(() => 30),
         sunrise: time.map((d) => `${d}T07:15`), sunset: time.map((d) => `${d}T16:40`),
@@ -91,7 +91,7 @@ const test = base.extend({
       // now: the clock, which stands still. files: replacements for data files, as
       // an object, a function of the usual one, or a string sent as it is, and null for
       // one that's missing. weather: "down", "slow", or a function of the usual answer.
-      // storage: what the browser kept from an earlier visit. { raw: "..." } is kept as it is. { raw: "..." } is kept as it is.
+      // storage: what the browser kept from an earlier visit. { raw: "..." } is kept as it is.
       async open({ url = "", now = NOW, files: changed = {}, weather, storage } = {}) {
         await page.clock.setFixedTime(new Date(now));
         const standIns = fetched(now);

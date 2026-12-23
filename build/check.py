@@ -24,7 +24,8 @@ SNOW = {"base_in": (0, 300, 36), "last_24h_in": (0, 60, None), "last_7d_in": (0,
 DEPTH = (0, 350, 36)  # The same for snow stations.
 SPEED = (15, 80)  # Miles an hour, on average, for a drive of 20 miles or more.
 # Drives that are known well enough to notice a mistake in the routes: fewest and most minutes.
-KNOWN_DRIVES = {("80202", "Vail"): (85, 140), ("80202", "Winter Park"): (70, 120), ("81301", "Purgatory"): (30, 60)}
+KNOWN_DRIVES = {("80202", "Vail"): (85, 140), ("80202", "Winter Park"): (70, 120), ("81301", "Purgatory"): (30, 60),
+                ("81321", "Telluride"): (75, 130)}
 
 
 def is_number(value):

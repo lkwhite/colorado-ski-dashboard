@@ -30,8 +30,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python build/diag.py # TEMPORARY
-        continue-on-error: true
       - name: Look for the last run's counts
         uses: actions/cache/restore@v6
         with:

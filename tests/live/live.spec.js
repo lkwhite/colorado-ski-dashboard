@@ -1,6 +1,14 @@
 // The published site as a visitor gets it.
 const { test, expect } = require("playwright/test");
 
+// The forecast service allows 600 mountains' forecasts a minute from one address,
+// and a visit to every region uses more than half of them.
+test.beforeEach(async ({ browserName }, info) => {
+  if (browserName === "chromium" && !info.retry) return;
+  info.setTimeout(info.timeout + 65_000);
+  await new Promise((done) => { setTimeout(done, 61_000); });
+});
+
 test("every region loads with a forecast for every mountain", async ({ page }) => {
   const errors = [];
   const forecasts = [];
@@ -36,7 +44,7 @@ test("every region loads with a forecast for every mountain", async ({ page }) =
     expect((await page.locator("body").innerText()).match(/undefined|\bNaN\b|\[object /g), region).toBeNull();
     await page.locator('[data-tab="tiles"]').click();
   }
-  // Three requests a region: the free service allows 600 a minute.
+  // Three requests a region.
   expect(forecasts.length).toBeLessThanOrEqual(3 * regions.length);
   expect(errors).toEqual([]);
 });
