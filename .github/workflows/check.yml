@@ -7,6 +7,8 @@ permissions:
   contents: read
 
 jobs:
+  page:
+    uses: ./.github/workflows/page-tests.yml
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -31,5 +33,6 @@ jobs:
         run: python build/drives.py
       - run: python build/reports.py
       - run: python build/snow.py
+      - run: python build/check.py
       - run: python build/summary.py
       - run: python build/bundle.py check

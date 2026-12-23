@@ -1,0 +1,60 @@
+name: Check the live site
+
+# Opens the published site with its real data, each morning and after each change.
+# GitHub emails the person who last edited this schedule when a run fails.
+on:
+  schedule:
+    - cron: "47 14 * * *" # UTC. Morning in Colorado, after a refresh.
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/live.yml, build/live.py, playwright.live.config.js, "tests/live/**"]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: live-${{ github.event_name }}-${{ github.head_ref }}
+
+jobs:
+  live:
+    # After a publish, only when the code changed. The refreshes are covered each morning.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Look for the last run's counts
+        uses: actions/cache/restore@v6
+        with:
+          path: build/live-state.json
+          key: live-${{ github.run_id }}
+          restore-keys: live-
+      - name: Check the data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/runs?branch=main&per_page=30" -q '[.workflow_runs[] | select(.conclusion == "success")][0].id')
+          python build/live.py "$last"
+      - name: Save the counts
+        if: always() && github.event_name == 'schedule'
+        uses: actions/cache/save@v6
+        with:
+          path: build/live-state.json
+          key: live-${{ github.run_id }}
+      - uses: actions/setup-node@v6
+        if: always()
+        with:
+          node-version: 22
+          cache: npm
+      - if: always()
+        run: npm ci && npx playwright install --with-deps
+      - name: Open the site in three browser engines
+        if: always()
+        run: npx playwright test --config playwright.live.config.js --trace off

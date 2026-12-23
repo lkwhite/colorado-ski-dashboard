@@ -28,6 +28,16 @@ After that it republishes with fresh snow data several times a day, and whenever
 Then open http://localhost:8000. It needs Python 3.9 or newer and nothing else.
 Run the tests with `python3 -m unittest discover tests` and `node --test tests/towns.test.js`.
 
+## Tests
+
+- **Build scripts and typed-in data:** `python3 -m unittest discover tests`
+- **The page, in a browser with stand-in data:** `npm ci`, `npx playwright install`, then `npm run test:page`. Pull requests and
+  changes to `main` run these in the engines behind Chrome, Firefox and Safari, and a failure stops the publish.
+- **Fetched numbers:** `build/check.py` runs in each publish. It leaves out a number that can't be right, for that mountain only, and
+  the page says so. The limits are at the top of the file.
+- **The live site:** the "Check the live site" workflow opens it each morning and after each change. On Mondays it also checks the
+  links and how long ago the passes were read. GitHub emails whoever last edited its schedule when it fails.
+
 ## Check each season
 
 `site/data/resorts.json` holds what was copied by hand: passes, access, blackout
@@ -48,7 +58,8 @@ ticket isn't accepted there, `full` that it takes a full Ikon Pass, `window` tha
 `site/data/pass-prices.json` has past pass prices for `passes.html`: adult, new buyer, before tax. Each is the first day
 of a price, then the price, or `null` if the price wasn't found. Add a season at the top when passes launch in March, and check it after
 each rise (Memorial Day, Labor Day, early October and mid-November for Epic; mid-April and early October for Ikon) and in
-December for the last day sold. Reports often give the renewal price as the launch price.
+December for the last day sold. Its `limits` are the day limits in `resorts.json` and `regions/` as numbers, for the planner, and the tests
+check that the two agree. Reports often give the renewal price as the launch price.
 Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 
 ## Where the numbers come from

@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pass prices | Ski Pass Dashboard</title>
-<meta name="description" content="What Epic and Ikon passes cost in past seasons, when their prices rose, and what changed on each pass.">
+<title>Passes | Ski Pass Dashboard</title>
+<meta name="description" content="Work out what Epic and Ikon passes would cost for the ski days you have in mind, and see what they cost in past seasons.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="passes">
   <header class="ski-header">
-    <h1>Pass prices</h1>
-    <div id="pass-picker"></div>
+    <h1>Passes</h1>
+    <div id="pass-views"></div>
     <a href="./">Back to the dashboard</a>
   </header>
   <p id="pass-status" role="status">Loading pass prices…</p>
-  <div id="pass-history" hidden></div>
+  <div id="pass-plan" class="pass-view" hidden></div>
+  <div id="pass-history" class="pass-view" hidden></div>
   <footer class="muted">
     <p>Adult prices for new buyers, before tax. Renewal, child, young adult, military and group prices differ.
       They come from news reports and price trackers, checked <span id="pass-checked"></span>, and a rise's date can be off by a few days.</p>
@@ -27,6 +28,7 @@
 </main>
 <script src="core.js"></script>
 <script src="data.js"></script>
+<script src="plan.js"></script>
 <script src="passes.js"></script>
 </body>
 </html>

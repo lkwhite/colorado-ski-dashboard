@@ -1,0 +1,30 @@
+name: Page tests
+
+# Opens the built page in three browser engines, with stand-in data. The Check
+# and Publish workflows run this. See tests/page/.
+on: workflow_call
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: python build/bundle.py test
+      - run: npx playwright test --project=${{ matrix.browser }} --trace off

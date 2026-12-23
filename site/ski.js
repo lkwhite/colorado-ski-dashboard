@@ -96,11 +96,15 @@ const Ski = (() => {
     state.region = region;
     state.areas = region.areas;
     $("ski-status").textContent = [...state.errors, "Loading the forecast…"].join(" ");
-    const [weather] = await Promise.all([
-      region.areas.every((a) => a.days) ? null : Data.forecast(region.id, region.areas).catch(() => "failed"), locate()]);
+    const forecast = region.areas.every((a) => a.days) ? null : Data.forecast(region.id, region.areas).catch(() => "failed");
+    await locate();
     if (state.region !== region) return; // The visitor has moved on.
+    // A slow forecast doesn't hold up everything else.
+    const wait = new Promise((done) => { setTimeout(done, 1500, "slow"); });
+    if (await Promise.race([forecast, wait]) === "slow" && state.region === region) draw();
+    const weather = await forecast;
+    if (state.region !== region) return;
     if (weather && weather !== "failed") for (const area of region.areas) Object.assign(area, weather[area.name]);
-    state.dates = region.areas.find((a) => a.days)?.days.map((d) => d.date) ?? [];
     $("ski-status").textContent = [...state.errors, weather === "failed" && "The forecast couldn't be loaded."].filter(Boolean).join(" ");
     draw();
   }
@@ -227,10 +231,13 @@ const Ski = (() => {
       const first = recall("first", null);
       state.selected = names.includes(first) ? first : [...mine()].sort((a, b) => closed(a) - closed(b) || byDrive(a, b))[0].name;
     }
+    // The selected mountain's days. Around midnight, one in another time zone can be on a different day.
+    const dated = state.areas.find((a) => a.name === state.selected && a.days) ?? state.areas.find((a) => a.days);
+    state.dates = dated?.days.map((d) => d.date) ?? [];
     drawHeader();
     // The table and the tile choices are all about snow and lifts.
     $("ski-tabs").hidden = $("tile-facts").hidden = offSeason();
-    openTab(offSeason() ? "tiles" : recall("tab", "tiles"));
+    openTab(offSeason() ? "tiles" : savedTab());
     Object.values(views).forEach((view) => view());
     updateLink();
   }
@@ -239,6 +246,9 @@ const Ski = (() => {
     state.selected = name;
     draw();
   }
+
+  // The view the visitor last used, unless it no longer exists.
+  const savedTab = () => (recall("tab", "tiles") in views ? recall("tab", "tiles") : "tiles");
 
   function openTab(name) {
     for (const button of document.querySelectorAll("#ski-tabs button")) {
@@ -276,8 +286,7 @@ const Ski = (() => {
   });
 
   async function load() {
-    const tab = recall("tab", "tiles");
-    openTab(tab in views ? tab : "tiles");
+    openTab(savedTab());
     const { season, ...data } = await Data.load();
     Object.assign(state, data);
     $("ski-season").textContent = season;
