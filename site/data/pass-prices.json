@@ -18,6 +18,63 @@
    "name": "Ikon Base Pass"
   }
  ],
+ "session": {
+  "id": "ikon-session",
+  "name": "Ikon Session Pass",
+  "days": [
+   {"days": 2, "launch": 299, "last": 369},
+   {"days": 3, "launch": 399, "last": 499},
+   {"days": 4, "launch": 499, "last": 599}
+  ],
+  "sources": ["https://blog.sugarbush.com/guides/26-27-season-passes-are-launching-heres-the-guide/", "https://snowguide.com/passes/ikon"]
+ },
+ "limits": {
+  "epic": {
+   "shared": [
+    {"days": 7, "mountains": ["Fernie", "Kicking Horse", "Kimberley", "Nakiska", "Mont-Sainte-Anne", "Stoneham"]}
+   ],
+   "each": [
+    {"days": 7, "mountains": ["Telluride"]}
+   ]
+  },
+  "epic-local": {
+   "shared": [
+    {"days": 10, "mountains": ["Vail", "Beaver Creek", "Whistler Blackcomb"]}
+   ],
+   "each": []
+  },
+  "ikon": {
+   "shared": [
+    {"days": 7, "mountains": ["Snowmass", "Aspen Mountain", "Aspen Highlands", "Buttermilk"]},
+    {"days": 7, "mountains": ["Alta", "Snowbird"]},
+    {"days": 7, "mountains": ["Sun Valley (Bald Mountain)", "Sun Valley (Dollar Mountain)"]},
+    {"days": 7, "mountains": ["Killington", "Pico"]},
+    {"days": 7, "mountains": ["Snowriver: Jackson Creek Summit", "Snowriver: Black River Basin"]},
+    {"days": 7, "mountains": ["Banff Sunshine", "Lake Louise", "Mt. Norquay"]}
+   ],
+   "each": [
+    {"days": 7, "mountains": ["Deer Valley", "Brighton", "Snowbasin", "Jackson Hole", "Big Sky", "Taos Ski Valley", "Sierra-at-Tahoe", "Summit at Snoqualmie", "Mt. Bachelor", "Alyeska", "Loon Mountain", "Sugarloaf", "Sunday River", "Blue Mountain (PA)", "Camelback", "Boyne Mountain", "The Highlands (MI)", "Granite Peak", "Lutsen Mountains", "Revelstoke", "Sun Peaks", "SilverStar", "Panorama", "RED Mountain", "Cypress Mountain", "Le Massif"]},
+    {"days": 2, "mountains": ["Snowy Range", "Tamarack", "Cranmore", "Jiminy Peak", "Ski Butternut", "Caberfae Peaks", "Devil's Head", "Little Switzerland", "Nordic Mountain", "Crystal Ridge", "Buck Hill", "Giants Ridge", "Wild Mountain", "Grouse Mountain"]}
+   ]
+  },
+  "ikon-base": {
+   "shared": [
+    {"days": 5, "mountains": ["Killington", "Pico"]},
+    {"days": 5, "mountains": ["Snowriver: Jackson Creek Summit", "Snowriver: Black River Basin"]},
+    {"days": 5, "mountains": ["Banff Sunshine", "Lake Louise", "Mt. Norquay"]}
+   ],
+   "each": [
+    {"days": 5, "mountains": ["Steamboat", "Snowmass", "Snowbird", "Brighton", "Big Sky", "Schweitzer", "Taos Ski Valley", "Sierra-at-Tahoe", "Crystal Mountain (WA)", "Summit at Snoqualmie", "Mt. Bachelor", "Alyeska", "Loon Mountain", "Sugarloaf", "Sunday River", "Blue Mountain (PA)", "Camelback", "Boyne Mountain", "The Highlands (MI)", "Granite Peak", "Lutsen Mountains", "Revelstoke", "Sun Peaks", "SilverStar", "Panorama", "RED Mountain", "Cypress Mountain", "Le Massif"]},
+    {"days": 3, "mountains": ["Deer Valley"]}
+   ]
+  }
+ },
+ "buddy": {
+  "epic": {"tickets": "5–10", "off": "50%"},
+  "epic-local": {"tickets": "5–10", "off": "50%"},
+  "ikon": {"tickets": "15", "off": "25%"},
+  "ikon-base": {"tickets": "10", "off": "25%"}
+ },
  "seasons": [
   {
    "season": "2026-27",
@@ -200,6 +257,18 @@
   {
    "season": "2026-27",
    "passes": ["ikon-base"],
+   "text": "Deer Valley was added, with 3 days by reservation.",
+   "url": "https://townlift.com/2026/11/ikon-base-pass-adds-three-days-at-deer-valley-for-2026-27-season/"
+  },
+  {
+   "season": "2026-27",
+   "passes": ["ikon", "ikon-base"],
+   "text": "Added SilverStar in British Columbia: 7 days on Ikon, 5 on Ikon Base with blackout dates.",
+   "url": "https://www.onthesnow.com/news/ikon-pass-buyers-guide/"
+  },
+  {
+   "season": "2026-27",
+   "passes": ["ikon-base"],
    "text": "Arapahoe Basin went from 5 days to unlimited. Snowmass was added, with 5 days and blackout dates.",
    "url": "https://www.denvergazette.com/outtherecolorado/2026/03/05/ikon-pass-announces-changes-for-colorado-access-and-pricing-ahead-of-sales-starting-next-week"
   },
@@ -214,6 +283,12 @@
    "passes": ["epic", "epic-local"],
    "text": "20% off for ages 13 to 30. No new mountains.",
    "url": "https://www.skimag.com/news/epic-pass-details-2026-27/"
+  },
+  {
+   "season": "2025-26",
+   "passes": ["ikon"],
+   "text": "Bonus Mountains began, with 2 days each at places such as Jiminy Peak and Cranmore. Windham in New York left.",
+   "url": "https://www.peakrankings.com/content/ikon-pass-debuts-for-2025-26-with-a-basin-unlimited-on-full-pass-base-plus-pass-discontinued"
   },
   {
    "season": "2025-26",
