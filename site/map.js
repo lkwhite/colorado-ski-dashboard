@@ -135,8 +135,8 @@ const SkiMap = (() => {
       ? depth === resort ? `${chosen.name}: ${text(chosen)}. The resorts' own base depth.` : !near ? `There's no federal snow station near ${chosen.name}.` : `${chosen.name}: ${text(chosen)} at ${near.name}, ${feet(near.elevation_ft)}${chosen.snow_depth ? `, ${shortDate(chosen.snow_depth.date)}` : ""}. Measured at federal snow stations, not the resorts' own base depth.`
       : `${chosen.name}: ${text(chosen)}${gusts.length ? `, gusts to ${Math.round(Math.max(...gusts))} mph` : ""}. Forecast for ${period}, following the forecast length.`;
     return h("section", { class: "tile map", "aria-label": "Map" },
-      h("div", { class: "tile-head" }, h("h2", null, layer === "depth" ? "Snow depth" : "New snow"),
-        choices("Map shows", [["depth", "Depth"], ["new", "New"]], layer, setLayer)),
+      h("div", { class: "tile-head" }, h("h2", null, layer === "depth" ? "Snow depth" : `Snow forecast, ${period}`),
+        choices("Map shows", [["depth", "Depth"], ["new", "Forecast"]], layer, setLayer)),
       h("div", { class: "map-area" }, h("svg", { viewBox: `0 0 ${WIDTH} ${HEIGHT}`, "aria-hidden": "true" }, drawing), buttons),
       h("p", { class: "muted" }, note));
   }
