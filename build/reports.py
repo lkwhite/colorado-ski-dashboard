@@ -111,11 +111,32 @@ def totals(day, two_days, week, season):
     return {"last_24h_in": day, "last_7d_in": week, "season_in": season}
 
 
-def snow(entry, dates):
-    """The file keeps a resort's last report until a new one arrives, so check its date."""
-    if not isinstance(entry, dict) or entry.get("date") not in dates:
+def updated(text, zone):
+    """The day a resort last changed its report, from any of the ways they write it, or None."""
+    text = str(text)
+    try:
+        if re.match(r"\d{4}-", text):  # 2026-12-23T07:47:00.000Z
+            return str(datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(zone).date())
+        if match := re.search(r"[A-Z][a-z]+ \d+, \d{4}", text):  # Updated December 22, 2026 at 5:35 AM MST
+            return str(datetime.strptime(match[0], "%B %d, %Y").date())
+        if match := re.match(r"\d+/\d+/\d\d\b", text):  # 12/22/26, 6:00 AM
+            return str(datetime.strptime(match[0], "%m/%d/%y").date())
+    except ValueError:
+        pass
+    return None
+
+
+def snow(entry, dates, zone):
+    """The file keeps a resort's last report until a new one arrives, so check its date.
+
+    Its own date turns at midnight, before the resort has written that day's report.
+    """
+    if not isinstance(entry, dict) or not entry.get("date"):
         return {}
     data = entry.get("data") or {}
+    date = min(entry["date"], updated(data.get("lastUpdated"), zone) or entry["date"])
+    if date not in dates:
+        return {}
     base = data.get("baseDepth") or {}
     # Some send 0 with an empty range when they mean that they have no number.
     empty = base.get("inches") == 0 and base.get("range_inches") in ("0-0", "--")
@@ -123,7 +144,7 @@ def snow(entry, dates):
     found = {"base_in": None if empty else base.get("inches"),
              **totals(*(fallen.get(f"{period}_inches") for period in ("24hour", "48hour", "7day", "season_total")))}
     found = {name: value for name, value in found.items() if value is not None}
-    return {"date": entry["date"], **found} if found else {}
+    return {"date": date, **found} if found else {}
 
 
 def eldora(text, dates):
@@ -160,7 +181,8 @@ def reports(resorts, now, fetch, fetch_page):
                     print(f"Eldora's report couldn't be read: {error}")
                     found = {}
             else:
-                found = {**snow(latest.get(key), days(now, zone)), **terrain(key, now, zone, fetch)}
+                # Snow comes last, so that the date shown is the one its numbers are from.
+                found = {**terrain(key, now, zone, fetch), **snow(latest.get(key), days(now, zone), zone)}
             if found.get("base_in") == 0 and found.get("trails_open"):
                 del found["base_in"]  # Some send 0 when they mean that they have no number.
             if found:

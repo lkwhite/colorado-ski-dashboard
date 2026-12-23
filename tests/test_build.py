@@ -172,6 +172,18 @@ class Drives(unittest.TestCase):
     def test_new_mexico_uses_its_own_roads(self):
         self.assertEqual(drives.ways((35.08, -106.65), "Purgatory"), [None])
 
+    def test_telluride_is_reached_by_co_145(self):
+        self.assertEqual(drives.ways((37.7, -107.991), "Telluride"), ["Rico"])
+        self.assertEqual(drives.ways((37.7, -107.991), "Purgatory"), ["Rico"])
+        self.assertEqual(drives.ways((37.94, -107.821), "Purgatory"), ["Ridgway"])  # Telluride
+        self.assertEqual(drives.ways((37.355, -108.584), "Telluride"), [None, "Dolores", "Norwood"])  # Cortez
+
+        def measure(starts, ends):  # Every leg takes four hours, except the first 15 minutes to Dolores.
+            return [[(900 if e == drives.GATES["Dolores"] else 14400, 16093.44) for e in ends] for _ in starts]
+
+        found = drives.drives({"81321": (37.355, -108.584)}, [{"name": "Telluride", "door": [37.937, -107.847]}], measure)
+        self.assertEqual(found["zips"]["81321"][2], [[110, 75]])
+
     def test_neighbors_drive_straight_there(self):
         self.assertEqual(drives.ways((39.213, -106.943), "Snowmass"), [None])
         self.assertEqual(drives.ways((38.880, -106.933), "Crested Butte"), [None])
@@ -217,7 +229,7 @@ class Reports(unittest.TestCase):
 
     def test_old_and_removed_reports_are_left_out(self):
         entry = {"date": "2026-04-01", "data": {"baseDepth": {"inches": 50}}}
-        self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
+        self.assertEqual(reports.snow(entry, ["2026-12-22"], ZoneInfo("America/Denver")), {})
 
         def fetch(url):
             if url.endswith("latest-snow.json"):
@@ -262,6 +274,16 @@ Base Depth: 21
         self.assertEqual(run("eldora", down), {})
         self.assertEqual(run(None, down), {})
 
+    def test_snow_is_dated_by_when_the_resort_updated_it(self):
+        zone = ZoneInfo("America/Denver")
+        for text, day in (("Updated December 22, 2026 at 5:35 AM MST", "2026-12-22"), ("2026-12-23T05:00:50Z", "2026-12-22"),
+                          ("12/22/26, 6:00\u202fAM", "2026-12-22"), ("2026-12-23T00:44:20-0700", "2026-12-23"), ("soon", None), (None, None)):
+            with self.subTest(text):
+                self.assertEqual(reports.updated(text, zone), day)
+        entry = {"date": "2026-12-23", "data": {"lastUpdated": "Updated December 22, 2026 at 5:35 AM MST", "snowfall": {"24hour_inches": 6}}}
+        self.assertEqual(reports.snow(entry, ["2026-12-23", "2026-12-22"], zone), {"date": "2026-12-22", "last_24h_in": 6})
+        self.assertEqual(reports.snow(entry, ["2026-12-24", "2026-12-23"], zone), {})
+
     def test_evening_file_gets_the_local_date(self):
         now = datetime(2026, 12, 23, 12, 17, tzinfo=timezone.utc)  # 5:17 AM in Denver.
         asked = []
@@ -278,7 +300,7 @@ Base Depth: 21
         shut = {**self.TERRAIN, "Lifts": [{"Status": "Closed"}]}
         self.assertEqual(reports.count_open(shut, "wildcat"), {"trails_open": 1, "trails": 2})
         entry = {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0, "range_inches": "0-0"}}}
-        self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
+        self.assertEqual(reports.snow(entry, ["2026-12-22"], ZoneInfo("America/Denver")), {})
 
     def test_open_runs_by_color(self):
         def runs(key, *trails, lift="Open"):
@@ -296,7 +318,7 @@ Base Depth: 21
     def test_snow_totals_that_cannot_be_right_are_left_out(self):
         def totals(day, two_days, week, season):
             fallen = {"24hour_inches": day, "48hour_inches": two_days, "7day_inches": week, "season_total_inches": season}
-            found = reports.snow({"date": "2026-12-22", "data": {"snowfall": fallen}}, ["2026-12-22"])
+            found = reports.snow({"date": "2026-12-22", "data": {"snowfall": fallen}}, ["2026-12-22"], ZoneInfo("America/Denver"))
             return found.get("last_7d_in"), found.get("season_in")
 
         self.assertEqual(totals(6, 6, 11, 77), (11, 77))
