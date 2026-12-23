@@ -1,0 +1,2090 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-22",
+ "passes": [
+  {
+   "id": "epic",
+   "areas": {
+    "Stowe": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Okemo": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mount Snow": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Hunter Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Attitash": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Wildcat": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mount Sunapee": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Crotched Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Seven Springs": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Hidden Valley (PA)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Laurel Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Liberty Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Roundtop Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Whitetail": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Jack Frost": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Big Boulder": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Afton Alps": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mt. Brighton": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Wilmot Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Alpine Valley (OH)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Boston Mills": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Brandywine": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mad River Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Snow Creek": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Hidden Valley (MO)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Paoli Peaks": {
+     "access": "Unlimited",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "epic-local",
+   "areas": {
+    "Stowe": {
+     "access": "Unlimited",
+     "blackouts": [
+      ["2026-11-27", "2026-11-28"],
+      ["2026-12-26", "2026-12-31"],
+      ["2027-01-16", "2027-01-16"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Okemo": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mount Snow": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Hunter Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Attitash": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Wildcat": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mount Sunapee": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Crotched Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Seven Springs": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Hidden Valley (PA)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Laurel Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Liberty Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Roundtop Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Whitetail": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Jack Frost": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Big Boulder": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Afton Alps": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mt. Brighton": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Wilmot Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Alpine Valley (OH)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Boston Mills": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Brandywine": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Mad River Mountain": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Snow Creek": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Hidden Valley (MO)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Paoli Peaks": {
+     "access": "Unlimited",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "ikon",
+   "areas": {
+    "Killington": {
+     "access": "7 days, shared between Killington and Pico",
+     "blackouts": []
+    },
+    "Pico": {
+     "access": "7 days, shared between Killington and Pico",
+     "blackouts": []
+    },
+    "Stratton": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Sugarbush": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Loon Mountain": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Sugarloaf": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Sunday River": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Snowshoe": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Blue Mountain (PA)": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Camelback": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Boyne Mountain": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "The Highlands (MI)": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Snowriver: Jackson Creek Summit": {
+     "access": "7 days, shared between the two Snowriver mountains",
+     "blackouts": []
+    },
+    "Snowriver: Black River Basin": {
+     "access": "7 days, shared between the two Snowriver mountains",
+     "blackouts": []
+    },
+    "Granite Peak": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Lutsen Mountains": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Cranmore": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Jiminy Peak": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Ski Butternut": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Caberfae Peaks": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Devil's Head": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Little Switzerland": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Nordic Mountain": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Crystal Ridge": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Buck Hill": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Giants Ridge": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Wild Mountain": {
+     "access": "2 bonus days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-base",
+   "areas": {
+    "Killington": {
+     "access": "5 days, shared between Killington and Pico",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Pico": {
+     "access": "5 days, shared between Killington and Pico",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Stratton": {
+     "access": "Unlimited",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Sugarbush": {
+     "access": "Unlimited",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Loon Mountain": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Sugarloaf": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Sunday River": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowshoe": {
+     "access": "Unlimited",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Blue Mountain (PA)": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Camelback": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Boyne Mountain": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "The Highlands (MI)": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowriver: Jackson Creek Summit": {
+     "access": "5 days, shared between the two Snowriver mountains",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowriver: Black River Basin": {
+     "access": "5 days, shared between the two Snowriver mountains",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Granite Peak": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Lutsen Mountains": {
+     "access": "5 days",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-session",
+   "areas": {
+    "Killington": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Pico": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Stratton": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Sugarbush": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Loon Mountain": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Sugarloaf": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Sunday River": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowshoe": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Blue Mountain (PA)": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Camelback": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Boyne Mountain": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "The Highlands (MI)": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowriver: Jackson Creek Summit": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Snowriver: Black River Basin": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Granite Peak": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    },
+    "Lutsen Mountains": {
+     "access": "2 to 4 days in all, by pass",
+     "blackouts": [
+      ["2026-12-26", "2026-12-30"],
+      ["2027-01-16", "2027-01-17"],
+      ["2027-02-13", "2027-02-14"]
+     ]
+    }
+   }
+  }
+ ],
+ "resorts": [
+  {
+   "name": "Stowe",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 44.529,
+   "lon": -72.792,
+   "base_ft": 1310,
+   "top_ft": 3660,
+   "door": [44.531, -72.785],
+   "station": {
+    "id": "2041:VT:SCAN",
+    "name": "Mount Mansfield",
+    "elevation_ft": 2236,
+    "miles_away": 2
+   },
+   "roads": [],
+   "status_url": "https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "08:00",
+    "close": "16:00",
+    "url": "https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "The Mansfield Gondola opens at 9 AM on weekdays, and Spruce Peak's lifts at 8:30 or 9 AM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.stowe.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "Paid days are December 26 to January 3, Fridays to Sundays from January 8 to April 4, January 18 and February 15 to 18.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Mansfield and Gondola lots",
+      "cost": "$30 on paid days",
+      "note": "Free Monday to Thursday outside holidays, after 2 PM, or with four or more people"
+     },
+     {
+      "name": "Toll House and Cross Country Center lots",
+      "cost": "Free",
+      "note": "Weekend and holiday overflow, free shuttle"
+     }
+    ]
+   },
+   "report_key": "stowe"
+  },
+  {
+   "name": "Okemo",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 43.41,
+   "lon": -72.736,
+   "base_ft": 1160,
+   "top_ft": 3320,
+   "door": [43.402, -72.716],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:00",
+    "url": "https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Holidays also open at 8 AM: December 26 to January 3, January 18, February 15 to 19 and March 28.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.okemo.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Clock Tower lots",
+      "cost": "Free",
+      "note": "Often full by 8:30 or 9 AM on weekends and holidays"
+     },
+     {
+      "name": "Ice House Lot, Jackson Gore",
+      "cost": "Free",
+      "note": "Free shuttle on weekends and holidays"
+     },
+     {
+      "name": "Meadow Lot, Jackson Gore",
+      "cost": "Free",
+      "note": "Overflow, free shuttle on weekends and holidays"
+     }
+    ]
+   },
+   "report_key": "okemo"
+  },
+  {
+   "name": "Mount Snow",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 42.961,
+   "lon": -72.909,
+   "base_ft": 1900,
+   "top_ft": 3590,
+   "door": [42.969, -72.896],
+   "station": {
+    "id": "2042:VT:SCAN",
+    "name": "Lye Brook",
+    "elevation_ft": 2440,
+    "miles_away": 9
+   },
+   "roads": [],
+   "status_url": "https://www.mountsnow.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:00",
+    "url": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Some lifts close between 2 and 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page gives no prices. Every lot is free after 1 PM.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lot D, tiered lots and Lot E",
+      "cost": "Free",
+      "note": "About a 5-minute walk"
+     },
+     {
+      "name": "Lots B and C, Sundance and Lower Carinthia",
+      "cost": "Paid on weekends and holidays",
+      "note": "Free on other weekdays; carpools of four or more park free at Lower Carinthia"
+     },
+     {
+      "name": "Lot A and Upper Carinthia",
+      "cost": "Paid every day",
+      "note": "Closest to the lifts"
+     }
+    ]
+   },
+   "report_key": "mountsnow"
+  },
+  {
+   "name": "Hunter Mountain",
+   "country": "US",
+   "state": "NY",
+   "timezone": "America/New_York",
+   "lat": 42.202,
+   "lon": -74.225,
+   "base_ft": 1650,
+   "top_ft": 3180,
+   "door": [42.205, -74.209],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.huntermtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://www.huntermtn.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "The page doesn't say which season these hours are for.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.huntermtn.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "Free",
+      "note": "Weekend shuttle from the far spots"
+     }
+    ]
+   },
+   "report_key": "hunter"
+  },
+  {
+   "name": "Attitash",
+   "country": "US",
+   "state": "NH",
+   "timezone": "America/New_York",
+   "lat": 44.076,
+   "lon": -71.234,
+   "base_ft": 620,
+   "top_ft": 2280,
+   "door": [44.082, -71.233],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.attitash.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Attitash and Bear Peak lots",
+      "cost": "Free",
+      "note": "At the lifts"
+     },
+     {
+      "name": "Lot 2",
+      "cost": "Free",
+      "note": "Overflow; a free shuttle runs between the lots"
+     }
+    ]
+   },
+   "report_key": "attitash"
+  },
+  {
+   "name": "Wildcat",
+   "country": "US",
+   "state": "NH",
+   "timezone": "America/New_York",
+   "lat": 44.258,
+   "lon": -71.232,
+   "base_ft": 1930,
+   "top_ft": 3970,
+   "door": [44.263, -71.2395],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skiwildcat.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.skiwildcat.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots A, B and C",
+      "cost": "Free",
+      "note": "A is by the main lodge; C is a quarter mile north"
+     }
+    ]
+   },
+   "report_key": "wildcat"
+  },
+  {
+   "name": "Mount Sunapee",
+   "country": "US",
+   "state": "NH",
+   "timezone": "America/New_York",
+   "lat": 43.323,
+   "lon": -72.076,
+   "base_ft": 1260,
+   "top_ft": 2710,
+   "door": [43.332, -72.082],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "mountsunapee"
+  },
+  {
+   "name": "Crotched Mountain",
+   "country": "US",
+   "state": "NH",
+   "timezone": "America/New_York",
+   "lat": 43.007,
+   "lon": -71.879,
+   "base_ft": 1040,
+   "top_ft": 1920,
+   "door": [43.013, -71.88],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "crotched"
+  },
+  {
+   "name": "Seven Springs",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 40.024,
+   "lon": -79.303,
+   "base_ft": 2260,
+   "top_ft": 3000,
+   "door": [40.0225, -79.298],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.7springs.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "East, North and Northeast lots",
+      "cost": "Free",
+      "note": "Free shuttle to the lodges"
+     },
+     {
+      "name": "Blitzen Lot",
+      "cost": "Paid Friday to Sunday and peak days",
+      "note": "Closest to the lifts"
+     }
+    ]
+   },
+   "report_key": "sevensprings"
+  },
+  {
+   "name": "Hidden Valley (PA)",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 40.058,
+   "lon": -79.253,
+   "base_ft": 2400,
+   "top_ft": 2890,
+   "door": [40.056, -79.2515],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.hiddenvalleyresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots by the Main Lodge, Avalanche Lodge and realty office",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "hiddenvalley"
+  },
+  {
+   "name": "Laurel Mountain",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 40.166,
+   "lon": -79.169,
+   "base_ft": 2010,
+   "top_ft": 2770,
+   "door": [40.164, -79.167],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.laurelmountainski.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.laurelmountainski.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots above the lodge",
+      "cost": "Free",
+      "note": "A short walk to the slopes"
+     }
+    ]
+   },
+   "report_key": "laurelmountain"
+  },
+  {
+   "name": "Liberty Mountain",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 39.759,
+   "lon": -77.368,
+   "base_ft": 580,
+   "top_ft": 1160,
+   "door": [39.764, -77.373],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "20:00",
+    "weekend_open": "08:00",
+    "url": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Open until 9 PM on Thursdays and 10 PM on Fridays and Saturdays.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lot by the main lodge",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "liberty"
+  },
+  {
+   "name": "Roundtop Mountain",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 40.106,
+   "lon": -76.926,
+   "base_ft": 770,
+   "top_ft": 1350,
+   "door": [40.109, -76.929],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:00",
+    "weekend_open": "08:00",
+    "url": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Closes at 6 PM on Mondays and Tuesdays outside the holidays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": "roundtop"
+  },
+  {
+   "name": "Whitetail",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 39.744,
+   "lon": -77.938,
+   "base_ft": 860,
+   "top_ft": 1790,
+   "door": [39.74, -77.933],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:00",
+    "url": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Closes at 5 PM Monday to Wednesday outside the holidays. The page doesn't say which season these hours are for.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lot by the main lodge",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "whitetail"
+  },
+  {
+   "name": "Jack Frost",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 41.11,
+   "lon": -75.651,
+   "base_ft": 1460,
+   "top_ft": 1980,
+   "door": [41.108, -75.654],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.jfbb.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "Free",
+      "note": "First come, first served"
+     }
+    ]
+   },
+   "report_key": "jackfrost"
+  },
+  {
+   "name": "Big Boulder",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 41.047,
+   "lon": -75.602,
+   "base_ft": 1800,
+   "top_ft": 2170,
+   "door": [41.0497, -75.603],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.jfbb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.jfbb.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lot and the lots beside it",
+      "cost": "Free",
+      "note": "First come, first served"
+     }
+    ]
+   },
+   "report_key": "bigboulder"
+  },
+  {
+   "name": "Afton Alps",
+   "country": "US",
+   "state": "MN",
+   "timezone": "America/Chicago",
+   "lat": 44.853,
+   "lon": -92.786,
+   "base_ft": 700,
+   "top_ft": 1020,
+   "door": [44.8565, -92.788],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.aftonalps.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "weekend_open": "09:30",
+    "url": "https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Closes at 8 PM on Sundays. Holiday hours differ.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": "aftonalps"
+  },
+  {
+   "name": "Mt. Brighton",
+   "country": "US",
+   "state": "MI",
+   "timezone": "America/Detroit",
+   "lat": 42.54,
+   "lon": -83.809,
+   "base_ft": 940,
+   "top_ft": 1120,
+   "door": [42.539, -83.81],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.mtbrighton.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "mtbrighton"
+  },
+  {
+   "name": "Wilmot Mountain",
+   "country": "US",
+   "state": "WI",
+   "timezone": "America/Chicago",
+   "lat": 42.498,
+   "lon": -88.19,
+   "base_ft": 760,
+   "top_ft": 960,
+   "door": [42.4975, -88.1876],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://www.wilmotmountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Most holidays also open at 9 AM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": "wilmot"
+  },
+  {
+   "name": "Alpine Valley (OH)",
+   "country": "US",
+   "state": "OH",
+   "timezone": "America/New_York",
+   "lat": 41.529,
+   "lon": -81.263,
+   "base_ft": 1120,
+   "top_ft": 1350,
+   "door": [41.528, -81.259],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.alpinevalleyohio.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "alpinevalley"
+  },
+  {
+   "name": "Boston Mills",
+   "country": "US",
+   "state": "OH",
+   "timezone": "America/New_York",
+   "lat": 41.264,
+   "lon": -81.566,
+   "base_ft": 660,
+   "top_ft": 870,
+   "door": [41.2636, -81.5633],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "bostonmills"
+  },
+  {
+   "name": "Brandywine",
+   "country": "US",
+   "state": "OH",
+   "timezone": "America/New_York",
+   "lat": 41.284,
+   "lon": -81.554,
+   "base_ft": 650,
+   "top_ft": 850,
+   "door": [41.2846, -81.5538],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "brandywine"
+  },
+  {
+   "name": "Mad River Mountain",
+   "country": "US",
+   "state": "OH",
+   "timezone": "America/New_York",
+   "lat": 40.315,
+   "lon": -83.674,
+   "base_ft": 1160,
+   "top_ft": 1460,
+   "door": [40.318, -83.6765],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "madrivermountain"
+  },
+  {
+   "name": "Snow Creek",
+   "country": "US",
+   "state": "MO",
+   "timezone": "America/Chicago",
+   "lat": 39.466,
+   "lon": -94.97,
+   "base_ft": 820,
+   "top_ft": 1090,
+   "door": [39.467, -94.9715],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Hidden Valley (MO)",
+   "country": "US",
+   "state": "MO",
+   "timezone": "America/Chicago",
+   "lat": 38.535,
+   "lon": -90.655,
+   "base_ft": 560,
+   "top_ft": 860,
+   "door": [38.536, -90.6515],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Paoli Peaks",
+   "country": "US",
+   "state": "IN",
+   "timezone": "America/Indiana/Indianapolis",
+   "lat": 38.558,
+   "lon": -86.511,
+   "base_ft": 540,
+   "top_ft": 820,
+   "door": [38.5565, -86.5127],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.paolipeaks.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "paolipeaks"
+  },
+  {
+   "name": "Killington",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 43.61,
+   "lon": -72.799,
+   "base_ft": 1160,
+   "top_ft": 4140,
+   "door": [43.626, -72.8],
+   "station": null,
+   "roads": [],
+   "status_url": "https://killington.com/lifts-and-trails-status",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:00",
+    "url": "https://killington.com/hours",
+    "note": "Peak days also open at 8 AM: December 25 to January 3, January 16 to 18 and February 13 to 15.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://killington.com/transportation-parking-and-shuttles",
+    "note": "Prices differ between parts of the page, so none are listed here.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots at every base lodge",
+      "cost": "Free",
+      "note": "Vale Lot is overflow, with a shuttle"
+     },
+     {
+      "name": "K-1 Preferred and Snowshed Valet",
+      "cost": "Paid",
+      "note": "Weekends and holidays, reserved ahead"
+     }
+    ]
+   },
+   "report_key": "killington"
+  },
+  {
+   "name": "Pico",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 43.651,
+   "lon": -72.84,
+   "base_ft": 2000,
+   "top_ft": 3930,
+   "door": [43.6615, -72.8454],
+   "station": null,
+   "roads": [],
+   "status_url": "https://picomountain.com/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://www.picomountain.com/the-mountain/mountain-info/operating-schedule/",
+    "note": "Closed Tuesdays and Wednesdays, except in holiday weeks.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.picomountain.com/the-mountain/mountain-info/operating-schedule/",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Base Lodge lot",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Stratton",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 43.102,
+   "lon": -72.912,
+   "base_ft": 1990,
+   "top_ft": 3880,
+   "door": [43.113, -72.907],
+   "station": {
+    "id": "2042:VT:SCAN",
+    "name": "Lye Brook",
+    "elevation_ft": 2440,
+    "miles_away": 7
+   },
+   "roads": [],
+   "status_url": "https://www.stratton.com/the-mountain/hours-of-operation",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://www.stratton.com/the-mountain/hours-of-operation",
+    "note": "Summit lifts close at 3:30 PM through January 15.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.stratton.com/plan-your-trip/getting-here/resort-parking",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots 1 and 2",
+      "cost": "Free",
+      "note": "Free shuttle; Lot 2 opens mainly on weekends and holidays"
+     },
+     {
+      "name": "Sun Bowl Lot",
+      "cost": "Free",
+      "note": "Its own lodge; shuttle on weekends and holidays"
+     },
+     {
+      "name": "Main lot and garage",
+      "cost": "Free",
+      "note": "Part is permit-only from about 7 AM to 1 PM"
+     }
+    ]
+   },
+   "report_key": "stratton"
+  },
+  {
+   "name": "Sugarbush",
+   "country": "US",
+   "state": "VT",
+   "timezone": "America/New_York",
+   "lat": 44.148,
+   "lon": -72.913,
+   "base_ft": 1510,
+   "top_ft": 4070,
+   "door": [44.137, -72.895],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.sugarbush.com/mountain/conditions",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.sugarbush.com/mountain/hours",
+    "note": "These are for Lincoln Peak. Mt. Ellen closes at 3 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": "sugarbush"
+  },
+  {
+   "name": "Loon Mountain",
+   "country": "US",
+   "state": "NH",
+   "timezone": "America/New_York",
+   "lat": 44.045,
+   "lon": -71.635,
+   "base_ft": 860,
+   "top_ft": 3050,
+   "door": [44.0544, -71.6367],
+   "station": {
+    "id": "2069:NH:SCAN",
+    "name": "Hubbard Brook",
+    "elevation_ft": 1480,
+    "miles_away": 8
+   },
+   "roads": [],
+   "status_url": "https://www.loonmtn.com/mountain-report",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.loonmtn.com/visitors-guide/getting-here",
+    "note": "Lots do fill up.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Day guest lots",
+      "cost": "Free",
+      "note": "Free shuttle between the base areas"
+     }
+    ]
+   },
+   "report_key": "loon"
+  },
+  {
+   "name": "Sugarloaf",
+   "country": "US",
+   "state": "ME",
+   "timezone": "America/New_York",
+   "lat": 45.043,
+   "lon": -70.314,
+   "base_ft": 1400,
+   "top_ft": 4160,
+   "door": [45.0553, -70.3074],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.sugarloaf.com/mountain-report",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.sugarloaf.com/parking-and-shuttles",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "All lots",
+      "cost": "Free",
+      "note": "Free shuttle to the Base Lodge"
+     }
+    ]
+   },
+   "report_key": "sugarloaf"
+  },
+  {
+   "name": "Sunday River",
+   "country": "US",
+   "state": "ME",
+   "timezone": "America/New_York",
+   "lat": 44.468,
+   "lon": -70.875,
+   "base_ft": 810,
+   "top_ft": 3130,
+   "door": [44.474, -70.859],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.sundayriver.com/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:00",
+    "url": "https://www.sundayriver.com/hours-of-operation",
+    "note": "Lifts close between 3:15 and 3:45 PM until mid-January. Twilight skiing runs to 6 PM on some nights.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": "sundayriver"
+  },
+  {
+   "name": "Snowshoe",
+   "country": "US",
+   "state": "WV",
+   "timezone": "America/New_York",
+   "lat": 38.421,
+   "lon": -79.994,
+   "base_ft": 3260,
+   "top_ft": 4820,
+   "door": [38.4117, -79.9948],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.snowshoemtn.com/mountain-info",
+   "lift_hours": null,
+   "parking": {
+    "url": "https://www.snowshoemtn.com/discover-snowshoe/getting-here/shuttle-service-and-parking",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Top of the World Lots C, D and E",
+      "cost": "Free",
+      "note": "Free shuttle"
+     },
+     {
+      "name": "Silver Creek",
+      "cost": "Free",
+      "note": "Free shuttle"
+     },
+     {
+      "name": "Top of the World Lot A",
+      "cost": "$10 Thursday and Friday, $20 weekends, $25 holidays",
+      "note": "Free Monday to Wednesday outside holidays, and always free with an Ikon pass"
+     },
+     {
+      "name": "Skidder Lot",
+      "cost": "$40",
+      "note": "Free Monday to Wednesday outside holidays"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Blue Mountain (PA)",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 40.813,
+   "lon": -75.514,
+   "base_ft": 450,
+   "top_ft": 1540,
+   "door": [40.82, -75.5147],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skibluemt.com/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:00",
+    "weekend_open": "08:00",
+    "url": "https://www.skibluemt.com/faq/what-hours-are-you-open/",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.skibluemt.com/directions/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots at both lodges",
+      "cost": "Free",
+      "note": ""
+     },
+     {
+      "name": "Premium spots at both lodges",
+      "cost": "Paid",
+      "note": "The page gives no price"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Camelback",
+   "country": "US",
+   "state": "PA",
+   "timezone": "America/New_York",
+   "lat": 41.047,
+   "lon": -75.352,
+   "base_ft": 1240,
+   "top_ft": 2050,
+   "door": [41.052, -75.3515],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.camelbackresort.com/snow-report-conditions",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:00",
+    "url": "https://www.camelbackresort.com/lift-tickets-and-passes",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.camelbackresort.com/poconos-skiing-snowboarding",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "General lots",
+      "cost": "Free",
+      "note": ""
+     },
+     {
+      "name": "Premium Lot D2",
+      "cost": "From $20, or $25 on weekends",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Boyne Mountain",
+   "country": "US",
+   "state": "MI",
+   "timezone": "America/Detroit",
+   "lat": 45.164,
+   "lon": -84.942,
+   "base_ft": 710,
+   "top_ft": 1150,
+   "door": [45.165, -84.9334],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.boynemountain.com/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:00",
+    "url": "https://www.boynemountain.com/lift-tickets/daily-lift-tickets",
+    "note": "Closes at 4:30 PM Sunday to Tuesday, except peak dates.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "The Highlands (MI)",
+   "country": "US",
+   "state": "MI",
+   "timezone": "America/Detroit",
+   "lat": 45.473,
+   "lon": -84.944,
+   "base_ft": 790,
+   "top_ft": 1310,
+   "door": [45.4695, -84.9368],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.highlandsharborsprings.com/hours",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:30",
+    "url": "https://www.highlandsharborsprings.com/hours",
+    "note": "Open until 9 PM on Saturdays and Sundays. The page doesn't say which season these hours are for.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Snowriver: Jackson Creek Summit",
+   "country": "US",
+   "state": "MI",
+   "timezone": "America/Chicago",
+   "lat": 46.504,
+   "lon": -89.973,
+   "base_ft": 1210,
+   "top_ft": 1740,
+   "door": [46.501, -89.971],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.snowriver.com/mountain-info/hours-of-operation",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.snowriver.com/mountain-info/hours-of-operation",
+    "note": "Some lifts close at 3:30 or 3:45 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Snowriver: Black River Basin",
+   "country": "US",
+   "state": "MI",
+   "timezone": "America/Chicago",
+   "lat": 46.503,
+   "lon": -90.005,
+   "base_ft": 1200,
+   "top_ft": 1620,
+   "door": [46.504, -90.002],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.snowriver.com/mountain-info/hours-of-operation",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.snowriver.com/mountain-info/hours-of-operation",
+    "note": "Runs Friday to Monday, and daily December 25 to January 3 and in March.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Granite Peak",
+   "country": "US",
+   "state": "WI",
+   "timezone": "America/Chicago",
+   "lat": 44.924,
+   "lon": -89.686,
+   "base_ft": 1220,
+   "top_ft": 1880,
+   "door": [44.929, -89.6813],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skigranitepeak.com/mountain-info/hours-of-operation",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://www.skigranitepeak.com/mountain-info/hours-of-operation",
+    "note": "Opens at 9 AM on Fridays too. Closes at 8 PM Sunday to Tuesday outside the holidays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Lutsen Mountains",
+   "country": "US",
+   "state": "MN",
+   "timezone": "America/Chicago",
+   "lat": 47.658,
+   "lon": -90.72,
+   "base_ft": 910,
+   "top_ft": 1680,
+   "door": [47.6647, -90.7129],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.lutsen.com/mountain-info/hours-of-operation",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.lutsen.com/mountain-info/hours-of-operation",
+    "note": "The gondola and Caribou Express run 9:30 AM to 3:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Cranmore",
+   "country": "US",
+   "state": "NH",
+   "timezone": "America/New_York",
+   "lat": 44.057,
+   "lon": -71.098,
+   "base_ft": 550,
+   "top_ft": 1670,
+   "door": [44.0584, -71.1088],
+   "station": null,
+   "roads": [],
+   "status_url": "https://cranmore.com/snow-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://cranmore.com/hours",
+    "note": "From January to mid-March, open until 8 PM on Wednesdays and Saturdays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Jiminy Peak",
+   "country": "US",
+   "state": "MA",
+   "timezone": "America/New_York",
+   "lat": 42.549,
+   "lon": -73.286,
+   "base_ft": 1250,
+   "top_ft": 2380,
+   "door": [42.5543, -73.2911],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.jiminypeak.com/the-mountain/mountain-information/snow-report/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Ski Butternut",
+   "country": "US",
+   "state": "MA",
+   "timezone": "America/New_York",
+   "lat": 42.178,
+   "lon": -73.319,
+   "base_ft": 830,
+   "top_ft": 1770,
+   "door": [42.184, -73.32],
+   "station": null,
+   "roads": [],
+   "status_url": "https://skibutternut.com/the-mountain/trails-conditions/condition-report",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Caberfae Peaks",
+   "country": "US",
+   "state": "MI",
+   "timezone": "America/Detroit",
+   "lat": 44.241,
+   "lon": -85.719,
+   "base_ft": 1170,
+   "top_ft": 1530,
+   "door": [44.2454, -85.7183],
+   "station": null,
+   "roads": [],
+   "status_url": "https://caberfaepeaks.com/home/operating-hours/",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "20:00",
+    "url": "https://caberfaepeaks.com/home/operating-hours/",
+    "note": "From January 3 to March 6, closes at 5 PM Sunday to Tuesday and 9 PM Friday and Saturday, and opens at 9 AM on Saturdays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Devil's Head",
+   "country": "US",
+   "state": "WI",
+   "timezone": "America/Chicago",
+   "lat": 43.423,
+   "lon": -89.627,
+   "base_ft": 930,
+   "top_ft": 1420,
+   "door": [43.4205, -89.626],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/snow-report/",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/",
+    "note": "Open until 10 PM Thursday to Saturday. The page doesn't say which season these hours are for.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Little Switzerland",
+   "country": "US",
+   "state": "WI",
+   "timezone": "America/Chicago",
+   "lat": 43.337,
+   "lon": -88.277,
+   "base_ft": 1080,
+   "top_ft": 1230,
+   "door": [43.337, -88.2796],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.littleswitz.com/mountain-info/hours",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Nordic Mountain",
+   "country": "US",
+   "state": "WI",
+   "timezone": "America/Chicago",
+   "lat": 44.12,
+   "lon": -89.184,
+   "base_ft": 920,
+   "top_ft": 1130,
+   "door": [44.122, -89.182],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.nordicmountain.com/mountain-info/hours-0",
+   "lift_hours": {
+    "open": "16:30",
+    "close": "21:30",
+    "weekend_open": "09:00",
+    "url": "https://www.nordicmountain.com/mountain-info/hours-0",
+    "note": "Opens at 10 AM on Fridays, and at 9 AM December 26 to January 2. Closes at 8:30 PM on Sundays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Crystal Ridge",
+   "country": "US",
+   "state": "WI",
+   "timezone": "America/Chicago",
+   "lat": 42.922,
+   "lon": -88.017,
+   "base_ft": 700,
+   "top_ft": 930,
+   "door": [42.92, -88.016],
+   "station": null,
+   "roads": [],
+   "status_url": "https://crystalridge.com/mountain-info/hours",
+   "lift_hours": {
+    "open": "16:00",
+    "close": "21:00",
+    "weekend_open": "10:00",
+    "url": "https://crystalridge.com/mountain-info/hours",
+    "note": "Opens at 1 PM on Fridays, and at 10 AM December 26 to January 2. Closes at 8 PM on Sundays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Buck Hill",
+   "country": "US",
+   "state": "MN",
+   "timezone": "America/Chicago",
+   "lat": 44.723,
+   "lon": -93.286,
+   "base_ft": 950,
+   "top_ft": 1210,
+   "door": [44.725, -93.285],
+   "station": null,
+   "roads": [],
+   "status_url": "https://buckhill.com/hours/",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://buckhill.com/hours/",
+    "note": "Opens at 9 AM every day through January 3.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Giants Ridge",
+   "country": "US",
+   "state": "MN",
+   "timezone": "America/Chicago",
+   "lat": 47.575,
+   "lon": -92.308,
+   "base_ft": 1410,
+   "top_ft": 1850,
+   "door": [47.577, -92.3044],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.giantsridge.com/mountain-report/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.giantsridge.com/hours-of-operation-winter/",
+    "note": "Open until 8 PM December 26 to January 3, and Thursday to Saturday from then to March 22.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Wild Mountain",
+   "country": "US",
+   "state": "MN",
+   "timezone": "America/Chicago",
+   "lat": 45.489,
+   "lon": -92.709,
+   "base_ft": 780,
+   "top_ft": 1050,
+   "door": [45.4875, -92.7058],
+   "station": null,
+   "roads": [],
+   "status_url": "https://wildmountain.com/mountain-info/hours-of-operation",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "url": "https://wildmountain.com/mountain-info/hours-of-operation",
+    "note": "Open until 10 PM on Fridays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  }
+ ]
+}
