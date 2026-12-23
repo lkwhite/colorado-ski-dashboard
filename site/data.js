@@ -93,9 +93,9 @@ const Data = (() => {
     const names = [...new Set(regions.flatMap((r) => [r.resorts, r.slopes]))];
     const loading = Object.fromEntries(names.map((name) => [name, file(name)]));
     for (const request of Object.values(loading)) request.catch(() => {}); // Each failure is handled where its file is used.
-    const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places"), "Ticket details": file("tickets") };
+    const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places"), "Ticket details": file("tickets"), "Opening and last days": file("season-days") };
     const answers = await Promise.allSettled(Object.values(sources));
-    const [drives, snow, reports, places, tickets] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
+    const [drives, snow, reports, places, tickets, seasonDays] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
     const errors = Object.keys(sources).filter((_, i) => answers[i].status === "rejected").map((name) => `${name} couldn't be loaded.`);
 
     const passes = [];
@@ -128,12 +128,13 @@ const Data = (() => {
         return {
           ...resort, report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
           tickets: tickets?.mountains[resort.name] ?? null,
+          plan: seasonDays?.areas[resort.name] ?? null,
           snow_depth: history?.length ? { ...history.at(-1), history } : null,
           families: [...new Set(passes.filter((p) => p.areas[resort.name]).map((p) => p.family))],
         };
       });
     }
-    return { season: loaded[0].season, passes, regions: loaded, drives, places, tickets, errors };
+    return { season: loaded[0].season, passes, regions: loaded, drives, places, tickets, seasonDays, errors };
   }
 
   return { load, forecast, file };

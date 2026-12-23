@@ -118,7 +118,7 @@ const test = base.extend({
           }, storage);
         }
         await page.goto(`/${url}`);
-        await expect(page.locator("#setup:visible, #ski:visible, #ski-status:visible").first()).toBeVisible();
+        await expect(page.locator("#setup:visible, #ski:visible, #ski-status:visible, #pass-history:visible, #pass-status:visible").first()).toBeVisible();
       },
 
       // Answers the opening questions.

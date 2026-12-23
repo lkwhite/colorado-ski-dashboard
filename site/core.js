@@ -41,6 +41,48 @@ const wallClock = (text, options) =>
     .toLocaleString("en-US", { timeZone: "UTC", ...options });
 const clock = (text) => (text ? wallClock(text, { hour: "numeric", minute: "2-digit" }) : "n/a");
 
+// Choices are kept in this browser. Private windows can refuse storage.
+function recall(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(`ski.${key}`)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function remember(key, value) {
+  try {
+    localStorage.setItem(`ski.${key}`, JSON.stringify(value));
+  } catch { /* The choice lasts until the page closes. */ }
+}
+
+// h("p", { class: "muted" }, "text", node) builds an element. Text is never
+// read as HTML, because some of it comes from outside feeds.
+const SVG_TAGS = new Set(["svg", "g", "path", "rect", "circle", "ellipse", "text", "title", "line"]);
+function h(tag, props, ...children) {
+  const node = SVG_TAGS.has(tag) ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (key === "checked" || key === "value") node[key] = value;
+    else if (value !== false && !missing(value)) node.setAttribute(key, value === true ? "" : value);
+  }
+  node.append(...children.flat(2).filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+
+// Redrawing replaces the control that was just used, so put the focus back
+// on its replacement, which has the same data-key.
+function redraw(root, ...nodes) {
+  const key = root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+  root.replaceChildren(...nodes);
+  if (key) root.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+}
+
+// A row of buttons where one is on.
+const choices = (label, options, current, pick) => h("div", { class: "choices", role: "group", "aria-label": label },
+  options.map(([value, text]) => h("button", {
+    "data-key": `${label}-${value}`, "aria-pressed": String(value === current), onclick: () => pick(value),
+  }, text)));
+
 function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;

@@ -70,6 +70,7 @@ for (const now of ["2026-10-15T18:00:00Z", "2027-04-20T18:00:00Z", "2027-07-04T1
       await page.locator("#region").selectOption(id);
       await site.ready();
       await site.expectNoBrokenText(name);
+      if (await page.locator(".openings").count()) continue; // The summer page has no table.
       await site.tab("tableview");
       await site.expectNoBrokenText(`${name}, table`);
       await site.tab("tiles");

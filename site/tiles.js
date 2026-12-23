@@ -3,7 +3,7 @@
 // The tiles view: one large mountain, its forecast, a map, and a small tile for
 // each mountain, with the ones on the visitor's passes first.
 (() => {
-  const { state, recall, remember, mine, others, showsOthers, home, hasDrives, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate, duration,
+  const { state, recall, remember, mine, others, visible, showsOthers, home, hasDrives, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate, duration,
     snowOver, blackedOut, upcomingBlackouts, passText, facing, h, redraw, icon, choices, select } = Ski;
 
   let length = 7; // Forecast length in days.
@@ -169,14 +169,41 @@
       [["N", 0, -65], ["E", 71, 5], ["S", 0, 76], ["W", -71, 5]].map(([text, x, y]) => h("text", { x, y, "text-anchor": "middle" }, text)));
   }
 
+  const planSource = ({ plan }) => [plan.note && `${plan.note} `, `Checked ${shortDate(state.seasonDays.checked)} on `, h("a", { href: plan.url }, "the resort's page"), "."];
+
+  // The large tile of a mountain that's shut for the summer.
+  function closedTile(area) {
+    const [first, last] = [firstDay(area), lastDay(area)];
+    return h("section", { class: "tile selected", "aria-label": "Selected mountain" },
+      h("div", null, h("h2", null, area.name), h("p", null, area.pass ? `${state.seasonDays.season} season, ${passText(area)}` : passText(area))),
+      h("dl", { class: "stats" }, stat("Closed for the season", first ? `Opens ${shortDate(first)}` : "Opening day not announced")),
+      h("p", null, first ? "That's the planned day. " : last ? `The planned last day was ${shortDate(last)}. ` : null, (first || last) && planSource(area),
+        " ", h("a", { href: area.status_url }, `See ${area.name}'s own page`), "."),
+      h("dl", { class: "stats" }, stat("Summit", feet(area.top_ft)), stat("Base", feet(area.base_ft))),
+      tickets(area));
+  }
+
+  // In summer, in place of the forecast, the map and the small tiles.
+  function openingDays() {
+    const order = (a, b) => (firstDay(a) ?? "9").localeCompare(firstDay(b) ?? "9") || byDrive(a, b);
+    return h("section", { class: "tile openings" }, h("h2", null, "Opening days"),
+      h("p", { class: "muted" }, visible().some(firstDay) ? "Planned days, from each resort's own page. Weather can move them." : "No opening days are announced yet. Most resorts give theirs between August and October."),
+      h("div", { class: "opening-list" }, visible().sort(order).map((area) =>
+        h("button", { "data-key": `tile-${area.name}`, "aria-pressed": String(area.name === state.selected), onclick: () => select(area.name) },
+          h("span", { class: "name" }, area.name), area.families.map((family) => h("span", { class: `badge ${family.toLowerCase()}` }, family)),
+          h("strong", null, firstDay(area) ? shortDate(firstDay(area)) : "Not announced")))));
+  }
+
   function hoursTile(area) {
     const day = dayOf(area, days()[0]);
     const [open, close] = liftHours(area, days()[0]) ?? [];
     const { note, checked, url, weekend_open: early } = area.lift_hours ?? {};
     const fact = (label, value) => h("div", null, h("dt", null, label), h("dd", { class: "big" }, value ?? "n/a"));
+    const last = lastDay(area);
     return h("section", { class: "tile" }, h("h2", null, "Lift hours and daylight"),
       h("dl", { class: "stats" }, fact("Lifts start", open), fact("Lifts stop", close),
         fact("Sunrise", day && clock(day.sunrise)), fact("Sunset", day && clock(day.sunset))),
+      last && h("p", null, "Planned last day: ", h("strong", null, shortDate(last)), ". ", h("small", null, planSource(area))),
       url ? h("p", { class: "muted" }, early && "Lifts start earlier on weekends. ", note && `${note} `, "Single lifts can differ. ",
         `Checked ${shortDate(checked)} on `, h("a", { href: url }, "the resort's hours page"), ".")
         : h("p", { class: "muted" }, "This season's lift hours aren't confirmed yet. ", h("a", { href: area.status_url }, "Check the resort's page"), "."));
@@ -196,7 +223,7 @@
 
   function detailTiles(area) {
     const { parking } = area;
-    return h("div", { class: "detail-tiles" }, hoursTile(area), driveTile(area),
+    return h("div", { class: "detail-tiles" }, !closed(area) && hoursTile(area), driveTile(area),
       h("section", { class: "tile" }, h("h2", null, "Parking"), parking
         ? [h("ul", { class: "lots" }, parking.lots.map((lot) => h("li", null, h("span", null, lot.name, lot.note && h("small", null, lot.note)),
           h("strong", null, lot.cost)))),
@@ -275,12 +302,14 @@
 
   function smallTile(area) {
     const day = dayOf(area, days()[0]);
-    const facts = Object.keys(FACTS).filter((key) => shown.includes(key) && (key !== "drive" || hasDrives()));
+    const shut = closed(area);
+    // A closed mountain has no snow or lifts to report.
+    const facts = Object.keys(FACTS).filter((key) => shown.includes(key) && (key !== "drive" || hasDrives()) && (!shut || ["drive", "facing"].includes(key)));
     return h("button", { class: "tile small", "data-key": `tile-${area.name}`, "aria-pressed": String(area.name === state.selected),
       onclick: () => select(area.name) },
     h("span", { class: "small-head" }, h("span", { class: "name" }, area.name),
       area.families.map((family) => h("span", { class: `badge ${family.toLowerCase()}` }, family)), icon(day?.code)),
-    blackedOut(area, days()[0]) && h("span", { class: "blackout" }, `Blackout ${dayName(days()[0]).replace("Today", "today")}`),
+    shut ? h("span", { class: "blackout" }, firstDay(area) ? `Opens ${shortDate(firstDay(area))}` : "Closed for the season") : blackedOut(area, days()[0]) && h("span", { class: "blackout" }, `Blackout ${dayName(days()[0]).replace("Today", "today")}`),
     facts.map((key) => h("span", { class: "fact" },
       h("span", null, key === "snow" ? `Snow, ${period()}` : FACTS[key][0]), h("strong", null, FACTS[key][1](area)))));
   }
@@ -300,7 +329,12 @@
     const root = $("ski-tiles");
     const rows = () => [...root.querySelectorAll(".small-tiles")];
     const before = rows().map((row) => ({ left: row.scrollLeft, top: row.getBoundingClientRect().top }));
-    const top = [bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())];
+    if (offSeason()) {
+      redraw(root, h("div", { class: "off-season" }, closedTile(area), openingDays()), detailTiles(area));
+      Photos.draw(state.selected);
+      return;
+    }
+    const top = [closed(area) ? closedTile(area) : bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())];
     const small = [
       ...group(others().length || state.chosen.length && mine().some((a) => a.pass) ? "On your pass" : null, mine()).filter(Boolean),
       ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : [])];

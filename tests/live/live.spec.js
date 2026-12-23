@@ -34,6 +34,10 @@ test("every region loads with a forecast for every mountain", async ({ page }) =
   for (const region of regions) {
     await page.locator("#region").selectOption(region);
     await expect(page.locator("#ski-status"), `${region}: what the page says is missing`).toHaveText("");
+    if (await page.locator(".openings").count()) { // Every mountain here is closed for the summer.
+      expect(await page.locator(".opening-list button").count(), region).toBeGreaterThan(5);
+      continue;
+    }
     await page.locator('[data-tab="tableview"]').click();
     const highs = await page.locator("#ski-table tbody tr").evaluateAll((rows) => {
       const at = [...document.querySelectorAll("#ski-table thead th")].findIndex((th) => th.textContent.startsWith("High / low"));
