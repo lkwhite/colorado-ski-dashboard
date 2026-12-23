@@ -1,7 +1,7 @@
 "use strict";
 
-// The planner: the visitor says how many days they'd ski at each Colorado
-// mountain, and it works out what each pass, or an Epic and an Ikon pass
+// The planner: the visitor says how many days they'd ski at each mountain,
+// and it works out what each pass, or an Epic and an Ikon pass
 // together, would cover. It needs no ticket prices: it says how much tickets
 // would have to cost for a pass to pay off.
 const Plan = (() => {
@@ -12,18 +12,21 @@ const Plan = (() => {
   const short = (name) => name.replace(" Pass", "");
   let root;
   let prices; // pass-prices.json
-  let passes; // Each pass's mountains, by id, from resorts.json.
-  let mountains; // [name, minutes away or null], nearest first.
+  let passes; // Each pass's mountains, by id.
+  let regions; // { name, mountains: [name, minutes away or null] }, the visitor's own region first.
   let showsAll = false;
   // rows: { name, days, peak }, where peak is how many of the days are on peak dates.
   let plan = { rows: [], basis: "launch", own: {}, ticket: null };
+
+  // The day limits of a pass: some are for a group of mountains together, the rest for each.
+  const limitsOf = ({ shared, each }) => [...shared, ...each.flatMap(({ days, mountains }) => mountains.map((name) => ({ days, mountains: [name] })))];
 
   // Every pass to compare, at the chosen price or the visitor's own.
   function options() {
     const { basis, own } = plan;
     const season = prices.seasons[0];
     const sold = [
-      ...prices.passes.map(({ id, name }) => ({ key: id, id, name: short(name), limits: prices.limits[id] ?? [],
+      ...prices.passes.map(({ id, name }) => ({ key: id, id, name: short(name), limits: limitsOf(prices.limits[id]),
         price: season.prices[id].at(basis === "launch" ? 0 : -1)[1] })),
       ...prices.session.days.map((s) => ({ key: `${prices.session.id}-${s.days}`, id: prices.session.id, name: `Ikon Session, ${s.days} days`,
         limits: [{ days: s.days, mountains: Object.keys(passes[prices.session.id].areas) }], price: s[basis] })),
@@ -155,13 +158,13 @@ const Plan = (() => {
       } }, "×"));
   }
 
-  // "Epic Local blocks Nov 27–28 and Jan 16 at Vail and Beaver Creek."
+  // "Epic Local blocks Nov 27–28 and Jan 16 at 8 of its 37 mountains."
   function peakDates(id) {
     const { areas } = passes[id];
     const blocked = Object.keys(areas).filter((name) => areas[name].blackouts.length);
     const day = (date, month = true) => wallClock(date, { ...(month && { month: "short" }), day: "numeric" });
     const dates = areas[blocked[0]].blackouts.map(([from, to]) => (from === to ? day(from) : `${day(from)}\u2060–\u2060${day(to, from.slice(0, 7) !== to.slice(0, 7))}`));
-    return `${short(passes[id].name)} blocks ${list(dates)} at ${blocked.length === Object.keys(areas).length ? "every mountain" : list(blocked)}.`;
+    return `${short(passes[id].name)} blocks ${list(dates)} at ${blocked.length === Object.keys(areas).length ? "every mountain" : `${blocked.length} of its ${Object.keys(areas).length} mountains`}.`;
   }
 
   const setOwn = (key, value) => {
@@ -172,7 +175,7 @@ const Plan = (() => {
 
   function draw() {
     const { season } = prices.seasons[0];
-    const left = mountains.filter(([name]) => !plan.rows.some((r) => r.name === name));
+    const left = regions.map((r) => ({ ...r, mountains: r.mountains.filter(([name]) => !plan.rows.some((row) => row.name === name)) }));
     const wasOpen = new Set([...root.querySelectorAll("details[open]")].map((d) => d.dataset.name));
     const details = (name, title, ...content) => h("details", { "data-name": name, open: wasOpen.has(name) }, h("summary", { "data-key": name }, title), content);
     const sold = options();
@@ -183,13 +186,13 @@ const Plan = (() => {
         h("select", { "aria-label": "Add a mountain", "data-key": "add", onchange: (event) => {
           plan.rows.push({ name: event.target.value, days: 1, peak: 0 });
           draw();
-        } }, h("option", { value: "" }, "Add a Colorado mountain…"), left.map(([name, minutes]) => h("option", { value: name },
-          missing(minutes) ? name : `${name} (${Math.floor(minutes / 60)} h ${minutes % 60} min)`))),
+        } }, h("option", { value: "" }, "Add a mountain…"), left.map((r) => h("optgroup", { label: r.name },
+          r.mountains.map(([name, minutes]) => h("option", { value: name }, missing(minutes) ? name : `${name} (${Math.floor(minutes / 60)} h ${minutes % 60} min)`))))),
         h("div", { class: "actions" }, plan.rows.length
           ? h("button", { "data-key": "fill", onclick: () => { plan.rows = []; draw(); } }, "Clear")
           : h("button", { "data-key": "fill", onclick: () => { plan.rows = EXAMPLE.map(([name, days, peak]) => ({ name, days, peak })); draw(); } }, "Try an example")),
-        details("peak", "Which days are peak?", ["epic-local", "ikon-base", "ikon-session"].map((id) => h("p", null, peakDates(id))),
-          h("p", null, "The planner counts a peak day as blocked on all of these passes, though a few dates differ. The full Epic and Ikon passes have no blocked days in Colorado.")),
+        details("peak", "Which days are peak?", Object.keys(passes).filter((id) => Object.values(passes[id].areas).some((a) => a.blackouts.length)).map((id) => h("p", null, peakDates(id))),
+          h("p", null, "The planner counts a peak day as blocked on all of these passes, though a few dates differ.")),
         h("div", null, h("p", { class: "muted" }, `${season} prices and access. Next season's aren't out yet.`),
           choices("Price", [["launch", "Launch price"], ["last", "Last price"]], plan.basis, (basis) => { plan.basis = basis; draw(); })),
         details("own", "Use your own prices",
@@ -203,16 +206,29 @@ const Plan = (() => {
     drawResults();
   }
 
-  function start(node, loaded, places, drives) {
+  // The visitor's nearest region, and the minutes to each of its mountains.
+  async function near() {
+    const zip = recall("zip", null);
+    if (!zip) return { region: "colorado", minutes: new Map() };
+    const file = (name) => Data.file(name).catch(() => null);
+    const area = zip.slice(0, 3);
+    const region = (await file("places"))?.[area]?.[2] ?? "colorado";
+    const exact = region === "colorado" ? await file("drives") : null;
+    const drives = exact?.zips[zip] ? exact : await file(`far-${region}`);
+    const found = drives === exact ? exact?.zips[zip][2] : drives?.areas[area];
+    return { region, minutes: new Map(found && drives.resorts.map((name, i) => [name, found[i]?.[0]])) };
+  }
+
+  async function start(node, loaded, places) {
     root = node;
     prices = loaded;
-    passes = Object.fromEntries(places.passes.map((p) => [p.id, p]));
-    const found = drives?.zips[recall("zip", null)]?.[2];
-    const minutes = new Map(found && drives.resorts.map((name, i) => [name, found[i]?.[0]]));
-    mountains = places.resorts.map((r) => [r.name, minutes.get(r.name) ?? null])
-      .sort((a, b) => (a[1] ?? 1e6) - (b[1] ?? 1e6) || a[0].localeCompare(b[0]));
+    passes = places.passes;
+    const { region, minutes } = await near();
+    regions = places.regions.map((r) => ({ ...r, mountains: r.mountains.map((name) => [name, minutes.get(name) ?? null])
+      .sort((a, b) => (a[1] ?? 1e6) - (b[1] ?? 1e6) || a[0].localeCompare(b[0])) }))
+      .sort((a, b) => (b.id === region) - (a.id === region));
     plan = { ...plan, ...recall("plan", {}) };
-    plan.rows = plan.rows.filter((r) => mountains.some(([name]) => name === r.name));
+    plan.rows = plan.rows.filter((r) => places.regions.some((place) => place.mountains.includes(r.name)));
     draw();
   }
 

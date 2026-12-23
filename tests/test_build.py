@@ -160,27 +160,43 @@ class PassPrices(unittest.TestCase):
             self.assertTrue(change["url"].startswith("https://"))
 
 
+    @staticmethod
+    def areas():
+        """Each pass's mountains in every region, by pass."""
+        found = {}
+        for file in (ROOT / "site/data/resorts.json", *Regions.FILES):
+            for a_pass in json.loads(file.read_text(encoding="utf-8"))["passes"]:
+                found.setdefault(a_pass["id"], {}).update(a_pass["areas"])
+        return found
+
     def test_day_limits_match_what_the_dashboard_says(self):
-        limits = json.loads((ROOT / "site/data/pass-prices.json").read_text(encoding="utf-8"))["limits"]
-        for a_pass in PLACES["passes"]:
-            if a_pass["id"] == "ikon-session":
-                continue  # Its days are the pass itself.
-            limited = {name: area["access"] for name, area in a_pass["areas"].items() if area["access"] != "Unlimited"}
-            groups = limits.get(a_pass["id"], [])
-            self.assertEqual(sorted(limited), sorted(name for group in groups for name in group["mountains"]))
-            for group in groups:
-                for name in group["mountains"]:
-                    with self.subTest(a_pass=a_pass["id"], name=name):
-                        self.assertTrue(limited[name].startswith(f"{group['days']} days"))
-                        shared = {other for other in a_pass["areas"] if other != name and other in limited[name]}
-                        self.assertEqual(shared, set(group["mountains"]) - {name})
+        data = json.loads((ROOT / "site/data/pass-prices.json").read_text(encoding="utf-8"))
+        passes = self.areas()
+        self.assertEqual(set(data["limits"]), {p["id"] for p in data["passes"]})
+        self.assertEqual(set(data["buddy"]), set(data["limits"]))
+        for a_pass, limits in data["limits"].items():
+            areas = passes[a_pass]
+            limited = sorted(name for name, area in areas.items() if area["access"] != "Unlimited")
+            self.assertEqual(limited, sorted(name for group in limits["shared"] + limits["each"] for name in group["mountains"]))
+            for kind, groups in limits.items():
+                for group in groups:
+                    for name in group["mountains"]:
+                        with self.subTest(a_pass=a_pass, name=name):
+                            access = areas[name]["access"]
+                            self.assertTrue(access.startswith(f"{group['days']} "))
+                            self.assertEqual("shared" in access, kind == "shared")
+                            if "shared with" in access:
+                                for other in set(group["mountains"]) - {name}:
+                                    self.assertIn(other, access)
+                                self.assertEqual(access.count(",") + access.count(" and "), len(group["mountains"]) - 1)
+                            elif kind == "shared":
+                                self.assertEqual({n for n, a in areas.items() if a["access"] == access}, set(group["mountains"]))
 
     def test_epic_and_ikon_share_no_mountain(self):
         # The planner adds up a mix's days without checking for overlap.
-        found = {}
-        for a_pass in PLACES["passes"]:
-            found.setdefault(a_pass["family"], set()).update(a_pass["areas"])
-        self.assertFalse(found["Epic"] & found["Ikon"])
+        passes = self.areas()
+        epic, ikon = (set().union(*(passes[i] for i in passes if i.startswith(family))) for family in ("epic", "ikon"))
+        self.assertFalse(epic & ikon)
 
 
 class Drives(unittest.TestCase):

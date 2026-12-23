@@ -94,12 +94,14 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .mixes .fact span { color: var(--ink); font-weight: 600; }
 .mixes .meter { margin: 0; background: var(--line); }
 .mixes .meter div { background: var(--snow); }
-#pass-history > .tile:first-child { grid-column: 1 / -1; }
+#pass-history > .tile:nth-child(-n+2) { grid-column: 1 / -1; }
 #pass-history th:nth-child(2) { text-align: right; }
 #pass-history td:nth-child(2) { text-align: right; }
 #pass-history th, #pass-history td { padding: 8px; vertical-align: top; }
 #pass-history .column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .column .tile:last-child { flex: 1; }
+.coverage tbody + tbody { border-top: 2px solid var(--line); }
+#pass-history .coverage tbody th { white-space: normal; }
 .timeline { min-height: 340px; }
 .timeline text { fill: var(--ink); font-size: 14px; }
 .timeline .price { font-weight: 600; }

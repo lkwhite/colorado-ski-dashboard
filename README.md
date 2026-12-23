@@ -47,7 +47,7 @@ ticket isn't accepted there, `full` that it takes a full Ikon Pass, `window` tha
 `site/data/pass-prices.json` has past pass prices for `passes.html`: adult, new buyer, before tax. Each is the first day
 of a price, then the price, or `null` if the price wasn't found. Add a season at the top when passes launch in March, and check it after
 each rise (Memorial Day, Labor Day, early October and mid-November for Epic; mid-April and early October for Ikon) and in
-December for the last day sold. Its `limits` are the day limits in `resorts.json` as numbers, for the planner, and the tests
+December for the last day sold. Its `limits` are the day limits in `resorts.json` and `regions/` as numbers, for the planner, and the tests
 check that the two agree. Reports often give the renewal price as the launch price.
 Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 

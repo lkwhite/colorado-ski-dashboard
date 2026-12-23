@@ -1,8 +1,8 @@
 "use strict";
 
-// The passes page. It has the planner in plan.js, and past prices: a timeline
-// of the chosen pass, its price rises, every pass's launch price, and what
-// changed on the chosen pass.
+// The passes page. It has the planner in plan.js, and a comparison: what each
+// pass covers, a price timeline of the chosen pass, its price rises, what
+// changed on it, and every pass's launch price.
 (() => {
   const dollars = (n) => `$${n.toLocaleString("en-US")}`;
   const shortDate = (date) => wallClock(date, { month: "short", day: "numeric" });
@@ -13,6 +13,23 @@
   const MONTHS = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   let data;
   let chosen;
+  let map; // From places().
+
+  // Every region with its mountains, and each pass's mountains from all of them.
+  async function places() {
+    const regions = await Data.file("regions");
+    const names = [...new Set(regions.map((r) => r.resorts))];
+    const files = Object.fromEntries(await Promise.all(names.map(async (name) => [name, await Data.file(name)])));
+    const passes = {};
+    for (const { passes: found } of Object.values(files)) {
+      for (const pass of found) {
+        passes[pass.id] ??= { ...pass, areas: {} };
+        Object.assign(passes[pass.id].areas, pass.areas);
+      }
+    }
+    return { passes, regions: regions.map(({ id, name, resorts, states }) => ({ id, name,
+      mountains: files[resorts].resorts.filter((r) => !states || states.includes(r.state)).map((r) => r.name) })) };
+  }
 
   // Every season with its price rises, newest first, for the chosen pass.
   const seasons = () => data.seasons.map((s) => ({ season: s.season, steps: s.prices[chosen], last: s.last_day[chosen] }));
@@ -77,6 +94,23 @@
       h("tbody", null, all.map((s) => h("tr", null, h("th", { scope: "row" }, s.season), data.passes.map((p) => h("td", null, dollars(s.prices[p.id]))))))));
   }
 
+  function coverage() {
+    const all = data.passes.map((p) => ({ id: p.id, areas: map.passes[p.id].areas }));
+    const row = (name, value) => h("tr", null, h("th", { scope: "row" }, name), all.map((p) => h("td", null, value(p))));
+    const count = (test) => ({ areas }) => Object.values(areas).filter(test).length || "None";
+    return h("div", { class: "scroll", tabindex: 0, role: "region", "aria-label": "What each pass covers" }, h("table", { class: "coverage" },
+      h("thead", null, h("tr", null, h("td"), data.passes.map((p) => h("th", { scope: "col" }, p.name.replace(" Pass", ""))))),
+      h("tbody", null,
+        row("North America", count(() => true)),
+        map.regions.map((r) => row(r.name, ({ areas }) => r.mountains.filter((name) => areas[name]).length || "None"))),
+      h("tbody", null,
+        row("With unlimited days", count((a) => a.access === "Unlimited")),
+        row("With a day limit", count((a) => a.access !== "Unlimited")),
+        row("With blackout dates", count((a) => a.blackouts.length)),
+        row("Buddy tickets", (p) => data.buddy[p.id].tickets),
+        row("Buddy discount", (p) => data.buddy[p.id].off))));
+  }
+
   function changes() {
     const mine = data.changes.filter((c) => c.passes.includes(chosen));
     return h("dl", { class: "changes" }, mine.map((c) => h("div", null, h("dt", null, c.season),
@@ -93,10 +127,11 @@
     const { name } = data.passes.find((p) => p.id === chosen);
     const picker = choices("Pass", data.passes.map((p) => [p.id, p.name.replace(" Pass", "")]), chosen, (id) => {
       chosen = id;
-      open("prices");
+      open("compare");
     });
     const tile = (title, ...content) => h("section", { class: "tile" }, h("h2", null, title), content);
     redraw($("pass-history"),
+      tile(`What each pass covers in ${data.seasons[0].season}`, coverage()),
       h("section", { class: "tile" }, h("div", { class: "tile-head" }, h("h2", null, `${name} through the year`), picker), h("div", { class: "timeline" }),
         h("p", { class: "muted" }, "The scale starts at the lowest price shown, not at zero.",
           seasons().some((s) => s.steps.some(([, price]) => missing(price))) && " A gap means the price then wasn't found.")),
@@ -109,18 +144,19 @@
 
   // The address says which view is open, and which pass, so that either can be linked to.
   function open(view) {
-    history.replaceState(null, "", view === "prices" ? `?pass=${chosen}` : location.pathname);
-    redraw($("pass-views"), choices("View", [["plan", "Plan a season"], ["prices", "Past prices"]], view, open));
+    history.replaceState(null, "", view === "plan" ? "?view=plan" : `?pass=${chosen}`);
+    redraw($("pass-views"), choices("View", [["compare", "Compare passes"], ["plan", "Plan a season"]], view, open));
     $("pass-plan").hidden = view !== "plan";
-    $("pass-history").hidden = view !== "prices";
-    if (view === "prices") draw();
+    $("pass-history").hidden = view !== "compare";
+    if (view === "compare") draw();
   }
 
   const host = (url) => new URL(url).hostname.replace("www.", "").replace("headless.", "");
   const links = (urls) => urls.flatMap((url, i) => [i > 0 && ", ", h("a", { href: url }, host(url))]);
 
-  Promise.all([Data.file("pass-prices"), Data.file("resorts"), Data.file("drives").catch(() => null)]).then(([loaded, places, drives]) => {
+  Promise.all([Data.file("pass-prices"), places()]).then(async ([loaded, found]) => {
     data = loaded;
+    map = found;
     const asked = new URLSearchParams(location.search).get("pass");
     const known = (id) => data.passes.some((p) => p.id === id);
     chosen = [asked, ...recall("passes", []), data.passes[0].id].find(known);
@@ -130,8 +166,8 @@
       h("p", null, "Ikon Session Pass: ", links(data.session.sources), "."),
       h("p", null, "Earlier launches: ", links(data.earlier_launches.sources), "."));
     $("pass-status").textContent = "";
-    Plan.start($("pass-plan"), data, places, drives);
-    open(known(asked) ? "prices" : "plan");
+    await Plan.start($("pass-plan"), data, map);
+    open(new URLSearchParams(location.search).get("view") === "plan" ? "plan" : "compare");
     let width = chartWidth();
     addEventListener("resize", () => {
       if (!chartWidth() || chartWidth() === width) return;
