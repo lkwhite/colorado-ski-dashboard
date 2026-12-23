@@ -13,9 +13,9 @@ import drives  # noqa: E402
 import reports  # noqa: E402
 import slopes  # noqa: E402
 import snow  # noqa: E402
-from common import load_resorts  # noqa: E402
+from common import load_regions, load_resorts  # noqa: E402
 
-RESORTS = load_resorts()
+RESORTS = load_regions()[0]["resorts"]
 PLACES = json.loads((ROOT / "site/data/resorts.json").read_text())
 
 
@@ -63,10 +63,11 @@ class Regions(unittest.TestCase):
                     if resort["station"]:
                         self.assertEqual(set(resort["station"]), {"id", "name", "elevation_ft", "miles_away"})
 
-    def test_names_are_used_once(self):
+    def test_every_mountain_is_in_one_region(self):
         names = [r["name"] for r in RESORTS]
         for file in self.FILES:
             names += [r["name"] for r in json.loads(file.read_text(encoding="utf-8"))["resorts"]]
+        self.assertEqual(sorted(names), sorted(r["name"] for r in load_resorts()))
         self.assertEqual(sorted(names), sorted(set(names)))
 
     def test_passes(self):
@@ -112,16 +113,27 @@ class Drives(unittest.TestCase):
 
     def test_legs_are_added_and_the_quickest_wins(self):
         resorts = [{"name": "Vail", "door": [39.64, -106.37]}, {"name": "Snowmass", "door": [39.21, -106.95]}]
-        gates = list(drives.GATES)
+        gates = ["Glenwood Springs", "Redstone"]
 
         def measure(starts, ends):
-            if len(starts) == 1:  # From the ZIP code: both mountains, then every town.
+            if len(starts) == 1:  # From the ZIP code: both mountains, then the towns.
                 minutes = [100, 1] + [200 if g == "Glenwood Springs" else 300 for g in gates]
                 return [[(m * 60, 1609.344) for m in minutes]]
             return [[(3600, 1609.344), (2400, 1609.344 * 40)] for _ in starts]
 
         found = drives.drives({"80202": self.DENVER}, resorts, measure)
         self.assertEqual(found["zips"]["80202"], [*self.DENVER, [[100, 1], [240, 41]]])
+
+    def test_mountains_elsewhere_avoid_their_closed_passes(self):
+        self.assertEqual(drives.ways((37.77, -122.42), "Mammoth Mountain"), ["Carson Valley", "Inyokern"])  # San Francisco
+        self.assertEqual(drives.ways((37.36, -118.40), "Mammoth Mountain"), [None])  # Bishop
+        self.assertEqual(drives.ways((40.65, -111.50), "Brighton"), ["Cottonwood Heights"])  # Park City
+
+    def test_far_drives_are_rounded_and_long_ones_dropped(self):
+        places = {"802": [39.75, -105.0, "colorado"], "100": [40.7, -74.0, "east"], "750": [32.8, -96.8, "colorado"]}
+        found = drives.far(places, [{"name": "Vail", "door": [39.64, -106.37]}],
+                           lambda starts, ends: [[(7260 if s[1] == -105.0 else 60000, 160000)] for s in starts])
+        self.assertEqual(found, {"resorts": ["Vail"], "areas": {"802": [[120, 100]]}})
 
     def test_no_road_is_left_empty(self):
         found = drives.drives({"80202": self.DENVER}, [{"name": "Vail", "door": [39.64, -106.37]}],
@@ -164,6 +176,8 @@ class Reports(unittest.TestCase):
 
     def test_misleading_counts_are_left_out(self):
         self.assertEqual(reports.count_open(self.TERRAIN, "alta"), {})
+        shut = {**self.TERRAIN, "Lifts": [{"Status": "Closed"}]}
+        self.assertEqual(reports.count_open(shut, "wildcat"), {"trails_open": 1, "trails": 2})
         entry = {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0, "range_inches": "0-0"}}}
         self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
 

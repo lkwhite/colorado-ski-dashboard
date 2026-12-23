@@ -3,7 +3,7 @@
 // The opening questions, which the two buttons at the top of the dashboard
 // bring back, and the start of the page.
 (() => {
-  const { state, recall, remember, others, visible, locate, draw, load } = Ski;
+  const { state, recall, remember, others, visible, setZip, nearest, regionOf, openRegion, load } = Ski;
   const ready = load();
 
   function drawPasses() {
@@ -33,19 +33,21 @@
     (focus === "zip" ? $("zip") : focus === "pass" ? document.querySelector("#pass-choices input:checked") : $("setup-title")).focus();
   }
 
-  function show() {
+  // Opens on the region the visitor asked for, or the nearest one.
+  function show(region) {
     $("setup").hidden = true;
     $("dashboard").hidden = false;
     $("ski").hidden = false;
-    draw();
     scrollTo(0, 0);
+    return openRegion(region);
   }
 
-  $("setup-form").addEventListener("submit", async (event) => {
+  $("setup-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const zip = $("zip").value.trim();
+    const before = state.zip;
     const problem = zip && !/^\d{5}$/.test(zip) ? "Enter a five-digit ZIP code, or leave this empty."
-      : !await locate(zip || null) && `${zip} isn't on the list. Check the digits, or try a ZIP code nearby if it's only for PO boxes.`;
+      : !setZip(zip || null) && `There's no ZIP code like ${zip}. Check the digits, or leave this empty.`;
     if (problem) {
       $("zip-error").textContent = problem;
       $("zip").focus();
@@ -53,31 +55,39 @@
     }
     state.chosen = [...document.querySelectorAll("#pass-choices input:checked")].map((input) => input.value).filter(Boolean);
     state.selected = null; // Open on the favorite or the nearest one.
+    const moved = state.zip !== before;
     remember("passes", state.chosen);
     remember("zip", state.zip);
-    show();
+    // A new ZIP code moves to its nearest region. Otherwise stay put.
+    if (moved || !state.region) remember("region", nearest());
+    show(recall("region", nearest()));
   });
   $("setup-skip").addEventListener("click", () => {
     remember("passes", []);
-    show();
+    show("colorado");
   });
-  $("setup-cancel").addEventListener("click", show);
+  $("setup-cancel").addEventListener("click", () => show(state.region.id));
   $("edit-pass").addEventListener("click", () => ask("pass"));
   $("edit-zip").addEventListener("click", () => ask("zip"));
 
-  ready.then(async () => {
+  ready.then(() => {
     // A shared link says which passes and mountain to show. It isn't saved over the visitor's own answers.
     const link = new URLSearchParams(location.search);
     const known = (ids) => ids.filter((id) => state.passes.some((p) => p.id === id));
     const saved = recall("passes", null);
-    await locate(recall("zip", null));
+    setZip(recall("zip", null));
     state.showsOthers = recall("others", false);
     const linked = link.has("pass") || link.has("mountain");
     state.chosen = known(linked ? (link.get("pass") ?? "").split(",") : saved ?? []);
-    if (state.areas.some((a) => a.name === link.get("mountain"))) state.selected = link.get("mountain");
+    const linkedRegion = regionOf(link.get("mountain"));
+    if (linkedRegion) state.selected = link.get("mountain");
+    const region = linkedRegion ?? recall("region", null) ?? regionOf(recall("first", null)) ?? nearest();
+    state.region = state.regions.find((r) => r.id === region) ?? state.regions[0];
+    state.areas = state.region.areas;
     if (linked && others().some((a) => a.name === state.selected) && !visible().some((a) => a.name === state.selected)) state.showsOthers = true;
-    if (linked || saved) show();
-    else ask("start", true);
+    if (linked || saved) return show(region);
+    state.region = null;
+    return ask("start", true);
   }).catch((error) => {
     $("dashboard").hidden = false;
     $("ski-status").textContent = `The page couldn't load. Try again in a few minutes. (${error.message})`;

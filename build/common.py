@@ -21,8 +21,20 @@ def fetch_json(url, tries=3):
             time.sleep(10 * attempt)
 
 
+def read(name):
+    return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def load_regions():
+    """The regions on the page's menu, each with its mountains."""
+    return [{**region, "resorts": [r for r in read(region["resorts"])["resorts"]
+                                   if "states" not in region or r["state"] in region["states"]]}
+            for region in read("regions")]
+
+
 def load_resorts():
-    return json.loads((DATA / "resorts.json").read_text(encoding="utf-8"))["resorts"]
+    """Every mountain, or just Colorado's from load_regions()[0]."""
+    return [resort for region in load_regions() for resort in region["resorts"]]
 
 
 def save(name, data):

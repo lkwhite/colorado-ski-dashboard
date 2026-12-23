@@ -1,7 +1,8 @@
-# Colorado Ski Dashboard
+# Ski Pass Dashboard
 
-Snow, forecasts, blackout dates, drive times and parking for 26 Colorado ski
-mountains. Visitors say which Epic or Ikon pass they have and their ZIP code,
+Snow, forecasts, blackout dates, drive times and parking for ski
+mountains across North America: all of Colorado's larger ones, and those on Epic or Ikon elsewhere.
+The page shows one region at a time and opens on the one nearest the visitor. Visitors say which Epic or Ikon pass they have and their ZIP code,
 or skip both. With a pass, its mountains show first and one button
 adds the rest.
 
@@ -29,8 +30,8 @@ Run the tests with `python3 -m unittest discover tests`.
 ## Check each season
 
 `site/data/resorts.json` holds what was copied by hand: passes, access, blackout
-dates, lift hours and parking, each with its source page and the date it was checked.
-Run `python3 build/slopes.py` to refresh the slope directions.
+dates, lift hours and parking. `site/data/regions/` does the same for the other regions, each with its source page and the date it was checked.
+Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 
 ## Where the numbers come from
 
@@ -45,13 +46,15 @@ Run `python3 build/slopes.py` to refresh the slope directions.
   republishing their pages. To take a mountain's numbers off the site, set its
   `report_key` to `null` in `resorts.json`.
 - **Snow stations:** USDA NRCS SNOTEL, at the nearest suitable station.
-- **Drive times:** [OSRM](https://project-osrm.org/), measured once for every ZIP
-  code in Colorado and the seven states that touch it, and then looked up in the browser. They ignore traffic, and are routed
+- **Drive times:** [OSRM](https://project-osrm.org/), measured once from every ZIP
+  code in Colorado and the seven states that touch it to the Colorado mountains, and from the
+  middle of each three-digit ZIP area for everything else, and then looked up in the browser. They ignore traffic, and are routed
   around Independence, Cottonwood and Kebler passes and Trail Ridge Road, which close
   for winter.
 - **Slope directions:** [OpenSkiStats](https://github.com/dhimmel/openskistats), from
   OpenSkiMap and OpenStreetMap. `site/data/slopes.json` and `drives.json` are available
   under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+- **State and province outlines:** [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - **Photos:** Wikimedia Commons, each under its own open license. The page credits every
   photo it shows, and `site/data/photos.json` lists them all.
 - **ZIP code locations:** US Census Bureau, from
@@ -60,7 +63,7 @@ Run `python3 build/slopes.py` to refresh the slope directions.
   [zipcodes](https://www.npmjs.com/package/zipcodes) (BSD).
 - **Typeface:** Barlow, under the SIL Open Font License (`site/fonts/OFL.txt`).
 
-Very small town hills, and Hesperus, aren't included.
+Colorado's very small town hills, and Hesperus, aren't included. Canadian postal codes don't work yet.
 
 ## Privacy
 

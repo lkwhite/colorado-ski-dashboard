@@ -36,15 +36,27 @@ const SkiMap = (() => {
   // Web Mercator, so that the shape of the state looks right.
   const project = ([lat, lon]) => [(lon * Math.PI) / 180, -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))];
 
+  // Zooms no closer than about four degrees across, for a mountain on its own.
   function fit(points) {
     const [xs, ys] = [0, 1].map((axis) => points.map((p) => project(p)[axis]));
     const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const room = [WIDTH - MARGIN.left - MARGIN.right, HEIGHT - MARGIN.top - MARGIN.bottom];
-    const scale = Math.min(room[0] / (right - left), room[1] / (bottom - top));
+    const scale = Math.min(4000, room[0] / (right - left), room[1] / (bottom - top));
     return (point) => {
       const [x, y] = project(point);
       return [MARGIN.left + room[0] / 2 + (x - (left + right) / 2) * scale, MARGIN.top + room[1] / 2 + (y - (top + bottom) / 2) * scale];
     };
+  }
+
+  // State and province borders, for the regions without roads to draw.
+  let borders = null;
+  function outlines(at) {
+    if (!borders) {
+      borders = {}; // Only ask once.
+      Data.file("outlines").then((data) => { borders = data; Ski.draw(); }).catch(() => {});
+    }
+    return (borders.regions?.[state.region.id] ?? []).flatMap((code) => borders.outlines[code]).map((ring) =>
+      h("path", { d: `M${ring.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "border" }));
   }
 
   const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -69,27 +81,35 @@ const SkiMap = (() => {
 
   function tile(days, period, layer, setLayer) {
     const areas = visible();
-    const value = (a) => (layer === "depth" ? a.snow_depth?.inches : snowOver(a, days));
+    const colorado = state.region.id === "colorado";
+    // Where few mountains have a snow station, the depth is the resorts' own.
+    const has = (get) => areas.filter((a) => !missing(get(a))).length;
+    const station = (a) => a.snow_depth?.inches;
+    const resort = (a) => a.report?.base_in;
+    const depth = has(resort) > has(station) && !colorado ? resort : station;
+    const value = (a) => (layer === "depth" ? depth(a) : snowOver(a, days));
     const text = (a) => snowText(value(a), layer === "depth" ? 0 : 1);
     const most = Math.max(layer === "depth" ? 30 : 12, ...areas.map((a) => value(a) ?? 0));
-    // A start far outside the state would shrink the mountains to a dot, so the map keeps to Denver.
-    const from = home();
-    const start = from && from[0] > 36 && from[0] < 42 && from[1] > -110 && from[1] < -101 ? from : null;
+    // A start far outside the region would shrink the mountains to a dot, so it's left off.
+    const from = home()?.point;
+    const around = (axis) => areas.map((a) => [a.lat, a.lon][axis]);
+    const start = from && [0, 1].every((axis) => from[axis] > Math.min(...around(axis)) - 3 && from[axis] < Math.max(...around(axis)) + 3) ? from : null;
+    const mark = start ?? (colorado ? DENVER : null);
     const chosen = areas.find((a) => a.name === state.selected);
-    const at = fit([start ?? DENVER, ...[chosen, ...mine()].map((a) => [a.lat, a.lon])]);
+    const at = fit([...(mark ? [mark] : []), ...[chosen, ...mine()].map((a) => [a.lat, a.lon])]);
 
-    const drawing = Object.keys(ROADS).sort((a, b) => chosen.roads.includes(a) - chosen.roads.includes(b)).map((name) =>
+    const drawing = !colorado ? outlines(at) : Object.keys(ROADS).sort((a, b) => chosen.roads.includes(a) - chosen.roads.includes(b)).map((name) =>
       h("path", { d: `M${ROADS[name].map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}`, class: chosen.roads.includes(name) ? "route mine" : "route" }));
 
     const stakes = areas.map((area) => {
       const [x, y] = at([area.lat, area.lon]);
       return { area, x, y, tall: missing(value(area)) ? 2 : Math.max(2, (STAKE * value(area)) / most) };
     }).filter(({ x, y }) => x > 8 && x < WIDTH - 8 && y > 0 && y < HEIGHT - 4);
-    const [homeX, homeY] = at(start ?? DENVER);
+    const [homeX, homeY] = mark ? at(mark) : [-99, -99];
     const taken = stakes.map(({ x, y, tall }) => ({ left: x - 4, right: x + 4, top: y - tall, bottom: y + 3 }));
     taken.push({ left: homeX - 24, right: homeX + 24, top: homeY - 24, bottom: homeY + 7 });
-    drawing.push(h("rect", { x: homeX - 6, y: homeY - 6, width: 12, height: 12, rx: 2, class: "home" }),
-      h("text", { x: homeX, y: homeY - 11, "text-anchor": "middle" }, start ? state.zip : "Denver"));
+    if (mark) drawing.push(h("rect", { x: homeX - 6, y: homeY - 6, width: 12, height: 12, rx: 2, class: "home" }),
+      h("text", { x: homeX, y: homeY - 11, "text-anchor": "middle" }, start ? (home().about ? `${state.zip.slice(0, 3)}xx` : state.zip) : "Denver"));
 
     // The selected mountain and the visitor's own get their labels first.
     const rank = ({ area }) => (area === chosen ? 0 : area.pass ? 1 : area.families.length ? 2 : 3);
@@ -109,10 +129,10 @@ const SkiMap = (() => {
         style: `left: ${share(left, WIDTH)}; top: ${share(top, HEIGHT)}; width: ${share(right - left, WIDTH)}; height: ${share(bottom - top, HEIGHT)}` });
     });
 
-    const { station } = chosen;
+    const { station: near } = chosen;
     const gusts = days.map((d) => dayOf(chosen, d)?.gust_mph).filter((v) => !missing(v));
     const note = layer === "depth"
-      ? !station ? `There's no federal snow station near ${chosen.name}.` : `${chosen.name}: ${text(chosen)} at ${station.name}, ${feet(station.elevation_ft)}${chosen.snow_depth ? `, ${shortDate(chosen.snow_depth.date)}` : ""}. Measured at federal snow stations, not the resorts' own base depth.`
+      ? depth === resort ? `${chosen.name}: ${text(chosen)}. The resorts' own base depth.` : !near ? `There's no federal snow station near ${chosen.name}.` : `${chosen.name}: ${text(chosen)} at ${near.name}, ${feet(near.elevation_ft)}${chosen.snow_depth ? `, ${shortDate(chosen.snow_depth.date)}` : ""}. Measured at federal snow stations, not the resorts' own base depth.`
       : `${chosen.name}: ${text(chosen)}${gusts.length ? `, gusts to ${Math.round(Math.max(...gusts))} mph` : ""}. Forecast for ${period}, following the forecast length.`;
     return h("section", { class: "tile map", "aria-label": "Map" },
       h("div", { class: "tile-head" }, h("h2", null, layer === "depth" ? "Snow depth" : "New snow"),

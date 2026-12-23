@@ -5,13 +5,17 @@
 const Ski = (() => {
   const views = {}; // name -> function that redraws the view
   const state = {
-    areas: [],
+    regions: [],
+    region: null, // The one that is showing.
+    areas: [], // Its mountains.
+    places: null, // Where each three-digit ZIP area is, and its nearest region.
+    errors: [],
     passes: [],
     dates: [], // The seven forecast days, "2026-12-22" first.
-    drives: null, // Minutes and miles from every ZIP code in Colorado, and nearby states once they are needed.
+    drives: null, // Minutes and miles from every ZIP code in Colorado.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
     zip: null,
-    noDrives: null, // Why there are no drive times from this ZIP code.
+    home: null, // Where that is, and the drives from there.
     showsOthers: false, // With a pass, whether the mountains it doesn't cover are shown too.
     selected: null, // Name of the mountain in the large tile.
   };
@@ -35,39 +39,75 @@ const Ski = (() => {
     const pass = state.passes.find((p) => state.chosen.includes(p.id) && p.areas[area.name]);
     return pass ? { name: pass.name, ...pass.areas[area.name] } : null;
   };
-  // Mountains on the visitor's passes, or every one if they haven't chosen a pass.
-  const mine = () => (state.chosen.length ? state.areas.filter(passFor) : state.areas);
-  const others = () => (state.chosen.length ? state.areas.filter((a) => !passFor(a)) : []);
+  // Mountains on the visitor's passes, or every one if they haven't chosen a pass
+  // or if their passes cover nothing in this region.
+  const covered = () => state.chosen.length > 0 && state.areas.some(passFor);
+  const mine = () => (covered() ? state.areas.filter(passFor) : state.areas);
+  const others = () => (covered() ? state.areas.filter((a) => !passFor(a)) : []);
   const showsOthers = () => state.showsOthers;
   const visible = () => (showsOthers() ? [...mine(), ...others()] : mine());
 
   const minesFirst = (a, b) => (state.chosen.length ? Boolean(b.pass) - Boolean(a.pass) : 0);
 
-  const home = () => state.drives?.zips[state.zip] ?? null; // [latitude, longitude, drives]
-  function driveTo(area) {
-    const drive = home()?.[2][state.drives.resorts.indexOf(area.name)];
-    return drive ? { minutes: drive[0], miles: drive[1] } : null;
+  // Sets the ZIP code. False if there is no such three-digit area.
+  function setZip(zip) {
+    if (zip && state.places && !state.places[zip.slice(0, 3)]) return false;
+    state.zip = zip;
+    return true;
   }
-  // Sets the ZIP code. One outside Colorado needs the neighboring states, a
-  // larger file that most visitors never load. False if it looks mistyped.
-  let neighbors = null;
-  async function locate(zip) {
-    let failed = !state.drives;
-    if (zip && !failed && !state.drives.zips[zip] && !neighbors) {
-      try {
-        neighbors = await Data.file("neighbors");
-        Object.assign(state.drives.zips, neighbors.zips);
-      } catch {
-        failed = true;
+
+  const files = {}; // Drive files that have been asked for, by name.
+  const driveFile = (name) => (files[name] ??= Data.file(name).catch(() => {
+    files[name] = null; // Try again next time.
+    return null;
+  }));
+
+  // Finds the drives from the ZIP code to the region's mountains. Colorado has them
+  // for each ZIP code there and in the states around it, which is a larger file
+  // that is loaded only when needed. Everything else goes by three-digit area.
+  async function locate() {
+    const { zip, region, places } = state;
+    const place = zip && places?.[zip.slice(0, 3)];
+    state.home = null;
+    if (!zip) return;
+    if (region.id === "colorado") {
+      const inside = ([lat, lon]) => lat > 31 && lat < 46 && lon > -115 && lon < -94;
+      const exact = state.drives?.zips[zip] ? state.drives : place && inside(place) ? await driveFile("neighbors") : null;
+      const found = exact?.zips[zip];
+      if (found) {
+        state.home = { point: found.slice(0, 2), drives: new Map(exact.resorts.map((name, i) => [name, found[2][i]])) };
+        return;
       }
     }
-    const known = state.drives?.zips ?? {};
-    const near = Object.keys(known).some((code) => code.startsWith(zip?.slice(0, 3)));
-    if (zip && !failed && !known[zip] && (near || zip < "00500")) return false;
-    state.zip = zip;
-    state.noDrives = !zip || known[zip] ? null : failed ? "Drive times couldn't be loaded."
-      : `Drive times cover Colorado and the seven states that touch it, so there aren't any from ${zip}.`;
-    return true;
+    const far = await driveFile(`far-${region.id}`);
+    state.home = { point: place?.slice(0, 2), about: true, failed: !far,
+      drives: new Map(far?.resorts.map((name, i) => [name, far.areas[zip.slice(0, 3)]?.[i]])) };
+  }
+
+  const home = () => state.home;
+  function driveTo(area) {
+    const drive = state.home?.drives.get(area.name);
+    return drive ? { minutes: drive[0], miles: drive[1], about: state.home.about } : null;
+  }
+  const hasDrives = () => state.areas.some((a) => a.drive);
+
+  // The region with the mountain nearest the ZIP code.
+  const nearest = () => state.places?.[state.zip?.slice(0, 3)]?.[2] ?? "colorado";
+  const regionOf = (name) => state.regions.find((r) => r.areas.some((a) => a.name === name))?.id;
+
+  // Shows a region. Its forecast loads the first time.
+  async function openRegion(id) {
+    const region = state.regions.find((r) => r.id === id) ?? state.regions[0];
+    state.region = region;
+    state.areas = region.areas;
+    $("ski-status").textContent = [...state.errors, "Loading the forecast…"].join(" ");
+    const [weather] = await Promise.all([
+      region.areas.every((a) => a.days) ? null : Data.forecast(region.id, region.areas).catch(() => "failed"), locate()]);
+    if (state.region !== region) return; // The visitor has moved on.
+    if (weather && weather !== "failed") for (const area of region.areas) Object.assign(area, weather[area.name]);
+    state.dates = region.areas.find((a) => a.days)?.days.map((d) => d.date) ?? [];
+    $("ski-status").textContent = [...state.errors, weather === "failed" && "The forecast couldn't be loaded."].filter(Boolean).join(" ");
+    draw();
   }
 
   // Shortest drive first. Without drives, by name.
@@ -86,9 +126,9 @@ const Ski = (() => {
   }
   const weekday = (date) => wallClock(date, { weekday: "short" });
   const shortDate = (date) => wallClock(date, { month: "short", day: "numeric" });
-  function duration({ minutes }) {
+  function duration({ minutes, about }) {
     const hours = Math.floor(minutes / 60);
-    return [hours && `${hours} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean).join(" ");
+    return [about && "about", hours && `${hours} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean).join(" ") || "a few minutes";
   }
 
   function snowOver(area, dates) {
@@ -179,12 +219,18 @@ const Ski = (() => {
     const names = state.passes.filter((p) => state.chosen.includes(p.id)).map((p) => p.name.replace(" Pass", ""));
     $("edit-pass").textContent = names.length ? `Pass: ${names.join(" + ")}` : "Add ski pass";
     $("edit-zip").textContent = state.zip ? `From ${state.zip}` : "Add location";
+    // Each region says how many of the visitor's mountains it has.
+    $("region").replaceChildren(...state.regions.map((r) => {
+      const count = state.chosen.length ? r.areas.filter(passFor).length : r.areas.length;
+      return h("option", { value: r.id }, `${r.name} (${count})`);
+    }));
+    $("region").value = state.region.id;
     $("others").hidden = !others().length;
-    $("others").textContent = `${showsOthers() ? "Hide" : "Show"} ${others().length} other mountains`;
+    $("others").textContent = `${showsOthers() ? "Hide" : "Show"} ${others().length} other${others().length === 1 ? "" : "s"}`;
   }
 
   function draw() {
-    if (!state.areas.length) return;
+    if (!state.areas.length || $("dashboard").hidden) return;
     for (const area of state.areas) {
       area.pass = passFor(area);
       area.drive = driveTo(area);
@@ -221,18 +267,21 @@ const Ski = (() => {
     draw();
   });
 
+  $("region").addEventListener("change", (event) => {
+    remember("region", event.target.value);
+    openRegion(event.target.value);
+  });
+
   async function load() {
     const tab = recall("tab", "tiles");
     openTab(tab in views ? tab : "tiles");
-    const { errors, season, ...data } = await Data.load();
+    const { season, ...data } = await Data.load();
     Object.assign(state, data);
-    state.dates = state.areas.find((a) => a.days)?.days.map((d) => d.date) ?? [];
     $("ski-season").textContent = season;
-    $("ski-status").textContent = errors.join(" ");
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, locate, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();

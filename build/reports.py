@@ -17,7 +17,7 @@ NOT_DOWNHILL = {"uphill_trail", "cross_country_trail", "nordic"}
 OPEN = {"open", "scheduled", "expected"}
 # These say everything is closed while the mountain is running, or once the
 # lifts stop for the day, so a count would look as if the mountain were shut.
-NO_LIFT_COUNT = {"telluride", "alta", "jacksonhole", "northstar", "mammoth", "junemountain", "stevenspass"}
+NO_LIFT_COUNT = {"telluride", "alta", "jacksonhole", "northstar", "mammoth", "junemountain", "stevenspass", "stratton"}
 NO_TRAIL_COUNT = {"alta", "stevenspass", "revelstoke"}
 
 
@@ -33,6 +33,10 @@ def count_open(report, key):
     lifts = report.get("Lifts") or []
     if lifts and key not in NO_LIFT_COUNT:
         result |= {"lifts_open": sum(lift["Status"].lower() in OPEN for lift in lifts), "lifts": len(lifts)}
+    # Open trails need a lift and the reverse, so one count of 0 beside another that isn't is wrong.
+    if {"trails", "lifts"} <= set(result) and (result["trails_open"] == 0) != (result["lifts_open"] == 0):
+        wrong = "trails" if result["trails_open"] == 0 else "lifts"
+        del result[wrong], result[f"{wrong}_open"]
     return result
 
 
@@ -81,6 +85,8 @@ def reports(resorts, now, fetch):
         if key:
             zone = ZoneInfo(resort.get("timezone", "America/Denver"))
             found = {**snow(latest.get(key), days(now, zone)), **terrain(key, now, zone, fetch)}
+            if found.get("base_in") == 0 and found.get("trails_open"):
+                del found["base_in"]  # Some send 0 when they mean that they have no number.
             if found:
                 result[resort["name"]] = found
     return result
