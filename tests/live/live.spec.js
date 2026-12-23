@@ -1,0 +1,32 @@
+// The published site as a visitor gets it.
+const { test, expect } = require("playwright/test");
+
+test("every region loads with a forecast for every mountain", async ({ page }) => {
+  const errors = [];
+  const forecasts = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (request) => { if (request.url().includes("api.open-meteo.com")) forecasts.push(request.url()); });
+
+  await page.goto("./");
+  await page.locator("#zip").fill("80207");
+  await page.locator(".main-action").click();
+  const regions = await page.locator("#region option").evaluateAll((options) => options.map((o) => o.value));
+  expect(regions.length).toBeGreaterThanOrEqual(6);
+
+  for (const region of regions) {
+    await page.locator("#region").selectOption(region);
+    await expect(page.locator("#ski-status"), `${region}: what the page says is missing`).toHaveText("");
+    await page.locator('[data-tab="tableview"]').click();
+    const highs = await page.locator("#ski-table tbody tr").evaluateAll((rows) => {
+      const at = [...document.querySelectorAll("#ski-table thead th")].findIndex((th) => th.textContent.startsWith("High / low"));
+      return rows.map((row) => [row.cells[0].firstChild.textContent, row.cells[at].textContent]);
+    });
+    expect(highs.length, region).toBeGreaterThan(5);
+    expect(highs.filter(([, high]) => !/^-?\d+° \/ -?\d+°/.test(high)), `${region}: mountains without a forecast`).toEqual([]);
+    expect((await page.locator("body").innerText()).match(/undefined|\bNaN\b|\[object /g), region).toBeNull();
+    await page.locator('[data-tab="tiles"]').click();
+  }
+  // Three requests a region: the free service allows 600 a minute.
+  expect(forecasts.length).toBeLessThanOrEqual(3 * regions.length);
+  expect(errors).toEqual([]);
+});

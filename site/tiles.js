@@ -120,9 +120,13 @@
     const { report } = area;
     const first = recall("first", null) === area.name;
     const share = (label, open, all) => all && stat(label, percent(open, all), `${open} of ${all}`, open / all);
+    // build/check.py leaves out numbers that can't be right.
+    const odd = Object.entries({ base_in: "base depth", last_24h_in: "24-hour snow", last_7d_in: "7-day snow", season_in: "season snow", trails: "trails open", lifts: "lifts open", open_runs: "open runs" })
+      .filter(([key]) => report?.left_out?.includes(key)).map(([, name]) => name);
     const gaps = Object.entries({ "base depth": report?.base_in, "24-hour snow": report?.last_24h_in, "trails open": report?.trails, "lifts open": report?.lifts })
-      .filter(([, value]) => missing(value)).map(([name]) => name);
-    const list = gaps.length > 1 ? `${gaps.slice(0, -1).join(", ")} and ${gaps.at(-1)}` : gaps[0];
+      .filter(([name, value]) => missing(value) && !odd.includes(name)).map(([name]) => name);
+    const listed = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]);
+    const list = listed(gaps);
     return h("section", { class: "tile selected", "aria-label": "Selected mountain" },
       h("div", null, h("h2", null, area.name), h("p", null, passText(area))),
       mountain(area),
@@ -133,6 +137,7 @@
       h("p", null, report && `Reported ${shortDate(report.date)}. `, gaps.length > 0 && `We don't have the resort's ${list}. `,
         h("a", { href: area.status_url }, `See ${area.name}'s own page`), "."),
       history(area),
+      odd.length > 0 && h("p", { class: "muted" }, `The resort's ${listed(odd)} didn't look right, so we left ${odd.length > 1 ? "them" : "it"} out.`),
       tickets(area),
       h("button", { "data-key": "first", "aria-pressed": String(first), onclick: set(() => remember("first", first ? null : area.name)) },
         first ? `★ Opens on ${area.name}` : `☆ Open the dashboard on ${area.name}`));

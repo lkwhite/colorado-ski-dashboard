@@ -91,6 +91,7 @@ const Data = (() => {
     const regions = await file("regions");
     const names = [...new Set(regions.flatMap((r) => [r.resorts, r.slopes]))];
     const loading = Object.fromEntries(names.map((name) => [name, file(name)]));
+    for (const request of Object.values(loading)) request.catch(() => {}); // Each failure is handled where its file is used.
     const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places"), "Ticket details": file("tickets") };
     const answers = await Promise.allSettled(Object.values(sources));
     const [drives, snow, reports, places, tickets] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));

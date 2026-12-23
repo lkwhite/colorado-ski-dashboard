@@ -19,7 +19,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A refresh publishes the same page with new numbers, so only a change is tested.
+  page:
+    if: github.event_name != 'schedule'
+    uses: ./.github/workflows/page-tests.yml
+
   publish:
+    needs: page
+    if: ${{ !cancelled() && needs.page.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -64,6 +71,7 @@ jobs:
           path: |
             site/data/reports.json
             site/data/snow.json
+            build/last-good.json
           key: fetched-${{ github.run_id }}
           restore-keys: fetched-
       - name: Fetch resort reports
@@ -73,12 +81,16 @@ jobs:
         continue-on-error: true
         run: python build/snow.py
 
+      - name: Leave out numbers that can't be right
+        run: python build/check.py
+
       - name: Save the snow data
         uses: actions/cache/save@v6
         with:
           path: |
             site/data/reports.json
             site/data/snow.json
+            build/last-good.json
           key: fetched-${{ github.run_id }}
 
       - name: Show what was fetched
