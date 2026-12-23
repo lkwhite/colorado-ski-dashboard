@@ -6,3 +6,8 @@ site/data/snow.json
 __pycache__/
 .DS_Store
 _site/
+node_modules/
+test-results/
+build/last-good.json
+build/live-state.json
+site/data/checks.json
