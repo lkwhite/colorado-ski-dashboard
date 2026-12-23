@@ -112,6 +112,26 @@ class Tickets(unittest.TestCase):
                 self.assertLessEqual(set(limits), {"none", "full", "window", "unlisted"})
 
 
+class SeasonDays(unittest.TestCase):
+    def test_dates_fit_the_season_and_have_a_source(self):
+        found = json.loads((ROOT / "site/data/season-days.json").read_text(encoding="utf-8"))
+        year = int(found["season"][:4]) + 1
+        date.fromisoformat(found["checked"])
+        self.assertEqual(date.fromisoformat(found["last_shown_from"]), date(year, 3, 1))
+        start, end = map(date.fromisoformat, found["off_season"])
+        self.assertTrue(date(year, 5, 1) < start < end < date(year, 11, 1))
+        self.assertLessEqual(set(found["areas"]), {r["name"] for r in load_resorts()})
+        for name, area in found["areas"].items():
+            with self.subTest(name):
+                self.assertEqual(set(area), {"first", "last", "url", "note", "may_open_later"})
+                self.assertTrue(area["first"] or area["last"])
+                if area["last"]:
+                    self.assertTrue(date(year, 3, 1) <= date.fromisoformat(area["last"]) <= date(year, 7, 31))
+                if area["first"]:
+                    self.assertTrue(date(year, 9, 1) <= date.fromisoformat(area["first"]) <= date(year + 1, 1, 31))
+                self.assertTrue(area["url"].startswith("https://"))
+
+
 class Drives(unittest.TestCase):
     DENVER = (39.75, -105.00)
 

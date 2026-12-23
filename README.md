@@ -35,6 +35,15 @@ dates, lift hours and parking. `site/data/regions/` does the same for the other 
 tickets bought through a friend with a pass. It has no prices, because those change by date. In `exceptions`, `none` means the
 ticket isn't accepted there, `full` that it takes a full Ikon Pass, `window` that it's sold only at the ticket window, and
 `unlisted` that Ikon's list leaves the mountain out.
+`site/data/season-days.json` has each mountain's planned opening and last day, for mountains whose own page gives one:
+
+- **Spring:** check the last days on March 1 and weekly until May, because most resorts announce or move them late.
+  The page shows them from `last_shown_from`. `may_open_later` keeps a mountain that plans extra days from being called closed.
+- **Summer:** during `off_season`, a mountain counts as closed unless its own report says otherwise. When all are closed, the page lists
+  opening days instead of snow.
+- **Fall:** from August, put next winter's opening days in `first`, and update `checked`. Before the season starts, clear the old `last`,
+  and move `season`, `last_shown_from` and `off_season` on a year.
+
 Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 
 ## Where the numbers come from

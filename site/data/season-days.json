@@ -1,0 +1,186 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-23",
+ "last_shown_from": "2027-03-01",
+ "off_season": [
+  "2027-05-17",
+  "2027-10-10"
+ ],
+ "areas": {
+  "Alta": {
+   "first": null,
+   "last": "2027-04-25",
+   "url": "https://www.alta.com/about",
+   "note": null,
+   "may_open_later": false
+  },
+  "Aspen Highlands": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets",
+   "note": null,
+   "may_open_later": false
+  },
+  "Aspen Mountain": {
+   "first": null,
+   "last": "2027-04-18",
+   "url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets",
+   "note": null,
+   "may_open_later": false
+  },
+  "Big Sky": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.bigskyresort.com/season-passes",
+   "note": "It may also open on the weekends of Apr 16–18 and 23–25.",
+   "may_open_later": true
+  },
+  "Buttermilk": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets",
+   "note": null,
+   "may_open_later": false
+  },
+  "Caberfae Peaks": {
+   "first": null,
+   "last": "2027-03-27",
+   "url": "https://caberfaepeaks.com/home/operating-hours/",
+   "note": null,
+   "may_open_later": false
+  },
+  "Giants Ridge": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://www.giantsridge.com/hours-of-operation-winter/",
+   "note": null,
+   "may_open_later": false
+  },
+  "Granite Peak": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://www.skigranitepeak.com/mountain-info/hours-of-operation",
+   "note": "It may also open on the weekend of Apr 10–11.",
+   "may_open_later": true
+  },
+  "Howelsen Hill": {
+   "first": null,
+   "last": "2027-03-28",
+   "url": "https://steamboatsprings.net/131/Howelsen-Hill-Ski-Area",
+   "note": null,
+   "may_open_later": false
+  },
+  "Le Massif": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.lemassif.com/en/the-mountain/winter/hours-of-operation",
+   "note": null,
+   "may_open_later": false
+  },
+  "Mt. Norquay": {
+   "first": null,
+   "last": "2027-04-18",
+   "url": "https://banffnorquay.com/hours-of-operation/",
+   "note": null,
+   "may_open_later": false
+  },
+  "Nakiska": {
+   "first": null,
+   "last": "2027-04-18",
+   "url": "https://skinakiska.com/contact-us/#hours",
+   "note": null,
+   "may_open_later": false
+  },
+  "Panorama": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.panoramaresort.com/panorama-today/hours-of-operation",
+   "note": null,
+   "may_open_later": false
+  },
+  "Pico": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://www.picomountain.com/the-mountain/mountain-info/operating-schedule/",
+   "note": null,
+   "may_open_later": false
+  },
+  "RED Mountain": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://www.redresort.com/hours/",
+   "note": null,
+   "may_open_later": false
+  },
+  "Schweitzer": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.schweitzer.com/things-to-do/events/closing-day",
+   "note": null,
+   "may_open_later": false
+  },
+  "Snowmass": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.aspensnowmass.com/visit/tickets-and-passes/lift-tickets",
+   "note": null,
+   "may_open_later": false
+  },
+  "Snowriver: Black River Basin": {
+   "first": null,
+   "last": "2027-03-31",
+   "url": "https://www.snowriver.com/mountain-info/hours-of-operation",
+   "note": null,
+   "may_open_later": false
+  },
+  "Snowriver: Jackson Creek Summit": {
+   "first": null,
+   "last": "2027-04-11",
+   "url": "https://www.snowriver.com/mountain-info/hours-of-operation",
+   "note": null,
+   "may_open_later": false
+  },
+  "Snowshoe": {
+   "first": null,
+   "last": "2027-03-21",
+   "url": "https://www.snowshoemtn.com/things-to-do/events/snowshoe-winter-closing-day",
+   "note": null,
+   "may_open_later": false
+  },
+  "Sun Peaks": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://www.sunpeaksresort.com/ski-ride/the-mountain/winter-hours-of-operation",
+   "note": null,
+   "may_open_later": false
+  },
+  "Telluride": {
+   "first": null,
+   "last": "2027-04-04",
+   "url": "https://tellurideskiresort.com/ski/",
+   "note": null,
+   "may_open_later": false
+  },
+  "Tremblant": {
+   "first": null,
+   "last": "2027-04-18",
+   "url": "https://www.tremblant.ca/mountain-village/opening-hours",
+   "note": null,
+   "may_open_later": false
+  },
+  "Whistler Blackcomb": {
+   "first": null,
+   "last": "2027-05-16",
+   "url": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "That's for Blackcomb. Whistler Mountain's is Apr 18.",
+   "may_open_later": false
+  },
+  "Winter Park": {
+   "first": null,
+   "last": "2027-04-18",
+   "url": "https://www.winterparkresort.com/the-mountain/hours-of-operation",
+   "note": "Mary Jane stays open after that for as long as it can.",
+   "may_open_later": true
+  }
+ }
+}
