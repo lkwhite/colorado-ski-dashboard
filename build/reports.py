@@ -33,6 +33,10 @@ def count_open(report, key):
     lifts = report.get("Lifts") or []
     if lifts and key not in NO_LIFT_COUNT:
         result |= {"lifts_open": sum(lift["Status"].lower() in OPEN for lift in lifts), "lifts": len(lifts)}
+    # Open trails need a lift and the reverse, so one count of 0 beside another that isn't is wrong.
+    if {"trails", "lifts"} <= set(result) and (result["trails_open"] == 0) != (result["lifts_open"] == 0):
+        wrong = "trails" if result["trails_open"] == 0 else "lifts"
+        del result[wrong], result[f"{wrong}_open"]
     return result
 
 

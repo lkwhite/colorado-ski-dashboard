@@ -176,6 +176,8 @@ class Reports(unittest.TestCase):
 
     def test_misleading_counts_are_left_out(self):
         self.assertEqual(reports.count_open(self.TERRAIN, "alta"), {})
+        shut = {**self.TERRAIN, "Lifts": [{"Status": "Closed"}]}
+        self.assertEqual(reports.count_open(shut, "wildcat"), {"trails_open": 1, "trails": 2})
         entry = {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0, "range_inches": "0-0"}}}
         self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
 
