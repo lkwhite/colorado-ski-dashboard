@@ -93,6 +93,7 @@
 
   // "56 green, 52 blue, 36 black", leaving out what has none open.
   const runsText = (runs) => Object.entries(runs).filter(([, count]) => count).map(([kind, count]) => `${count} ${kind}`).join(", ");
+
   // What a friend's pass gets the visitor at a mountain their own pass doesn't cover.
   function buddyTicket(area, { name, text, url, passes, exceptions }) {
     const limits = exceptions[area.name] ?? [];
