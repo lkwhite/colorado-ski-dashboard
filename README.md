@@ -55,7 +55,9 @@ Run `python3 build/slopes.py` to refresh the slope directions.
 - **Photos:** Wikimedia Commons, each under its own open license. The page credits every
   photo it shows, and `site/data/photos.json` lists them all.
 - **ZIP code locations:** US Census Bureau, from
-  [us-zips](https://www.npmjs.com/package/us-zips) (MIT, © 2021 Blake Knight).
+  [us-zips](https://www.npmjs.com/package/us-zips) (MIT, © 2021 Blake Knight). Where that is
+  the middle of a large rural area, the town is used instead, from
+  [zipcodes](https://www.npmjs.com/package/zipcodes) (BSD).
 - **Typeface:** Barlow, under the SIL Open Font License (`site/fonts/OFL.txt`).
 
 Very small town hills, and Hesperus, aren't included.

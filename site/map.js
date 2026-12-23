@@ -112,7 +112,7 @@ const SkiMap = (() => {
     const { station } = chosen;
     const gusts = days.map((d) => dayOf(chosen, d)?.gust_mph).filter((v) => !missing(v));
     const note = layer === "depth"
-      ? `${chosen.name}: ${text(chosen)} at ${station.name}, ${feet(station.elevation_ft)}${chosen.snow_depth ? `, ${shortDate(chosen.snow_depth.date)}` : ""}. Measured at federal snow stations, not the resorts' own base depth.`
+      ? !station ? `There's no federal snow station near ${chosen.name}.` : `${chosen.name}: ${text(chosen)} at ${station.name}, ${feet(station.elevation_ft)}${chosen.snow_depth ? `, ${shortDate(chosen.snow_depth.date)}` : ""}. Measured at federal snow stations, not the resorts' own base depth.`
       : `${chosen.name}: ${text(chosen)}${gusts.length ? `, gusts to ${Math.round(Math.max(...gusts))} mph` : ""}. Forecast for ${period}, following the forecast length.`;
     return h("section", { class: "tile map", "aria-label": "Map" },
       h("div", { class: "tile-head" }, h("h2", null, layer === "depth" ? "Snow depth" : "New snow"),

@@ -55,12 +55,29 @@ jobs:
             site/data/neighbors.json
           key: ${{ steps.drives.outputs.cache-primary-key }}
 
+      # If a source can't be reached, the page keeps its last numbers, with their dates.
+      - name: Look for the last snow data
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            site/data/reports.json
+            site/data/snow.json
+          key: fetched-${{ github.run_id }}
+          restore-keys: fetched-
       - name: Fetch resort reports
         continue-on-error: true
         run: python build/reports.py
       - name: Fetch snow stations
         continue-on-error: true
         run: python build/snow.py
+
+      - name: Save the snow data
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            site/data/reports.json
+            site/data/snow.json
+          key: fetched-${{ github.run_id }}
 
       - name: Show what was fetched
         run: python build/summary.py

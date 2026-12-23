@@ -1,7 +1,7 @@
 import json
 import sys
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -147,8 +147,25 @@ class Reports(unittest.TestCase):
                 return {"vail": {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0}}}}
             raise OSError("not found")
 
-        found = reports.reports([{"name": "Vail", "report_key": "vail"}, {"name": "Eldora", "report_key": None}], ["2026-12-22"], fetch)
+        found = reports.reports([{"name": "Vail", "report_key": "vail"}, {"name": "Eldora", "report_key": None}], datetime(2026, 12, 23, 5, tzinfo=timezone.utc), fetch)
         self.assertEqual(found, {"Vail": {"date": "2026-12-22", "base_in": 0}})
+
+
+    def test_evening_file_gets_the_local_date(self):
+        now = datetime(2026, 12, 23, 12, 17, tzinfo=timezone.utc)  # 5:17 AM in Denver.
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            return {"scrapedAt": "2026-12-23T04:17:00.000Z", **self.TERRAIN}
+
+        self.assertEqual(reports.terrain("vail", now, ZoneInfo("America/Denver"), fetch)["date"], "2026-12-22")
+        self.assertIn("2026-12-23.json", asked[0])
+
+    def test_misleading_counts_are_left_out(self):
+        self.assertEqual(reports.count_open(self.TERRAIN, "alta"), {})
+        entry = {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0, "range_inches": "0-0"}}}
+        self.assertEqual(reports.snow(entry, ["2026-12-22"]), {})
 
 
 class Stations(unittest.TestCase):

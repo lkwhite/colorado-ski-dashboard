@@ -19,5 +19,5 @@ if __name__ == "__main__":
         minutes = {code: (drives["zips"][code][2][i] or ["none"])[0] for code in ("80202", "80517", "81301")} if drives else "none"
         if neighbors:  # Cheyenne, Salt Lake City, Albuquerque and Goodland
             minutes |= {code: (neighbors["zips"][code][2][i] or ["none"])[0] for code in ("82001", "84101", "87102", "67735")}
-        latest = snow["stations"].get(resort["station"]["id"], [["none"]])[-1] if snow else "none"
+        latest = snow["stations"].get(resort["station"]["id"], [["none"]])[-1] if snow and resort["station"] else "none"
         print(f"{resort['name']}: minutes by ZIP {minutes}; station {latest}; report {(reports or {'areas': {}})['areas'].get(resort['name'])}")

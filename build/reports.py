@@ -7,16 +7,18 @@ To take a mountain's numbers off the page, set its "report_key" to null in
 site/data/resorts.json. The publish workflow runs this every few hours.
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from common import fetch_json, load_resorts, save
 
 BASE = "https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data"
-NOT_DOWNHILL = {"uphill_trail", "cross_country_trail"}
-# Telluride marks every lift closed once they stop for the day, so an evening
-# count would look as if the mountain were shut.
-NO_LIFT_COUNT = {"telluride"}
+NOT_DOWNHILL = {"uphill_trail", "cross_country_trail", "nordic"}
+OPEN = {"open", "scheduled", "expected"}
+# These say everything is closed while the mountain is running, or once the
+# lifts stop for the day, so a count would look as if the mountain were shut.
+NO_LIFT_COUNT = {"telluride", "alta", "jacksonhole", "northstar", "mammoth", "junemountain", "stevenspass"}
+NO_TRAIL_COUNT = {"alta", "stevenspass", "revelstoke"}
 
 
 def count_open(report, key):
@@ -25,21 +27,36 @@ def count_open(report, key):
               if t.get("TrailType") not in NOT_DOWNHILL]
     if not trails:
         return {}
-    result = {"trails_open": sum(t["IsOpen"] is True for t in trails), "trails": len(trails)}
+    result = {}
+    if key not in NO_TRAIL_COUNT:
+        result |= {"trails_open": sum(t["IsOpen"] is True for t in trails), "trails": len(trails)}
     lifts = report.get("Lifts") or []
     if lifts and key not in NO_LIFT_COUNT:
-        result |= {"lifts_open": sum(lift["Status"] in ("Open", "Scheduled") for lift in lifts), "lifts": len(lifts)}
+        result |= {"lifts_open": sum(lift["Status"].lower() in OPEN for lift in lifts), "lifts": len(lifts)}
     return result
 
 
-def terrain(key, dates, fetch):
-    for date in dates:
+def terrain(key, now, zone, fetch):
+    """The newest usable counts from today or yesterday, by the mountain's clock.
+
+    The files are named by the date in UTC, which in the evening is tomorrow's
+    here, so the date shown comes from inside the file.
+    """
+    recent = days(now, zone)
+    for back in range(3):
         try:
-            counts = count_open(fetch(f"{BASE}/{key}/terrain/{date}.json"), key)
-            return {"date": date, **counts} if counts else {}
+            report = fetch(f"{BASE}/{key}/terrain/{(now - timedelta(days=back)).date()}.json")
+            read = datetime.fromisoformat(report["scrapedAt"].replace("Z", "+00:00")).astimezone(zone)
+            counts = count_open(report, key)
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue  # No usable file for this date.
+        return {"date": str(read.date()), **counts} if counts and str(read.date()) in recent else {}
     return {}
+
+
+def days(now, zone):
+    today = now.astimezone(zone).date()
+    return [str(today), str(today - timedelta(days=1))]
 
 
 def snow(entry, dates):
@@ -47,25 +64,30 @@ def snow(entry, dates):
     if not isinstance(entry, dict) or entry.get("date") not in dates:
         return {}
     data = entry.get("data") or {}
-    found = {"base_in": (data.get("baseDepth") or {}).get("inches"),
+    base = data.get("baseDepth") or {}
+    # Some send 0 with an empty range when they mean that they have no number.
+    empty = base.get("inches") == 0 and base.get("range_inches") in ("0-0", "--")
+    found = {"base_in": None if empty else base.get("inches"),
              "last_24h_in": (data.get("snowfall") or {}).get("24hour_inches")}
     found = {name: value for name, value in found.items() if value is not None}
     return {"date": entry["date"], **found} if found else {}
 
 
-def reports(resorts, dates, fetch):
+def reports(resorts, now, fetch):
     latest = fetch(f"{BASE}/latest-snow.json")
     result = {}
     for resort in resorts:
         key = resort["report_key"]
         if key:
-            found = {**snow(latest.get(key), dates), **terrain(key, dates, fetch)}
+            zone = ZoneInfo(resort.get("timezone", "America/Denver"))
+            found = {**snow(latest.get(key), days(now, zone)), **terrain(key, now, zone, fetch)}
             if found:
                 result[resort["name"]] = found
     return result
 
 
 if __name__ == "__main__":
-    today = datetime.now(ZoneInfo("America/Denver")).date()
-    recent = [str(today), str(today - timedelta(days=1))]
-    save("reports.json", {"areas": reports(load_resorts(), recent, lambda url: fetch_json(url, tries=1))})
+    found = reports(load_resorts(), datetime.now(timezone.utc), lambda url: fetch_json(url, tries=1))
+    if not found:
+        raise SystemExit("There were no recent resort reports, so the last ones are kept.")
+    save("reports.json", {"areas": found})

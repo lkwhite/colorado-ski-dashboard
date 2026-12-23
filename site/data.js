@@ -94,7 +94,7 @@ const Data = (() => {
     const [weather, drives, snow, reports, slopes] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
     const errors = Object.keys(sources).filter((_, i) => answers[i].status === "rejected").map((name) => `${name} couldn't be loaded.`);
     const areas = resorts.map((resort) => {
-      const history = snow?.stations[resort.station.id]?.map(([date, depth]) => ({ date, inches: depth }));
+      const history = snow?.stations[resort.station?.id]?.map(([date, depth]) => ({ date, inches: depth }));
       return {
         ...resort, ...weather?.[resort.name], report: reports?.areas[resort.name] ?? null, exposure: slopes?.areas[resort.name] ?? null,
         snow_depth: history?.length ? { ...history.at(-1), history } : null,

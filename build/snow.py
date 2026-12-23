@@ -26,7 +26,7 @@ def readings(report):
 
 def fetch(resorts, today):
     return readings(fetch_json(URL + "?" + urllib.parse.urlencode({
-        "stationTriplets": ",".join(sorted({r["station"]["id"] for r in resorts})),
+        "stationTriplets": ",".join(sorted({r["station"]["id"] for r in resorts if r["station"]})),
         "elements": "SNWD",
         "duration": "DAILY",
         "beginDate": str(today - timedelta(days=DAYS - 1)),
@@ -38,5 +38,5 @@ if __name__ == "__main__":
     now = datetime.now(ZoneInfo("America/Denver"))
     stations = fetch(load_resorts(), now.date())
     if not stations:
-        raise SystemExit("The snow stations returned no readings, so the published page is left as it is.")
+        raise SystemExit("The snow stations returned no readings, so the last ones are kept.")
     save("snow.json", {"fetched": now.isoformat(timespec="minutes"), "stations": stations})
