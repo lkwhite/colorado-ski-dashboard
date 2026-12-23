@@ -1,0 +1,685 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-23",
+ "passes": [
+  {
+   "id": "epic",
+   "areas": {
+    "Andermatt-Sedrun-Disentis": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Crans-Montana": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Verbier 4 Vallées": {
+     "access": "5 consecutive days",
+     "blackouts": []
+    },
+    "Les 3 Vallées": {
+     "access": "7 consecutive days",
+     "blackouts": []
+    },
+    "Skirama Dolomiti": {
+     "access": "7 consecutive days across Madonna di Campiglio, Pinzolo, Folgarida-Marilleva, Pontedilegno-Tonale, Pejo, Paganella, Monte Bondone and Alpe Cimbra",
+     "blackouts": []
+    },
+    "Ski Arlberg": {
+     "access": "3 consecutive days, if you book at least 3 nights directly with a partner hotel",
+     "blackouts": []
+    },
+    "Zillertal": {
+     "access": "5 consecutive days across Mayrhofen, Hintertux, Zillertal Arena, Hochzillertal, Hochfügen and Spieljoch, October 1 to May 15",
+     "blackouts": []
+    },
+    "Saalbach and Zell am See-Kaprun": {
+     "access": "5 days across Saalbach, Schmittenhöhe and Kitzsteinhorn, October 10 to May 2",
+     "blackouts": []
+    },
+    "Sölden": {
+     "access": "5 days, October 1 to May 2",
+     "blackouts": []
+    },
+    "Silvretta Montafon": {
+     "access": "5 days",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "epic-local",
+   "areas": {
+    "Andermatt-Sedrun-Disentis": {
+     "access": "5 days",
+     "blackouts": []
+    },
+    "Crans-Montana": {
+     "access": "5 days",
+     "blackouts": []
+    },
+    "Verbier 4 Vallées": {
+     "access": "5 consecutive days",
+     "blackouts": [
+      [
+       "2026-11-27",
+       "2026-11-28"
+      ],
+      [
+       "2026-12-26",
+       "2026-12-31"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-16"
+      ],
+      [
+       "2027-02-06",
+       "2027-02-20"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon",
+   "areas": {
+    "Zermatt": {
+     "access": "7 days, November 1 to April 30",
+     "blackouts": []
+    },
+    "St. Moritz": {
+     "access": "7 days across Corviglia, Corvatsch and Diavolezza",
+     "blackouts": []
+    },
+    "Chamonix": {
+     "access": "7 days across Grands Montets, Les Houches, Balme, Flégère and Brévent",
+     "blackouts": []
+    },
+    "Megève": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Kitzbühel": {
+     "access": "7 days across Kitzbühel, Kirchberg and Mittersill",
+     "blackouts": []
+    },
+    "Ischgl": {
+     "access": "7 days across Ischgl, Samnaun, Galtür, Kappl and See",
+     "blackouts": []
+    },
+    "Dolomiti Superski": {
+     "access": "7 days, November 15 to April 15",
+     "blackouts": []
+    },
+    "Valle d'Aosta": {
+     "access": "7 days across Cervino, Courmayeur, La Thuile, Monterosa and Pila, November 1 to May 31",
+     "blackouts": []
+    },
+    "Grandvalira": {
+     "access": "7 days across Grandvalira, Pal Arinsal and Ordino Arcalís",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "ikon-base",
+   "areas": {
+    "Zermatt": {
+     "access": "5 days, November 1 to April 30",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "St. Moritz": {
+     "access": "5 days across Corviglia, Corvatsch and Diavolezza",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Chamonix": {
+     "access": "5 days across Grands Montets, Les Houches, Balme, Flégère and Brévent",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Megève": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Kitzbühel": {
+     "access": "5 days across Kitzbühel, Kirchberg and Mittersill",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Ischgl": {
+     "access": "5 days across Ischgl, Samnaun, Galtür, Kappl and See",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Dolomiti Superski": {
+     "access": "5 days, November 15 to April 15",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Valle d'Aosta": {
+     "access": "5 days across Cervino, Courmayeur, La Thuile, Monterosa and Pila, November 1 to May 31",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Grandvalira": {
+     "access": "5 days across Grandvalira, Pal Arinsal and Ordino Arcalís",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "resorts": [
+  {
+   "name": "Andermatt-Sedrun-Disentis",
+   "country": "CH",
+   "state": null,
+   "spot": "Andermatt and Sedrun",
+   "timezone": "Europe/Zurich",
+   "lat": 46.654,
+   "lon": 8.647,
+   "base_ft": 4710,
+   "top_ft": 8520,
+   "door": [
+    46.654,
+    8.647
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.andermatt-sedrun-disentis.ch/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Crans-Montana",
+   "country": "CH",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Zurich",
+   "lat": 46.336,
+   "lon": 7.499,
+   "base_ft": 4930,
+   "top_ft": 9440,
+   "door": [
+    46.336,
+    7.499
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.crans-montana.ch/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Verbier 4 Vallées",
+   "country": "CH",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Zurich",
+   "lat": 46.122,
+   "lon": 7.283,
+   "base_ft": 2780,
+   "top_ft": 10840,
+   "door": [
+    46.122,
+    7.283
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.4vallees.ch/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Les 3 Vallées",
+   "country": "FR",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Paris",
+   "lat": 45.346,
+   "lon": 6.582,
+   "base_ft": 3640,
+   "top_ft": 10570,
+   "door": [
+    45.346,
+    6.582
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.les3vallees.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Skirama Dolomiti",
+   "country": "IT",
+   "state": null,
+   "spot": "Madonna di Campiglio",
+   "timezone": "Europe/Rome",
+   "lat": 46.235,
+   "lon": 10.835,
+   "base_ft": 4960,
+   "top_ft": 8240,
+   "door": [
+    46.235,
+    10.835
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.funiviecampiglio.it/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Ski Arlberg",
+   "country": "AT",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Vienna",
+   "lat": 47.184,
+   "lon": 10.167,
+   "base_ft": 4140,
+   "top_ft": 8670,
+   "door": [
+    47.184,
+    10.167
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skiarlberg.at/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Zillertal",
+   "country": "AT",
+   "state": null,
+   "spot": "Mayrhofen",
+   "timezone": "Europe/Vienna",
+   "lat": 47.172,
+   "lon": 11.785,
+   "base_ft": 2020,
+   "top_ft": 8100,
+   "door": [
+    47.172,
+    11.785
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.zillertal.at/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Saalbach and Zell am See-Kaprun",
+   "country": "AT",
+   "state": null,
+   "spot": "Saalbach",
+   "timezone": "Europe/Vienna",
+   "lat": 47.399,
+   "lon": 12.622,
+   "base_ft": 2570,
+   "top_ft": 6860,
+   "door": [
+    47.399,
+    12.622
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.saalbach.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Sölden",
+   "country": "AT",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Vienna",
+   "lat": 46.955,
+   "lon": 10.973,
+   "base_ft": 4410,
+   "top_ft": 10660,
+   "door": [
+    46.955,
+    10.973
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.soelden.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Silvretta Montafon",
+   "country": "AT",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Vienna",
+   "lat": 47.014,
+   "lon": 9.978,
+   "base_ft": 2260,
+   "top_ft": 7940,
+   "door": [
+    47.014,
+    9.978
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.silvretta-montafon.at/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Zermatt",
+   "country": "CH",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Zurich",
+   "lat": 45.969,
+   "lon": 7.715,
+   "base_ft": 5110,
+   "top_ft": 12700,
+   "door": [
+    45.969,
+    7.715
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.matterhornparadise.ch/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "St. Moritz",
+   "country": "CH",
+   "state": null,
+   "spot": "Corviglia",
+   "timezone": "Europe/Zurich",
+   "lat": 46.509,
+   "lon": 9.82,
+   "base_ft": 5650,
+   "top_ft": 9910,
+   "door": [
+    46.509,
+    9.82
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.mountains.ch/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Chamonix",
+   "country": "FR",
+   "state": null,
+   "spot": "Brévent and Flégère",
+   "timezone": "Europe/Paris",
+   "lat": 45.951,
+   "lon": 6.87,
+   "base_ft": 3430,
+   "top_ft": 8220,
+   "door": [
+    45.951,
+    6.87
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://en.chamonix.com/infos-live",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Megève",
+   "country": "FR",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Paris",
+   "lat": 45.845,
+   "lon": 6.662,
+   "base_ft": 2690,
+   "top_ft": 7790,
+   "door": [
+    45.845,
+    6.662
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://forfait.megeve.com/hiver/infos-ouvertures-en-temps-reel/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Kitzbühel",
+   "country": "AT",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Vienna",
+   "lat": 47.397,
+   "lon": 12.374,
+   "base_ft": 2500,
+   "top_ft": 6540,
+   "door": [
+    47.397,
+    12.374
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.kitzski.at/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Ischgl",
+   "country": "AT",
+   "state": null,
+   "spot": "Ischgl and Samnaun",
+   "timezone": "Europe/Vienna",
+   "lat": 46.974,
+   "lon": 10.324,
+   "base_ft": 4430,
+   "top_ft": 9410,
+   "door": [
+    46.974,
+    10.324
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.ischgl.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Dolomiti Superski",
+   "country": "IT",
+   "state": null,
+   "spot": "Val Gardena",
+   "timezone": "Europe/Rome",
+   "lat": 46.552,
+   "lon": 11.748,
+   "base_ft": 4120,
+   "top_ft": 8220,
+   "door": [
+    46.552,
+    11.748
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.dolomitisuperski.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Valle d'Aosta",
+   "country": "IT",
+   "state": null,
+   "spot": "Courmayeur",
+   "timezone": "Europe/Rome",
+   "lat": 45.792,
+   "lon": 6.933,
+   "base_ft": 3920,
+   "top_ft": 9020,
+   "door": [
+    45.792,
+    6.933
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.courmayeur-montblanc.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Grandvalira",
+   "country": "AD",
+   "state": null,
+   "spot": null,
+   "timezone": "Europe/Andorra",
+   "lat": 42.55,
+   "lon": 1.668,
+   "base_ft": 5490,
+   "top_ft": 8590,
+   "door": [
+    42.55,
+    1.668
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.grandvalira.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  }
+ ]
+}

@@ -164,4 +164,6 @@ if __name__ == "__main__":
     for zips, name in (("zips.json", "drives.json"), ("neighbor-zips.json", "neighbors.json")):
         save(name, drives(json.loads((Path(__file__).parent / zips).read_text()), regions[0]["resorts"]))
     for region in regions:
+        if region.get("abroad"):
+            continue  # People fly there.
         save(f"far-{region['id']}.json", far(read("places"), region["resorts"]))

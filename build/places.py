@@ -28,7 +28,7 @@ def places(points, regions):
     for prefix, group in sorted(areas.items()):
         middle = [sorted(p[axis] for p in group)[len(group) // 2] for axis in (0, 1)]
         spot = min(group, key=lambda p: miles(p, middle))
-        near = {r["id"]: min(miles(spot, mountain["door"]) for mountain in r["resorts"]) for r in regions if r["id"] != "canada"}
+        near = {r["id"]: min(miles(spot, mountain["door"]) for mountain in r["resorts"]) for r in regions if r["id"] != "canada" and not r.get("abroad")}
         region = min(near, key=near.get)
         if near[region] > MOST_MILES:
             region = regions[0]["id"]

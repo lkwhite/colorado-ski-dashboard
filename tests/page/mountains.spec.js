@@ -13,7 +13,7 @@ for (const region of regions) {
       const tile = page.locator("#ski-tiles .selected");
       await expect(tile).toContainText(`${top.toLocaleString("en-US")} ft`);
       await expect(tile).toContainText(`${base.toLocaleString("en-US")} ft`);
-      await expect(tile.locator("details a", { hasText: "ticket page" })).toHaveAttribute("href", /^https:/);
+      if (!region.abroad) await expect(tile.locator("details a", { hasText: "ticket page" })).toHaveAttribute("href", /^https:/);
       await site.expectNoBrokenText(name);
     }
   });

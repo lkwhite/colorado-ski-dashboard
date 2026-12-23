@@ -1,7 +1,7 @@
 # Ski Pass Dashboard
 
 Snow, forecasts, blackout dates, drive times and parking for ski
-mountains across North America: all of Colorado's larger ones, and those on Epic or Ikon elsewhere.
+mountains: all of Colorado's larger ones, and those on Epic or Ikon elsewhere in North America, Europe and Asia.
 The page shows one region at a time and opens on the one nearest the visitor. Visitors say which Epic or Ikon pass they have and their ZIP code,
 or skip both. With a pass, its mountains show first and one button
 adds the rest.

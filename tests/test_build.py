@@ -45,23 +45,39 @@ class Regions(unittest.TestCase):
     """Checks the files described in REGIONS.md."""
 
     FIELDS = set(RESORTS[0]) | {"country", "state", "timezone"}
+    ABROAD = {"regions/europe": (35, 72, -11, 30), "regions/asia": (20, 50, 73, 147)}  # South, north, west, east
     FILES = [f for f in sorted((ROOT / "site/data/regions").glob("*.json")) if not f.stem.endswith("-slopes")]
 
     def test_mountains_are_complete(self):
         for file in self.FILES:
             for resort in json.loads(file.read_text(encoding="utf-8"))["resorts"]:
                 with self.subTest(file=file.name, resort=resort.get("name")):
-                    self.assertEqual(set(resort), self.FIELDS)
-                    self.assertIn(resort["country"], ("US", "CA"))
-                    self.assertRegex(resort["state"], "^[A-Z]{2}$")
+                    box = self.ABROAD.get(f"regions/{file.stem}")
+                    self.assertEqual(set(resort), self.FIELDS | ({"spot"} if box else set()))
+                    self.assertRegex(resort["country"], "^[A-Z]{2}$")
+                    self.assertEqual(resort["country"] in ("US", "CA"), not box)
+                    if box:
+                        self.assertIsNone(resort["state"])
+                    else:
+                        self.assertRegex(resort["state"], "^[A-Z]{2}$")
                     ZoneInfo(resort["timezone"])
                     self.assertLess(resort["base_ft"], resort["top_ft"])
                     for lat, lon in ((resort["lat"], resort["lon"]), resort["door"]):
-                        self.assertTrue(31 < lat < 65 and -153 < lon < -52)
+                        south, north, west, east = box or (31, 65, -153, -52)
+                        self.assertTrue(south < lat < north and west < lon < east)
                     self.assertLess(abs(resort["lat"] - resort["door"][0]) + abs(resort["lon"] - resort["door"][1]), 0.5)
                     self.assertTrue(resort["status_url"].startswith("https://"))
                     if resort["station"]:
                         self.assertEqual(set(resort["station"]), {"id", "name", "elevation_ft", "miles_away"})
+
+    def test_regions_abroad_are_marked(self):
+        regions = json.loads((ROOT / "site/data/regions.json").read_text())
+        self.assertEqual({r["resorts"] for r in regions if r.get("abroad")}, set(self.ABROAD))
+        # The page names every country abroad.
+        countries = {r["country"] for f in self.ABROAD for r in json.loads((ROOT / f"site/data/{f}.json").read_text(encoding="utf-8"))["resorts"]}
+        page = (ROOT / "site/tiles.js").read_text(encoding="utf-8")
+        for code in countries:
+            self.assertIn(f'{code}: "', page)
 
     def test_every_mountain_is_in_one_region(self):
         names = [r["name"] for r in RESORTS]
@@ -97,11 +113,12 @@ class Tickets(unittest.TestCase):
     def test_every_mountain_has_a_ticket_page_and_rules_name_real_ones(self):
         tickets = json.loads((ROOT / "site/data/tickets.json").read_text(encoding="utf-8"))
         names = {r["name"] for r in load_resorts()}
+        abroad = {r["name"] for region in load_regions() if region.get("abroad") for r in region["resorts"]}
         self.assertEqual(set(tickets["mountains"]), names)
         for name, mountain in tickets["mountains"].items():
             with self.subTest(name):
                 self.assertEqual(set(mountain), {"url", "part_day"})
-                self.assertTrue(mountain["url"].startswith("https://"))
+                self.assertTrue(name in abroad and mountain["url"] is None or mountain["url"].startswith("https://"))
                 self.assertNotIn("$", mountain["part_day"] or "")
         known = {p["id"] for p in PLACES["passes"]}
         date.fromisoformat(tickets["checked"])

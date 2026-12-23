@@ -149,7 +149,7 @@ const Data = (() => {
       region.areas = region.details.resorts.filter((r) => !region.states || region.states.includes(r.state)).map((resort) => {
         const history = snow?.stations[resort.station?.id]?.map(([date, depth]) => ({ date, inches: depth }));
         return {
-          ...resort, region: region.id, report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
+          ...resort, region: region.id, abroad: Boolean(region.abroad), report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
           tickets: tickets?.mountains[resort.name] ?? null,
           plan: seasonDays?.areas[resort.name] ?? null,
           snow_depth: history?.length ? { ...history.at(-1), history } : null,

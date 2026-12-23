@@ -1,0 +1,696 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-23",
+ "passes": [
+  {
+   "id": "epic",
+   "areas": {
+    "Hakuba Valley": {
+     "access": "5 consecutive days across its 10 mountains",
+     "blackouts": []
+    },
+    "Rusutsu": {
+     "access": "5 consecutive days",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "epic-local",
+   "areas": {
+    "Hakuba Valley": {
+     "access": "5 consecutive days across its 10 mountains",
+     "blackouts": []
+    },
+    "Rusutsu": {
+     "access": "5 consecutive days",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "ikon",
+   "areas": {
+    "Niseko United": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Furano": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Appi": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Arai": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Madarao": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Mt. T": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Myoko Suginohara": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Nekoma": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Shiga Kogen": {
+     "access": "7 days across its 18 areas",
+     "blackouts": []
+    },
+    "Zao Onsen": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Beidahu": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Lake Songhua": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Yunding": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Mona Yongpyong": {
+     "access": "7 days",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "ikon-base",
+   "areas": {
+    "Niseko United": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Furano": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Appi": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Arai": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Madarao": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Mt. T": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Myoko Suginohara": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Nekoma": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Shiga Kogen": {
+     "access": "5 days across its 18 areas",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Zao Onsen": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Beidahu": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Lake Songhua": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Yunding": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Mona Yongpyong": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-session",
+   "areas": {
+    "Niseko United": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "resorts": [
+  {
+   "name": "Hakuba Valley",
+   "country": "JP",
+   "state": null,
+   "spot": "Happo-One",
+   "timezone": "Asia/Tokyo",
+   "lat": 36.703,
+   "lon": 137.821,
+   "base_ft": 2460,
+   "top_ft": 6000,
+   "door": [
+    36.703,
+    137.821
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.hakubavalley.com/en/weather_en/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Rusutsu",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 42.729,
+   "lon": 140.917,
+   "base_ft": 1380,
+   "top_ft": 3240,
+   "door": [
+    42.729,
+    140.917
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://rusutsu.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Niseko United",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 42.864,
+   "lon": 140.678,
+   "base_ft": 840,
+   "top_ft": 3890,
+   "door": [
+    42.864,
+    140.678
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.niseko.ne.jp/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Furano",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 43.334,
+   "lon": 142.339,
+   "base_ft": 770,
+   "top_ft": 3490,
+   "door": [
+    43.334,
+    142.339
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.princehotels.com/en/ski/furano/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Appi",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 39.985,
+   "lon": 140.963,
+   "base_ft": 2060,
+   "top_ft": 4280,
+   "door": [
+    39.985,
+    140.963
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.appi.co.jp/ski/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Arai",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 36.989,
+   "lon": 138.157,
+   "base_ft": 1210,
+   "top_ft": 4230,
+   "door": [
+    36.989,
+    138.157
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.lottehotel.com/arai-resort/en.html",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Madarao",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 36.848,
+   "lon": 138.279,
+   "base_ft": 2970,
+   "top_ft": 4400,
+   "door": [
+    36.848,
+    138.279
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.madarao.jp/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Mt. T",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 36.82,
+   "lon": 138.952,
+   "base_ft": 2440,
+   "top_ft": 4890,
+   "door": [
+    36.82,
+    138.952
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://tanigawadake-joch.com/mt-t/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Myoko Suginohara",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 36.864,
+   "lon": 138.133,
+   "base_ft": 2420,
+   "top_ft": 6090,
+   "door": [
+    36.864,
+    138.133
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.princehotels.co.jp/ski/myoko/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Nekoma",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 37.607,
+   "lon": 140.035,
+   "base_ft": 2410,
+   "top_ft": 4420,
+   "door": [
+    37.607,
+    140.035
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.nekoma.co.jp/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Shiga Kogen",
+   "country": "JP",
+   "state": null,
+   "spot": "Yakebitaiyama",
+   "timezone": "Asia/Tokyo",
+   "lat": 36.754,
+   "lon": 138.517,
+   "base_ft": 5080,
+   "top_ft": 6560,
+   "door": [
+    36.754,
+    138.517
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.shigakogen.gr.jp/english/lift_information",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Zao Onsen",
+   "country": "JP",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Tokyo",
+   "lat": 38.16,
+   "lon": 140.407,
+   "base_ft": 2590,
+   "top_ft": 5460,
+   "door": [
+    38.16,
+    140.407
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.zao-ski.or.jp/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Beidahu",
+   "country": "CN",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Shanghai",
+   "lat": 43.411,
+   "lon": 126.617,
+   "base_ft": 1660,
+   "top_ft": 4590,
+   "door": [
+    43.411,
+    126.617
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.beidahu.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Lake Songhua",
+   "country": "CN",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Shanghai",
+   "lat": 43.673,
+   "lon": 126.617,
+   "base_ft": 1040,
+   "top_ft": 2990,
+   "door": [
+    43.673,
+    126.617
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.ikonpass.com/en/destinations/lake-songhua-resort",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Yunding",
+   "country": "CN",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Shanghai",
+   "lat": 40.95,
+   "lon": 115.417,
+   "base_ft": 5430,
+   "top_ft": 6900,
+   "door": [
+    40.95,
+    115.417
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.secretgardenresorts.com/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Mona Yongpyong",
+   "country": "KR",
+   "state": null,
+   "spot": null,
+   "timezone": "Asia/Seoul",
+   "lat": 37.631,
+   "lon": 128.679,
+   "base_ft": 2470,
+   "top_ft": 4710,
+   "door": [
+    37.631,
+    128.679
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.yongpyong.co.kr/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  }
+ ]
+}
