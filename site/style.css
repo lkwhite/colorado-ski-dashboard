@@ -138,6 +138,8 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .route.mine { stroke: var(--route); stroke-width: 4; }
 .stake { fill: var(--snow); }
 .stake.mine { fill: var(--pick); }
+.stake.none { fill: none; stroke: var(--snow); stroke-width: 1.5; }
+.stake.none.mine { stroke: var(--pick); }
 .home { fill: var(--ink); }
 .map-area button { position: absolute; padding: 0; border: 0; border-radius: 8px; background: none; }
 

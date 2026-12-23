@@ -8,7 +8,7 @@
 
   let length = 7; // Forecast length in days.
   let date = null; // The day that the one-day forecast shows.
-  let layer = "depth"; // What the map shows: measured depth or the snow forecast.
+  let layer = "depth"; // What the map shows: measured depth, fresh snow or the snow forecast.
   let shown = recall("facts", ["snow", "base", "trails", "drive"]);
 
   let ticketsOpen = false; // Closed until the visitor asks for them.
