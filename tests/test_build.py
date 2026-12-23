@@ -159,9 +159,41 @@ class Reports(unittest.TestCase):
                 return {"vail": {"date": "2026-12-22", "data": {"baseDepth": {"inches": 0}}}}
             raise OSError("not found")
 
-        found = reports.reports([{"name": "Vail", "report_key": "vail"}, {"name": "Eldora", "report_key": None}], datetime(2026, 12, 23, 5, tzinfo=timezone.utc), fetch)
+        found = reports.reports([{"name": "Vail", "report_key": "vail"}, {"name": "Eldora", "report_key": None}], datetime(2026, 12, 23, 5, tzinfo=timezone.utc), fetch, None)
         self.assertEqual(found, {"Vail": {"date": "2026-12-22", "base_in": 0}})
 
+
+    ELDORA = """Report title: Snow Report 2026-12-22 05:36:44
+Published Date: 2026-12-22 05:36:44
+
+**Snow Report Measurements:**
+Reported snow amount: 2
+Base Depth: 21
+
+**Eldora's Snow Totals:**
+24 Hour Total: 1 inches
+48 Hour Total: 3 inches
+"""
+
+    def test_eldora_reads_only_labeled_numbers_from_a_recent_report(self):
+        dates = ["2026-12-23", "2026-12-22"]
+        self.assertEqual(reports.eldora(self.ELDORA, dates), {"date": "2026-12-22", "base_in": 21, "last_24h_in": 1})
+        self.assertEqual(reports.eldora(self.ELDORA.replace("Base Depth: 21", "Base Depth: "), dates), {"date": "2026-12-22", "last_24h_in": 1})
+        self.assertEqual(reports.eldora(self.ELDORA, ["2026-12-25", "2026-12-24"]), {})
+        self.assertEqual(reports.eldora("Down for maintenance", dates), {})
+
+    def test_eldora_can_fail_or_be_switched_off(self):
+        now = datetime(2026, 12, 22, 20, tzinfo=timezone.utc)
+
+        def down(url):
+            raise OSError("not found")
+
+        def run(key, page):
+            return reports.reports([{"name": "Eldora", "report_key": key}], now, lambda url: {}, page)
+
+        self.assertEqual(run("eldora", lambda url: self.ELDORA)["Eldora"]["base_in"], 21)
+        self.assertEqual(run("eldora", down), {})
+        self.assertEqual(run(None, down), {})
 
     def test_evening_file_gets_the_local_date(self):
         now = datetime(2026, 12, 23, 12, 17, tzinfo=timezone.utc)  # 5:17 AM in Denver.

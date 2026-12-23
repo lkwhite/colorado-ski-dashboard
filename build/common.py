@@ -8,6 +8,13 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "site" / "data"
 
 
+def fetch_text(url):
+    """GET a page of text, once."""
+    request = urllib.request.Request(url, headers={"User-Agent": "colorado-ski-dashboard/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read().decode("utf-8")
+
+
 def fetch_json(url, tries=3):
     """GET a JSON document, waiting and trying again if the service fails."""
     request = urllib.request.Request(url, headers={"User-Agent": "colorado-ski-dashboard/1.0"})

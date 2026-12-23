@@ -39,6 +39,7 @@ Add only those files, then run `python3 -m unittest discover tests`, which check
 - `roads` is `[]`. It names lines on the Colorado map.
 - `report_key` is the mountain's key in
   [ski-run-scraper](https://github.com/jacobschulman/ski-run-scraper), or `null`.
+  Eldora's is `eldora`, which reads its own report instead.
 - `lift_hours` and `parking` are `null` unless this season's details are on the resort's own page.
   Give that page as `url` and the day you read it as `checked`. Don't fill gaps with guesses.
 

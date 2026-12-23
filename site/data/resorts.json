@@ -644,13 +644,13 @@
     "close": "16:00",
     "weekend_open": "08:30",
     "url": "https://www.eldora.com/the-mountain/questions/hours-faq/",
-    "note": "The page doesn't say which season these hours are for.",
-    "checked": "2026-12-22"
+    "note": "Eldora's snow report for Dec 22, 2026 gives the same hours.",
+    "checked": "2026-12-23"
    },
    "parking": {
     "url": "https://www.eldora.com/the-mountain/questions/getting-to-eldora/",
     "note": "RTD's NB bus runs to the lifts from Boulder and Nederland.",
-    "checked": "2026-12-22",
+    "checked": "2026-12-23",
     "lots": [
      {
       "name": "Main lots, two or more people",
@@ -659,12 +659,12 @@
      },
      {
       "name": "Main lots, driving alone",
-      "cost": "Fee on weekends, some holidays and big powder days",
-      "note": "The page gives no price"
+      "cost": "$10 on weekends, some holidays, and weekdays with 10 inches or more of new snow",
+      "note": "Eldora's snow report for Dec 22, 2026 says the fee hasn't started yet"
      }
     ]
    },
-   "report_key": null
+   "report_key": "eldora"
   },
   {
    "name": "Steamboat",
