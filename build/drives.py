@@ -17,6 +17,9 @@ OSRM's map doesn't know which passes close for the winter. Without help it
 would send people over Independence Pass to Aspen, Cottonwood Pass to Crested
 Butte, and Trail Ridge Road to Granby. So those drives are measured in
 two parts, through a town on the road that stays open.
+
+It also takes parts of CO 145 on both sides of Telluride for a 10 mph road, and
+sends people the long way round. The last part of those drives is in LEGS.
 """
 
 import json
@@ -57,7 +60,14 @@ GATES |= {
     "Carson Valley": (38.954, -119.766), "Inyokern": (35.647, -117.813), "Enumclaw": (47.204, -121.991),
     "Bend": (44.058, -121.315), "Stowe village": (44.465, -72.687), "Cottonwood Heights": (40.620, -111.788),
     "Laramie": (41.311, -105.591),
+    "Dolores": (37.474, -108.504), "Rico": (37.694, -108.031), "Norwood": (38.131, -108.292),
+    "Ridgway": (38.153, -107.757),
 }
+# Minutes and miles from a town to a mountain, where the route service is wrong. The first
+# two are from rome2rio.com's drives from Rico and Cortez. SMART's bus takes just over an hour from Norwood.
+# The last two go south through Dolores and Durango.
+LEGS = {("Rico", "Telluride"): (43, 28), ("Dolores", "Telluride"): (95, 65), ("Norwood", "Telluride"): (50, 33),
+        ("Rico", "Purgatory"): (145, 110), ("Rico", "Silverton Mountain"): (190, 140)}
 FARTHEST = 16 * 60  # Minutes. Nobody needs a longer drive than this.
 ASPEN = {"Aspen Mountain", "Aspen Highlands", "Buttermilk", "Snowmass"}
 SOUTHWEST = {"Telluride", "Purgatory", "Silverton Mountain"}
@@ -78,6 +88,12 @@ def ways(start, resort):
         return ["East of Gunnison", "West of Gunnison" if longitude > -107.45 else "Blue Mesa Dam"]
     if resort in SOUTHWEST and longitude > -106.70 and latitude > 37:  # New Mexico has open roads of its own.
         return ["East of Gunnison", "Glenwood Springs", "Pagosa Springs"]
+    if resort in SOUTHWEST and inside(start, 37.6, 37.83, -108.15, -107.93):  # Rico. Hermosa Park Road closes.
+        return ["Rico"]
+    if resort in SOUTHWEST and resort != "Telluride" and inside(start, 37.83, 38, -107.95, -107.75):
+        return ["Ridgway"]  # From Telluride and Ophir. Ophir Pass closes.
+    if resort == "Telluride" and longitude > -112:
+        return [None, "Dolores", "Norwood"]
     if resort in GRAND and latitude > 40 and longitude > -105.70:
         return ["Empire"] if estes else ["Empire", "Walden"]
     if estes:
@@ -115,6 +131,11 @@ def drives(zips, resorts, measure=table):
     names = sorted({way for r in resorts for start in starts for way in ways(start, r["name"]) if way})
     from_start = measure(starts, doors + [GATES[n] for n in names])
     from_gate = dict(zip(names, measure([GATES[n] for n in names], doors))) if names else {}
+    for i, resort in enumerate(resorts):
+        for name in names:
+            if (name, resort["name"]) in LEGS:
+                minutes, length = LEGS[name, resort["name"]]
+                from_gate[name][i] = (minutes * 60, length * 1609.344)
     result = {}
     for (code, start), row in zip(zips.items(), from_start):
         to_gate = dict(zip(names, row[len(doors):]))
