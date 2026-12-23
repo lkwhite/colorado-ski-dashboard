@@ -1,12 +1,6 @@
 // The Settings menu, snow totals and open runs.
 const { test, expect } = require("./fixtures");
 
-// Remove once https://github.com/lkwhite/colorado-ski-dashboard/pull/8 is merged.
-test.beforeEach(async ({ page }) => {
-  await page.goto("/");
-  test.skip(await page.locator("#settings").count() === 0, "The Settings menu isn't on this version of the page.");
-});
-
 test("the menu closes with Escape and with a click elsewhere, and stays open while used", async ({ site, page }) => {
   await site.visit();
   const menu = page.locator("#settings");
