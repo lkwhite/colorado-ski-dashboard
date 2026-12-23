@@ -1,7 +1,8 @@
 """Work out the drive from every ZIP code in Colorado and its seven neighbors to every mountain.
 
 Colorado goes in site/data/drives.json. The neighbors go in neighbors.json, which
-the browser loads only for a ZIP code that isn't in the first.
+the browser loads only for a ZIP code that isn't in the first. Colorado's towns are
+measured too, because the middle of a ZIP code can be ten miles from its town.
 
 For everywhere else, and for the other regions, it measures from the middle of
 each three-digit ZIP area instead. Those drives are rounded, and go in one
@@ -140,7 +141,9 @@ def far(places, resorts, measure=table):
 
 if __name__ == "__main__":
     regions = load_regions()
-    for zips, name in (("zips.json", "drives.json"), ("neighbor-zips.json", "neighbors.json")):
-        save(name, drives(json.loads((Path(__file__).parent / zips).read_text()), regions[0]["resorts"]))
+    zips, neighbors, towns = (drives(json.loads((Path(__file__).parent / name).read_text(encoding="utf-8")), regions[0]["resorts"])
+                              for name in ("zips.json", "neighbor-zips.json", "colorado-towns.json"))
+    save("drives.json", {**zips, "towns": towns["zips"]})
+    save("neighbors.json", neighbors)
     for region in regions:
         save(f"far-{region['id']}.json", far(read("places"), region["resorts"]))

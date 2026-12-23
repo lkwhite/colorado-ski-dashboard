@@ -16,6 +16,7 @@ const Ski = (() => {
     drives: null, // Minutes and miles from every ZIP code in Colorado.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
     zip: null,
+    town: null, // "Frisco, CO", if the visitor gave a town or address.
     home: null, // Where that is, and the drives from there.
     showsOthers: false, // With a pass, whether the mountains it doesn't cover are shown too.
     selected: null, // Name of the mountain in the large tile.
@@ -50,10 +51,11 @@ const Ski = (() => {
 
   const minesFirst = (a, b) => (state.chosen.length ? Boolean(b.pass) - Boolean(a.pass) : 0);
 
-  // Sets the ZIP code. False if there is no such three-digit area.
-  function setZip(zip) {
+  // Sets the ZIP code, and the town if that's what the visitor gave. False if there is no such three-digit area.
+  function setZip(zip, town = null) {
     if (zip && state.places && !state.places[zip.slice(0, 3)]) return false;
     state.zip = zip;
+    state.town = town;
     return true;
   }
 
@@ -63,7 +65,12 @@ const Ski = (() => {
     return null;
   }));
 
+  const start = () => state.town ?? state.zip;
+  // What drives that go by three-digit area are measured from.
+  const startArea = () => (state.town ? `the ${state.town} area` : `the ${state.zip.slice(0, 3)} ZIP area`);
+
   // Finds the drives from the ZIP code to the region's mountains. Colorado has them
+  // for its own towns, because the middle of a ZIP code can be ten miles away, and
   // for each ZIP code there and in the states around it, which is a larger file
   // that is loaded only when needed. Everything else goes by three-digit area.
   async function locate() {
@@ -74,9 +81,9 @@ const Ski = (() => {
     if (region.id === "colorado") {
       const inside = ([lat, lon]) => lat > 31 && lat < 46 && lon > -115 && lon < -94;
       const exact = state.drives?.zips[zip] ? state.drives : place && inside(place) ? await driveFile("neighbors") : null;
-      const found = exact?.zips[zip];
+      const found = state.drives?.towns?.[state.town] ?? exact?.zips[zip];
       if (found) {
-        state.home = { point: found.slice(0, 2), drives: new Map(exact.resorts.map((name, i) => [name, found[2][i]])) };
+        state.home = { point: found.slice(0, 2), drives: new Map((state.drives ?? exact).resorts.map((name, i) => [name, found[2][i]])) };
         return;
       }
     }
@@ -207,7 +214,7 @@ const Ski = (() => {
       "data-key": `${label}-${value}`, "aria-pressed": String(value === current), onclick: () => pick(value),
     }, text)));
 
-  // The link carries the passes and the mountain, never the ZIP code.
+  // The link carries the passes and the mountain, never the starting point.
   function updateLink() {
     const params = new URLSearchParams();
     if (state.chosen.length) params.set("pass", state.chosen.join(","));
@@ -219,7 +226,7 @@ const Ski = (() => {
   function drawHeader() {
     const names = state.passes.filter((p) => state.chosen.includes(p.id)).map((p) => p.name.replace(" Pass", ""));
     $("edit-pass").textContent = names.length ? `Pass: ${names.join(" + ")}` : "Add ski pass";
-    $("edit-zip").textContent = state.zip ? `From ${state.zip}` : "Add location";
+    $("edit-zip").textContent = state.zip ? `From ${start()}` : "Add location";
     // Each region says how many of the visitor's mountains it has.
     $("region").replaceChildren(...state.regions.map((r) => {
       const count = state.chosen.length ? r.areas.filter(passFor).length : r.areas.length;
@@ -293,7 +300,7 @@ const Ski = (() => {
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();

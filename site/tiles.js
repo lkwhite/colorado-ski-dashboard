@@ -3,7 +3,7 @@
 // The tiles view: one large mountain, its forecast, a map, and a small tile for
 // each mountain, with the ones on the visitor's passes first.
 (() => {
-  const { state, recall, remember, mine, others, showsOthers, home, hasDrives, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate, duration,
+  const { state, recall, remember, mine, others, showsOthers, home, hasDrives, start, startArea, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate, duration,
     snowOver, blackedOut, upcomingBlackouts, passText, facing, h, redraw, icon, choices, select } = Ski;
 
   let length = 7; // Forecast length in days.
@@ -177,9 +177,9 @@
 
   function driveTile(area) {
     return h("section", { class: "tile" }, h("h2", null, "Drive and roads"),
-      state.zip ? h("p", null, area.drive ? [h("strong", null, duration(area.drive)), `, ${area.drive.miles} mi from ${area.drive.about ? `the ${state.zip.slice(0, 3)} ZIP area` : state.zip}, without traffic`]
-        : home()?.failed ? "Drive times couldn't be loaded." : `It's more than 16 hours' drive from ${state.zip}, or there's no road.`)
-        : h("button", { "data-key": "add-zip", onclick: () => $("edit-zip").click() }, "Add your ZIP code for the drive time"),
+      state.zip ? h("p", null, area.drive ? [h("strong", null, duration(area.drive)), `, ${area.drive.miles} mi from ${area.drive.about ? startArea() : start()}, without traffic`]
+        : home()?.failed ? "Drive times couldn't be loaded." : `It's more than 16 hours' drive from ${start()}, or there's no road.`)
+        : h("button", { "data-key": "add-zip", onclick: () => $("edit-zip").click() }, "Add your location for the drive time"),
       area.roads.length > 0 && h("p", null, "Usual roads from Denver: ", h("strong", null, area.roads.join(", "))),
       h("p", { class: "muted" }, state.region.id === "colorado"
         ? ["Check closures, traction laws and conditions on ", h("a", { href: "https://www.cotrip.org/" }, "COtrip.org")]

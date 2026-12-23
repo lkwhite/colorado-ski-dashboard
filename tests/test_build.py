@@ -13,6 +13,7 @@ import drives  # noqa: E402
 import reports  # noqa: E402
 import slopes  # noqa: E402
 import snow  # noqa: E402
+import towns  # noqa: E402
 from common import load_regions, load_resorts  # noqa: E402
 
 RESORTS = load_regions()[0]["resorts"]
@@ -158,6 +159,39 @@ class Drives(unittest.TestCase):
         found = drives.drives({"80202": self.DENVER}, [{"name": "Vail", "door": [39.64, -106.37]}],
                               lambda starts, ends: [[None] * len(ends) for _ in starts])
         self.assertEqual(found["zips"]["80202"][2], [None])
+
+
+class Towns(unittest.TestCase):
+    POINTS = {"80443": (39.56, -106.13), "80435": (39.57, -105.94), "80202": (39.75, -105.0), "75034": (33.15, -96.82)}
+    OFFICES = [("80443", "Frisco", "CO"), ("80435", "Dillon", "CO"), ("80202", "Denver", "CO"), ("75034", "Frisco", "TX"),
+               ("80202", "115 Firms", "CO"), ("00601", "Adjuntas", "PR")]
+
+    def test_a_town_without_a_post_office_gets_the_nearest_zip_code(self):
+        found = towns.towns(self.OFFICES, [("Keystone", "CO", (39.60, -105.99))], self.POINTS)
+        self.assertEqual(found["CO"]["keystone"], ("Keystone", "80435", (39.60, -105.99)))
+        self.assertEqual(set(found["CO"]), {"frisco", "dillon", "denver", "keystone"})
+        self.assertEqual(set(found), {"CO", "TX"})
+
+    def test_a_far_town_of_the_same_name_is_ignored(self):
+        cities = [("Frisco", "CO", (37.0, -103.0)), ("Dillon", "CO", (39.63, -106.04))]
+        found = towns.towns(self.OFFICES, cities, self.POINTS)["CO"]
+        self.assertEqual(found["frisco"][2], self.POINTS["80443"])
+        self.assertEqual(found["dillon"][2], (39.63, -106.04))
+
+    def test_only_a_big_city_away_from_skiing_is_assumed(self):
+        offices = [("1", "Jackson", "MS")] * 20 + [("2", "Jackson", "WY"), ("4", "Denver", "NC")] + [("3", "Denver", "CO")] * 20
+        found = {"MS": {"jackson": ("", "1", (32.3, -90.2))}, "WY": {"jackson": ("", "2", (43.5, -110.8))},
+                 "CO": {"denver": ("", "3", (39.7, -105.0))}, "NC": {"denver": ("", "4", (35.5, -81.0))}}
+        self.assertEqual(towns.well_known(offices, found, [(43.6, -110.8)]), {"denver": "CO"})
+
+    def test_every_saved_town_is_somewhere_the_page_knows(self):
+        saved = json.loads((ROOT / "site/data/towns.json").read_text(encoding="utf-8"))
+        areas = json.loads((ROOT / "site/data/places.json").read_text(encoding="utf-8"))
+        self.assertEqual({code[:3] for state in saved["states"].values() for code in state.values()} - set(areas), set())
+        colorado = json.loads((ROOT / "build/colorado-towns.json").read_text(encoding="utf-8"))
+        self.assertLessEqual({name.removesuffix(", CO") for name in colorado}, set(saved["states"]["CO"]))
+        for name, (lat, lon) in colorado.items():
+            self.assertTrue(36.9 < lat < 41.1 and -109.1 < lon < -102.0, name)
 
 
 class Reports(unittest.TestCase):
