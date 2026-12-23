@@ -27,6 +27,16 @@ After that it republishes with fresh snow data several times a day, and whenever
 Then open http://localhost:8000. It needs Python 3.9 or newer and nothing else.
 Run the tests with `python3 -m unittest discover tests`.
 
+## Tests
+
+- **Build scripts and typed-in data:** `python3 -m unittest discover tests`
+- **The page, in a browser with stand-in data:** `npm ci`, `npx playwright install`, then `npm run test:page`. Pull requests and
+  changes to `main` run these in the engines behind Chrome, Firefox and Safari, and a failure stops the publish.
+- **Fetched numbers:** `build/check.py` runs in each publish. It leaves out a number that can't be right, for that mountain only, and
+  the page says so. The limits are at the top of the file.
+- **The live site:** the "Check the live site" workflow opens it each morning and after each change. On Mondays it also checks the
+  links and how long ago the passes were read. GitHub emails whoever last edited its schedule when it fails.
+
 ## Check each season
 
 `site/data/resorts.json` holds what was copied by hand: passes, access, blackout

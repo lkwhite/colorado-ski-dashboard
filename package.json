@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "description": "Browser tests only. The site itself needs none of this.",
+  "scripts": {
+    "test:page": "python3 build/bundle.py test && playwright test",
+    "test:live": "playwright test --config playwright.live.config.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.63.0"
+  }
+}
