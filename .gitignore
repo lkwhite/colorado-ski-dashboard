@@ -1,4 +1,5 @@
 site/data/drives.json
+site/data/neighbors.json
 site/data/reports.json
 site/data/snow.json
 __pycache__/

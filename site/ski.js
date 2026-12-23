@@ -8,9 +8,11 @@ const Ski = (() => {
     areas: [],
     passes: [],
     dates: [], // The seven forecast days, "2026-12-22" first.
-    drives: null, // Minutes and miles from every Colorado ZIP code.
+    drives: null, // Minutes and miles from every ZIP code in Colorado, and nearby states once they are needed.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
     zip: null,
+    noDrives: null, // Why there are no drive times from this ZIP code.
+    showsOthers: false, // With a pass, whether the mountains it doesn't cover are shown too.
     selected: null, // Name of the mountain in the large tile.
   };
 
@@ -36,7 +38,7 @@ const Ski = (() => {
   // Mountains on the visitor's passes, or every one if they haven't chosen a pass.
   const mine = () => (state.chosen.length ? state.areas.filter(passFor) : state.areas);
   const others = () => (state.chosen.length ? state.areas.filter((a) => !passFor(a)) : []);
-  const showsOthers = () => recall("others", true);
+  const showsOthers = () => state.showsOthers;
   const visible = () => (showsOthers() ? [...mine(), ...others()] : mine());
 
   const minesFirst = (a, b) => (state.chosen.length ? Boolean(b.pass) - Boolean(a.pass) : 0);
@@ -46,6 +48,28 @@ const Ski = (() => {
     const drive = home()?.[2][state.drives.resorts.indexOf(area.name)];
     return drive ? { minutes: drive[0], miles: drive[1] } : null;
   }
+  // Sets the ZIP code. One outside Colorado needs the neighboring states, a
+  // larger file that most visitors never load. False if it looks mistyped.
+  let neighbors = null;
+  async function locate(zip) {
+    let failed = !state.drives;
+    if (zip && !failed && !state.drives.zips[zip] && !neighbors) {
+      try {
+        neighbors = await Data.file("neighbors");
+        Object.assign(state.drives.zips, neighbors.zips);
+      } catch {
+        failed = true;
+      }
+    }
+    const known = state.drives?.zips ?? {};
+    const near = Object.keys(known).some((code) => code.startsWith(zip?.slice(0, 3)));
+    if (zip && !failed && !known[zip] && (near || zip < "00500")) return false;
+    state.zip = zip;
+    state.noDrives = !zip || known[zip] ? null : failed ? "Drive times couldn't be loaded."
+      : `Drive times cover Colorado and the seven states that touch it, so there aren't any from ${zip}.`;
+    return true;
+  }
+
   // Shortest drive first. Without drives, by name.
   const byDrive = (a, b) => (a.drive?.minutes ?? 1e6) - (b.drive?.minutes ?? 1e6) || a.name.localeCompare(b.name);
 
@@ -192,7 +216,8 @@ const Ski = (() => {
     button.addEventListener("click", () => openTab(button.dataset.tab));
   }
   $("others").addEventListener("click", () => {
-    remember("others", !showsOthers());
+    state.showsOthers = !state.showsOthers;
+    remember("others", state.showsOthers);
     draw();
   });
 
@@ -207,7 +232,7 @@ const Ski = (() => {
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, locate, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();

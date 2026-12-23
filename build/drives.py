@@ -1,12 +1,15 @@
-"""Work out site/data/drives.json: the drive from every Colorado ZIP code to every mountain.
+"""Work out the drive from every ZIP code in Colorado and its seven neighbors to every mountain.
 
-The browser looks a visitor's ZIP code up in this file, so the ZIP code never
-leaves it. The publish workflow runs this only when this file, zips.json or
-resorts.json changes, because the OSRM route service is for light use.
+Colorado goes in site/data/drives.json. The neighbors go in neighbors.json, which
+the browser loads only for a ZIP code that isn't in the first.
+
+The browser looks a visitor's ZIP code up in these files, so the ZIP code never
+leaves it. The publish workflow runs this only when this file, the ZIP codes or
+resorts.json change, because the OSRM route service is for light use.
 
 OSRM's map doesn't know which passes close for the winter. Without help it
 would send people over Independence Pass to Aspen, Cottonwood Pass to Crested
-Butte, and Trail Ridge Road from Estes Park. So those drives are measured in
+Butte, and Trail Ridge Road to Granby. So those drives are measured in
 two parts, through a town on the road that stays open.
 """
 
@@ -28,9 +31,12 @@ GATES = {
     "Blue Mesa Dam": (38.452, -107.335),  # US 50, for everyone farther west.
     "Pagosa Springs": (37.269, -107.010),  # US 160, after Wolf Creek Pass.
     "Lyons": (40.225, -105.271),  # The way out of Estes Park in winter.
+    "Empire": (39.761, -105.685),  # US 40, before Berthoud Pass.
+    "Walden": (40.732, -106.283),  # CO 125 from the north, over Willow Creek Pass.
 }
 ASPEN = {"Aspen Mountain", "Aspen Highlands", "Buttermilk", "Snowmass"}
 SOUTHWEST = {"Telluride", "Purgatory", "Silverton Mountain"}
+GRAND = {"Winter Park", "Granby Ranch"}  # Just west of Trail Ridge Road.
 
 
 def inside(point, south, north, west, east):
@@ -39,14 +45,17 @@ def inside(point, south, north, west, east):
 
 def ways(start, resort):
     """The towns a winter drive can go through. None means the direct route is safe."""
-    longitude = start[1]
+    latitude, longitude = start
+    estes = inside(start, 40.15, 40.60, -105.70, -105.40)  # Estes Park and Allenspark
     if resort in ASPEN and not inside(start, 39.05, 39.62, -107.36, -106.60):
         return ["Glenwood Springs", "Redstone"]
     if resort == "Crested Butte" and not inside(start, 38.20, 39.00, -107.10, -106.70):
         return ["East of Gunnison", "West of Gunnison" if longitude > -107.45 else "Blue Mesa Dam"]
-    if resort in SOUTHWEST and longitude > -106.70:
+    if resort in SOUTHWEST and longitude > -106.70 and latitude > 37:  # New Mexico has open roads of its own.
         return ["East of Gunnison", "Glenwood Springs", "Pagosa Springs"]
-    if inside(start, 40.15, 40.60, -105.70, -105.40):  # Estes Park and Allenspark
+    if resort in GRAND and latitude > 40 and longitude > -105.70:
+        return ["Empire"] if estes else ["Empire", "Walden"]
+    if estes:
         return ["Lyons"]
     return [None]
 
@@ -90,5 +99,5 @@ def drives(zips, resorts, measure=table):
 
 
 if __name__ == "__main__":
-    all_zips = json.loads((Path(__file__).parent / "zips.json").read_text())
-    save("drives.json", drives(all_zips, load_resorts()))
+    for zips, name in (("zips.json", "drives.json"), ("neighbor-zips.json", "neighbors.json")):
+        save(name, drives(json.loads((Path(__file__).parent / zips).read_text()), load_resorts()))

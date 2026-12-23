@@ -3,7 +3,7 @@
 // The tiles view: one large mountain, its forecast, a map, and a small tile for
 // each mountain, with the ones on the visitor's passes first.
 (() => {
-  const { state, recall, remember, mine, others, showsOthers, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate, duration,
+  const { state, recall, remember, mine, others, showsOthers, home, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate, duration,
     snowOver, blackedOut, upcomingBlackouts, passText, facing, h, redraw, icon, choices, select } = Ski;
 
   let length = 7; // Forecast length in days.
@@ -131,7 +131,7 @@
   function driveTile(area) {
     return h("section", { class: "tile" }, h("h2", null, "Drive and roads"),
       state.zip ? h("p", null, area.drive ? [h("strong", null, duration(area.drive)), `, ${area.drive.miles} mi from ${state.zip}, without traffic`]
-        : "Drive time isn't available.")
+        : state.noDrives ?? "Drive time isn't available.")
         : h("button", { "data-key": "add-zip", onclick: () => $("edit-zip").click() }, "Add your ZIP code for the drive time"),
       h("p", null, "Usual roads from Denver: ", h("strong", null, area.roads.join(", "))),
       h("p", { class: "muted" }, "Check closures, traction laws and conditions on ", h("a", { href: "https://www.cotrip.org/" }, "COtrip.org"),
@@ -217,7 +217,7 @@
 
   function smallTile(area) {
     const day = dayOf(area, days()[0]);
-    const facts = Object.keys(FACTS).filter((key) => shown.includes(key) && (key !== "drive" || state.zip));
+    const facts = Object.keys(FACTS).filter((key) => shown.includes(key) && (key !== "drive" || home()));
     return h("button", { class: "tile small", "data-key": `tile-${area.name}`, "aria-pressed": String(area.name === state.selected),
       onclick: () => select(area.name) },
     h("span", { class: "small-head" }, h("span", { class: "name" }, area.name),
