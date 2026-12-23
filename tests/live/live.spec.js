@@ -10,6 +10,7 @@ test("every region loads with a forecast for every mountain", async ({ page }) =
   await page.goto("./");
   await page.locator("#zip").fill("80207");
   await page.locator(".main-action").click();
+  await expect(page.locator("#ski-tiles .selected h2")).toBeVisible();
   const regions = await page.locator("#region option").evaluateAll((options) => options.map((o) => o.value));
   expect(regions.length).toBeGreaterThanOrEqual(6);
 
