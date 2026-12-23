@@ -146,7 +146,7 @@ def check_drive(start, door, drive, rounded=0):
 
 
 def check_drives(rows, resorts, names, rounded=0):
-    """rows: ZIP code -> (its place, its drives). Empties the wrong ones."""
+    """rows: ZIP code or town -> (its place, its drives). Empties the wrong ones."""
     doors = {r["name"]: r["door"] for r in resorts}
     problems = []
     for code, (start, row) in rows.items():
@@ -188,7 +188,8 @@ def main():
 
     for name in ("drives", "neighbors"):
         if data := load(name):
-            problems += check_drives({code: (z[:2], z[2]) for code, z in data["zips"].items()}, regions[0]["resorts"], data["resorts"])
+            rows = {**data["zips"], **data.get("towns", {})}
+            problems += check_drives({start: (z[:2], z[2]) for start, z in rows.items()}, regions[0]["resorts"], data["resorts"])
             counts[name] = len(data["zips"])
             save(f"{name}.json", data)
     for region in regions:

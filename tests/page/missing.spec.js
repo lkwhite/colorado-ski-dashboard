@@ -24,7 +24,7 @@ for (const [name, says] of Object.entries(FILES)) {
 test("a region's file missing leaves the other regions", async ({ site, page }) => {
   await site.visit({ files: { "regions/canada": null } });
   await expect(page.locator("#ski-status")).toContainText("Canada couldn't be loaded");
-  await expect(page.locator("#region option")).toHaveCount(regions.length - 1);
+  await expect(page.locator("#region option")).toHaveCount(regions.length); // One fewer region, and "All regions".
 });
 
 test("the forecast service refusing", async ({ site, page }) => {

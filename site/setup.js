@@ -3,7 +3,7 @@
 // The opening questions, which the two buttons at the top of the dashboard
 // bring back, and the start of the page.
 (() => {
-  const { state, h, start, recall, remember, others, visible, setZip, nearest, regionOf, openRegion, load } = Ski;
+  const { state, h, start, recall, remember, others, visible, setZip, nearest, regionOf, findRegion, openRegion, load } = Ski;
   const MOST_CHOICES = 6; // Towns of the same name.
   const ready = load();
 
@@ -131,8 +131,9 @@
     state.chosen = known(linked ? (link.get("pass") ?? "").split(",") : saved ?? []);
     const linkedRegion = regionOf(link.get("mountain"));
     if (linkedRegion) state.selected = link.get("mountain");
-    const region = linkedRegion ?? recall("region", null) ?? regionOf(recall("first", null)) ?? nearest();
-    state.region = state.regions.find((r) => r.id === region) ?? state.regions[0];
+    const last = recall("region", null);
+    const region = (last === "all" ? last : linkedRegion ?? last) ?? regionOf(recall("first", null)) ?? nearest();
+    state.region = findRegion(region);
     state.areas = state.region.areas;
     if (linked && others().some((a) => a.name === state.selected) && !visible().some((a) => a.name === state.selected)) state.showsOthers = true;
     if (linked || saved) return show(region);

@@ -33,7 +33,7 @@ test("every region loads with a forecast for every mountain", async ({ page, bro
   await page.locator("#zip").fill("80207");
   await page.locator(".main-action").click();
   await expect(page.locator("#ski-tiles .selected h2")).toBeVisible();
-  const regions = await page.locator("#region option").evaluateAll((options) => options.map((o) => o.value));
+  const regions = await page.locator("#region option").evaluateAll((options) => options.map((o) => o.value).filter((id) => id !== "all")); // It would repeat the others' requests.
   expect(regions.length).toBeGreaterThanOrEqual(6);
 
   for (const region of browserName === "chromium" ? regions : regions.slice(0, 1)) {

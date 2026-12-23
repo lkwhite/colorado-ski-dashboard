@@ -6,7 +6,9 @@ const Ski = (() => {
   const views = {}; // name -> function that redraws the view
   const state = {
     regions: [],
+    everywhere: null, // A region made of all the others.
     region: null, // The one that is showing.
+    asked: null, // What fill() has asked for since the region opened, and how it went.
     areas: [], // Its mountains.
     places: null, // Where each three-digit ZIP area is, and its nearest region.
     errors: [],
@@ -56,47 +58,64 @@ const Ski = (() => {
   // What drives that go by three-digit area are measured from.
   const startArea = () => (state.town ? `the ${state.town} area` : `the ${state.zip.slice(0, 3)} ZIP area`);
 
-  // Finds the drives from the ZIP code to the region's mountains. Colorado has them
+  // Finds the drives from the ZIP code to one region's mountains. Colorado has them
   // for its own towns, because the middle of a ZIP code can be ten miles away, and
   // for each ZIP code there and in the states around it, which is a larger file
   // that is loaded only when needed. Everything else goes by three-digit area.
-  async function locate() {
-    const { zip, region, places } = state;
-    const place = zip && places?.[zip.slice(0, 3)];
-    state.home = null;
-    if (!zip) return;
+  async function drivesTo(region, zip, town, place) {
     if (region.id === "colorado") {
+      const own = state.drives?.towns?.[town];
+      if (own) return { point: own.slice(0, 2), drives: state.drives.resorts.map((name, i) => [name, own[2][i]]) };
       const inside = ([lat, lon]) => lat > 31 && lat < 46 && lon > -115 && lon < -94;
       const exact = state.drives?.zips[zip] ? state.drives : place && inside(place) ? await driveFile("neighbors") : null;
-      const found = state.drives?.towns?.[state.town] ?? exact?.zips[zip];
-      if (found) {
-        state.home = { point: found.slice(0, 2), drives: new Map((state.drives ?? exact).resorts.map((name, i) => [name, found[2][i]])) };
-        return;
-      }
+      const found = exact?.zips[zip];
+      if (found) return { point: found.slice(0, 2), drives: exact.resorts.map((name, i) => [name, found[2][i]]) };
     }
     const far = await driveFile(`far-${region.id}`);
-    state.home = { point: place?.slice(0, 2), about: true, failed: !far,
-      drives: new Map(far?.resorts.map((name, i) => [name, far.areas[zip.slice(0, 3)]?.[i]])) };
+    return { about: true, failed: !far, drives: far?.resorts.map((name, i) => [name, far.areas[zip.slice(0, 3)]?.[i]]) ?? [] };
+  }
+
+  async function locate() {
+    const { zip, town, region, places } = state;
+    state.home = null;
+    if (!zip) return;
+    const place = places?.[zip.slice(0, 3)];
+    const parts = await Promise.all((region.parts ?? [region]).map((part) => drivesTo(part, zip, town, place)));
+    if (state.region !== region || state.zip !== zip || state.town !== town) return; // The visitor has moved on.
+    const exact = parts.find((p) => p.point);
+    state.home = { point: exact?.point ?? place?.slice(0, 2), about: !exact, failed: parts.every((p) => p.failed),
+      drives: new Map(parts.flatMap(({ about, drives }) => drives.map(([name, drive]) => [name, drive && { minutes: drive[0], miles: drive[1], about }]))) };
   }
 
   const home = () => state.home;
-  function driveTo(area) {
-    const drive = state.home?.drives.get(area.name);
-    return drive ? { minutes: drive[0], miles: drive[1], about: state.home.about } : null;
-  }
+  const driveTo = (area) => state.home?.drives.get(area.name) ?? null;
   const hasDrives = () => state.areas.some((a) => a.drive);
 
   // The region with the mountain nearest the ZIP code.
   const nearest = () => state.places?.[state.zip?.slice(0, 3)]?.[2] ?? "colorado";
   const regionOf = (name) => state.regions.find((r) => r.areas.some((a) => a.name === name))?.id;
 
+  // "All" is every region at once.
+  const findRegion = (id) => (id === "all" ? state.everywhere : state.regions.find((r) => r.id === id) ?? state.regions[0]);
+
+  const status = (text) => { $("ski-status").textContent = [...state.errors, text].filter(Boolean).join(" "); };
+  const FAILED = "The forecast couldn't be loaded.";
+
   // Shows a region. Its forecast loads the first time.
   async function openRegion(id) {
-    const region = state.regions.find((r) => r.id === id) ?? state.regions[0];
+    const region = findRegion(id);
     state.region = region;
     state.areas = region.areas;
-    $("ski-status").textContent = [...state.errors, "Loading the forecast…"].join(" ");
-    const forecast = region.areas.every((a) => a.days) ? null : Data.forecast(region.id, region.areas).catch(() => "failed");
+    state.asked = { mountains: new Set(), loading: 0, failed: false };
+    status("Loading the forecast…");
+    if (region.parts) {
+      await locate();
+      if (state.region !== region) return;
+      status(null);
+      draw(); // Which also asks for the forecasts it needs.
+      return;
+    }
+    const forecast = region.areas.every((a) => a.temps) ? null : Data.forecast(region.id, region.areas).catch(() => "failed");
     await locate();
     if (state.region !== region) return; // The visitor has moved on.
     // A slow forecast doesn't hold up everything else.
@@ -105,8 +124,34 @@ const Ski = (() => {
     const weather = await forecast;
     if (state.region !== region) return;
     if (weather && weather !== "failed") for (const area of region.areas) Object.assign(area, weather[area.name]);
-    $("ski-status").textContent = [...state.errors, weather === "failed" && "The forecast couldn't be loaded."].filter(Boolean).join(" ");
+    status(weather === "failed" && FAILED);
     draw();
+  }
+
+  // With every region showing, only the selected mountain gets its full forecast,
+  // and only the mountains in view get their daily one, because the free service
+  // limits how much a visitor can ask for in a minute.
+  async function fill() {
+    const { region, asked } = state;
+    if (!region.parts) return;
+    const levels = ["summit", "bottom"].some((fact) => recall("facts", []).includes(fact)); // Tiles that show more need more.
+    const ask = async (areas, load) => {
+      if (!areas.length) return;
+      areas.forEach((a) => asked.mountains.add(a));
+      status("Loading the forecast…");
+      asked.loading += 1;
+      const weather = await load(areas).catch(() => null);
+      asked.loading -= 1;
+      asked.failed ||= !weather;
+      if (weather) for (const area of areas) if (!area.temps) Object.assign(area, weather[area.name]);
+      if (state.region !== region || state.asked !== asked) return;
+      status(asked.loading ? "Loading the forecast…" : asked.failed && FAILED);
+      draw();
+    };
+    const full = visible().filter((a) => (levels || a.name === state.selected) && !a.temps && !asked.mountains.has(`${a.name} full`));
+    full.forEach((a) => asked.mountains.add(`${a.name} full`));
+    ask(visible().filter((a) => !full.includes(a) && !a.days && !asked.mountains.has(a)), Data.outlook);
+    ask(full, (areas) => Data.forecast(null, areas));
   }
 
   // Shortest drive first. Without drives, by name.
@@ -211,7 +256,7 @@ const Ski = (() => {
     $("edit-pass").textContent = names.length ? `Pass: ${names.join(" + ")}` : "Add ski pass";
     $("edit-zip").textContent = state.zip ? `From ${start()}` : "Add location";
     // Each region says how many of the visitor's mountains it has.
-    $("region").replaceChildren(...state.regions.map((r) => {
+    $("region").replaceChildren(...[state.everywhere, ...state.regions].map((r) => {
       const count = state.chosen.length ? r.areas.filter(passFor).length : r.areas.length;
       return h("option", { value: r.id }, `${r.name} (${count})`);
     }));
@@ -240,6 +285,7 @@ const Ski = (() => {
     openTab(offSeason() ? "tiles" : savedTab());
     Object.values(views).forEach((view) => view());
     updateLink();
+    fill();
   }
 
   function select(name) {
@@ -289,11 +335,12 @@ const Ski = (() => {
     openTab(savedTab());
     const { season, ...data } = await Data.load();
     Object.assign(state, data);
+    state.everywhere = { id: "all", name: "All regions", parts: state.regions, areas: state.regions.flatMap((r) => r.areas) };
     $("ski-season").textContent = season;
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, findRegion, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();
