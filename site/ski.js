@@ -11,6 +11,7 @@ const Ski = (() => {
     places: null, // Where each three-digit ZIP area is, and its nearest region.
     errors: [],
     passes: [],
+    tickets: null, // The rules for tickets bought through a friend, and when they were checked.
     dates: [], // The seven forecast days, "2026-12-22" first.
     drives: null, // Minutes and miles from every ZIP code in Colorado.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
