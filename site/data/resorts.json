@@ -41,7 +41,7 @@
    "url": "https://www.epicpass.com/info/peak-restricted-dates.aspx",
    "areas": {
     "Vail": {
-     "access": "10 days, shared",
+     "access": "10 days, shared with Beaver Creek and Whistler Blackcomb",
      "blackouts": [
       ["2026-11-27", "2026-11-28"],
       ["2026-12-26", "2026-12-31"],
@@ -50,7 +50,7 @@
      ]
     },
     "Beaver Creek": {
-     "access": "10 days, shared",
+     "access": "10 days, shared with Vail and Whistler Blackcomb",
      "blackouts": [
       ["2026-11-27", "2026-11-28"],
       ["2026-12-26", "2026-12-31"],
@@ -99,19 +99,19 @@
      "blackouts": []
     },
     "Snowmass": {
-     "access": "7 days, shared across the four Aspen mountains",
+     "access": "7 days, shared with Aspen Mountain, Aspen Highlands and Buttermilk",
      "blackouts": []
     },
     "Aspen Mountain": {
-     "access": "7 days, shared across the four Aspen mountains",
+     "access": "7 days, shared with Aspen Highlands, Buttermilk and Snowmass",
      "blackouts": []
     },
     "Aspen Highlands": {
-     "access": "7 days, shared across the four Aspen mountains",
+     "access": "7 days, shared with Aspen Mountain, Buttermilk and Snowmass",
      "blackouts": []
     },
     "Buttermilk": {
-     "access": "7 days, shared across the four Aspen mountains",
+     "access": "7 days, shared with Aspen Mountain, Aspen Highlands and Snowmass",
      "blackouts": []
     }
    }
@@ -163,7 +163,7 @@
    "url": "https://www.ikonpass.com/en/access-details",
    "areas": {
     "Winter Park": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -171,7 +171,7 @@
      ]
     },
     "Copper Mountain": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -179,7 +179,7 @@
      ]
     },
     "Arapahoe Basin": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -187,7 +187,7 @@
      ]
     },
     "Eldora": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
@@ -195,7 +195,7 @@
      ]
     },
     "Steamboat": {
-     "access": "2 to 4 days in all, by pass",
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
      "blackouts": [
       ["2026-12-26", "2026-12-30"],
       ["2027-01-16", "2027-01-17"],
