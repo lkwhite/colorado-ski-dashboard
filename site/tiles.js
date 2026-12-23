@@ -11,6 +11,8 @@
   let layer = "depth"; // What the map shows: measured depth or new snow.
   let shown = recall("facts", ["snow", "base", "trails", "drive"]);
 
+  let ticketsOpen = false; // Closed until the visitor asks for them.
+
   // Without the resort's own base depth, the snow station's is the nearest thing.
   const usesStation = (area) => missing(area.report?.base_in) && !missing(area.snow_depth?.inches);
 
@@ -91,6 +93,33 @@
 
   // "56 green, 52 blue, 36 black", leaving out what has none open.
   const runsText = (runs) => Object.entries(runs).filter(([, count]) => count).map(([kind, count]) => `${count} ${kind}`).join(", ");
+  // What a friend's pass gets the visitor at a mountain their own pass doesn't cover.
+  function buddyTicket(area, { name, text, url, passes, exceptions }) {
+    const limits = exceptions[area.name] ?? [];
+    const link = h("a", { href: url }, "See the rules");
+    if (limits.includes("none")) return h("p", null, h("strong", null, name), `: not accepted at ${area.name}. `, link, ".");
+    const holders = state.passes.filter((p) => passes.includes(p.id) && p.areas[area.name] && !(limits.includes("full") && p.id === "ikon-base"));
+    return h("p", null, h("strong", null, name), `: ${text} `,
+      limits.includes("unlisted") && `Ikon's list of mountains for this ticket leaves out ${area.name}, so ask before you go. `,
+      limits.includes("full") ? "Your friend needs the full Ikon Pass, not Ikon Base. " : passes.length > 0 && !limits.includes("unlisted") && "It works with Ikon and Ikon Base, but not the Session Pass. ",
+      limits.includes("window") ? "Get it at the ticket window on the day you ski. " : passes.length > 0 && "Buy it at least 24 hours ahead. ",
+      holders.map((pass) => {
+        const dates = upcomingBlackouts({ pass: pass.areas[area.name] });
+        return dates.length > 0 && `Not valid on your friend's ${pass.name} blackout dates: ${dates.join(", ")}. `;
+      }), link, ".");
+  }
+
+  function tickets(area) {
+    if (!area.tickets) return null;
+    const { url, part_day: partDay } = area.tickets;
+    const buddy = area.pass ? [] : state.tickets.buddy.filter((b) => area.families.includes(b.family));
+    return h("details", { open: ticketsOpen, ontoggle: (event) => { ticketsOpen = event.target.open; } },
+      h("summary", { "data-key": "tickets" }, buddy.length ? "Tickets and buddy passes" : "Tickets"),
+      h("p", null, "For prices, see ", h("a", { href: url }, `${area.name}'s ticket page`), "."),
+      partDay && h("p", null, h("strong", null, "Part-day tickets"), `: ${partDay}.`),
+      buddy.map((b) => buddyTicket(area, b)),
+      h("p", { class: "muted" }, `Checked ${shortDate(state.tickets.checked)}. Rules can change, so check before you buy.`));
+  }
 
   function bigTile(area) {
     const { report } = area;
@@ -112,6 +141,7 @@
       h("p", null, report && `Reported ${shortDate(report.date)}. `, gaps.length > 0 && `We don't have the resort's ${list}. `,
         h("a", { href: area.status_url }, `See ${area.name}'s own page`), "."),
       history(area),
+      tickets(area),
       h("button", { "data-key": "first", "aria-pressed": String(first), onclick: set(() => remember("first", first ? null : area.name)) },
         first ? `★ Opens on ${area.name}` : `☆ Open the dashboard on ${area.name}`));
   }
