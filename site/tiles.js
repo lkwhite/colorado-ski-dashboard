@@ -343,7 +343,7 @@
       ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : [])];
     redraw(root, ...(phone.matches
       ? [top[0], ...small, ...top.slice(1), detailTiles(area)]
-      : [h("div", { class: "top-tiles" }, top), detailTiles(area), ...small]));
+      : [h("div", { class: "top-tiles" }, top, detailTiles(area)), ...small]));
     if (phone.matches) {
       // Keep the rows where they were, so that the mountain just tapped stays under the finger.
       const after = rows();

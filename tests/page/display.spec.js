@@ -86,3 +86,20 @@ test("the page works from the keyboard, and focus isn't lost", async ({ site, pa
   await page.keyboard.press("Tab");
   expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
 });
+
+for (const width of [1000, 1280, 1440]) {
+  test(`a day without snow leaves no tall gap in the chart at ${width} pixels`, async ({ site, page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await site.visit({ pass: "epic-local", zip: "80207", weather: (places) => {
+      for (const { daily, hourly } of places) {
+        daily.snowfall_sum.fill(0);
+        hourly.snowfall.fill(0);
+      }
+      return places;
+    } });
+    for (const days of [1, 3, 7, 14]) {
+      await page.locator(`[data-key="Forecast length-${days}"]`).click();
+      expect((await page.locator(".forecast .bar-room").first().boundingBox()).height, `${days} days`).toBeLessThan(120);
+    }
+  });
+}
