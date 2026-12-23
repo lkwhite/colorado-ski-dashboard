@@ -11,8 +11,9 @@ const Ski = (() => {
     places: null, // Where each three-digit ZIP area is, and its nearest region.
     errors: [],
     passes: [],
+    seasonDays: null, // When the opening and last days were checked, and the months between seasons.
     tickets: null, // The rules for tickets bought through a friend, and when they were checked.
-    dates: [], // The seven forecast days, "2026-12-22" first.
+    dates: [], // The forecast days, "2026-12-22" first.
     drives: null, // Minutes and miles from every ZIP code in Colorado.
     chosen: [], // Ids of the visitor's passes, such as "epic-local".
     zip: null,
@@ -21,20 +22,6 @@ const Ski = (() => {
     showsOthers: false, // With a pass, whether the mountains it doesn't cover are shown too.
     selected: null, // Name of the mountain in the large tile.
   };
-
-  // Choices are kept in this browser. Private windows can refuse storage.
-  function recall(key, fallback) {
-    try {
-      return JSON.parse(localStorage.getItem(`ski.${key}`)) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  }
-  function remember(key, value) {
-    try {
-      localStorage.setItem(`ski.${key}`, JSON.stringify(value));
-    } catch { /* The choice lasts until the page closes. */ }
-  }
 
   // What the visitor's passes say about a mountain, or null if they don't cover it.
   const passFor = (area) => {
@@ -132,6 +119,26 @@ const Ski = (() => {
     const weekend = date && ["Sat", "Sun"].includes(weekday(date));
     return [(weekend && early) || open, close].map((t) => clock(`2026-01-01T${t}`));
   }
+
+  const today = () => state.dates[0] ?? new Date().toLocaleDateString("en-CA"); // "2026-12-22"
+  // Whether a mountain is shut for the summer. Its own report comes first, because
+  // resorts extend seasons. Then its planned days, then the months when nearly all are shut.
+  function closed({ plan, report }) {
+    if (!state.seasonDays) return false;
+    const now = today();
+    const yesterday = new Date(Date.parse(now) - 864e5).toISOString().slice(0, 10);
+    if (report?.date >= yesterday && (report.trails_open || report.lifts_open)) return false;
+    const [start, end] = state.seasonDays.off_season;
+    if (plan?.first > now) return true;
+    if (now > end || plan?.first > start) return false; // Next winter has begun.
+    return now >= start || Boolean(plan?.last < now && !plan.may_open_later);
+  }
+  // The planned last day is kept off the page until spring, when it starts to matter.
+  const lastDay = (area) => (area.plan && today() >= state.seasonDays.last_shown_from && today() <= state.seasonDays.off_season[1] ? area.plan.last : null);
+  const firstDay = (area) => (area.plan?.first > today() ? area.plan.first : null);
+  // Nothing that's showing is open, so the page has no snow or lifts to compare.
+  const offSeason = () => visible().every(closed);
+
   const weekday = (date) => wallClock(date, { weekday: "short" });
   const shortDate = (date) => wallClock(date, { month: "short", day: "numeric" });
   function duration({ minutes, about }) {
@@ -171,28 +178,6 @@ const Ski = (() => {
     return text[0].toUpperCase() + text.slice(1);
   }
 
-  // h("p", { class: "muted" }, "text", node) builds an element. Text is never
-  // read as HTML, because some of it comes from outside feeds.
-  const SVG_TAGS = new Set(["svg", "path", "rect", "circle", "ellipse", "text", "line"]);
-  function h(tag, props, ...children) {
-    const node = SVG_TAGS.has(tag) ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
-    for (const [key, value] of Object.entries(props ?? {})) {
-      if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
-      else if (key === "checked" || key === "value") node[key] = value;
-      else if (value !== false && !missing(value)) node.setAttribute(key, value === true ? "" : value);
-    }
-    node.append(...children.flat(2).filter((c) => c !== null && c !== undefined && c !== false));
-    return node;
-  }
-
-  // Redrawing replaces the control that was just used, so put the focus back
-  // on its replacement, which has the same data-key.
-  function redraw(root, ...nodes) {
-    const key = root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
-    root.replaceChildren(...nodes);
-    if (key) root.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
-  }
-
   const CLOUD = "M7 14a4 4 0 0 1 0-8a5.5 5.5 0 0 1 10.5 1.2A3.5 3.5 0 0 1 17 14z";
   const ICONS = {
     sun: "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",
@@ -207,12 +192,6 @@ const Ski = (() => {
     return h("svg", { viewBox: "0 0 24 24", class: "icon", role: "img", "aria-label": sky(code) },
       name && h("path", { d: ICONS[name] }));
   }
-
-  // A row of buttons where one is on.
-  const choices = (label, options, current, pick) => h("div", { class: "choices", role: "group", "aria-label": label },
-    options.map(([value, text]) => h("button", {
-      "data-key": `${label}-${value}`, "aria-pressed": String(value === current), onclick: () => pick(value),
-    }, text)));
 
   // The link carries the passes and the mountain, never the starting point.
   function updateLink() {
@@ -246,9 +225,12 @@ const Ski = (() => {
     const names = visible().map((a) => a.name);
     if (!names.includes(state.selected)) {
       const first = recall("first", null);
-      state.selected = names.includes(first) ? first : [...mine()].sort(byDrive)[0].name;
+      state.selected = names.includes(first) ? first : [...mine()].sort((a, b) => closed(a) - closed(b) || byDrive(a, b))[0].name;
     }
     drawHeader();
+    // The table and the tile choices are all about snow and lifts.
+    $("ski-tabs").hidden = $("tile-facts").hidden = offSeason();
+    openTab(offSeason() ? "tiles" : recall("tab", "tiles"));
     Object.values(views).forEach((view) => view());
     updateLink();
   }
@@ -263,11 +245,13 @@ const Ski = (() => {
       button.setAttribute("aria-pressed", String(button.dataset.tab === name));
     }
     for (const panel of document.querySelectorAll(".ski-view")) panel.hidden = panel.id !== `ski-${name}`;
-    remember("tab", name);
   }
 
   for (const button of document.querySelectorAll("#ski-tabs button")) {
-    button.addEventListener("click", () => openTab(button.dataset.tab));
+    button.addEventListener("click", () => {
+      openTab(button.dataset.tab);
+      remember("tab", button.dataset.tab);
+    });
   }
   $("others").addEventListener("click", () => {
     state.showsOthers = !state.showsOthers;
@@ -300,7 +284,7 @@ const Ski = (() => {
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();

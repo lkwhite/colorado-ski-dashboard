@@ -4,6 +4,7 @@
 // the rest are files in data/ that the publish workflow writes.
 const Data = (() => {
   const FORECAST = "https://api.open-meteo.com/v1/forecast";
+  const DAYS = 14; // The forecast service has up to 16, but counts more than 14 as extra requests.
   const KEEP = 60 * 60 * 1000; // Reuse a forecast for an hour, which spares the free service.
   const CACHE = "ski.forecast"; // Followed by the region.
 
@@ -23,7 +24,7 @@ const Data = (() => {
       latitude: points.map((p) => p.lat).join(","), longitude: points.map((p) => p.lon).join(","),
       elevation: points.map((p) => Math.round(p.feet / 3.28084)).join(","),
       temperature_unit: "fahrenheit", wind_speed_unit: "mph", precipitation_unit: "inch",
-      timezone: "auto", forecast_days: 7, ...fields,
+      timezone: "auto", forecast_days: DAYS, ...fields,
     });
     return [await json(`${FORECAST}?${params}`)].flat(); // One point comes back bare.
   }
@@ -58,12 +59,12 @@ const Data = (() => {
     hours: Object.fromEntries(hourly.time.map((time, n) => [time, hourly.temperature_2m[n]]).filter(([time], n) => n % 3 === 0 && time.startsWith(date))),
   }]));
 
-  // The week's forecast for one region's mountains, by name.
+  // The forecast for one region's mountains, by name.
   async function forecast(region, resorts) {
     const cache = `${CACHE}.${region}`;
     try {
       const saved = JSON.parse(localStorage.getItem(cache));
-      if (Date.now() - saved.at < KEEP && resorts.every((r) => saved.areas[r.name])) return saved.areas;
+      if (Date.now() - saved.at < KEEP && resorts.every((r) => saved.areas[r.name]?.days.length === DAYS)) return saved.areas;
     } catch { /* Nothing usable is saved. */ }
     const at = (feet) => (r) => ({ lat: r.lat, lon: r.lon, feet: feet(r) });
     const levels = { daily: "temperature_2m_max,temperature_2m_min", hourly: "temperature_2m" };
@@ -91,9 +92,9 @@ const Data = (() => {
     const regions = await file("regions");
     const names = [...new Set(regions.flatMap((r) => [r.resorts, r.slopes]))];
     const loading = Object.fromEntries(names.map((name) => [name, file(name)]));
-    const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places"), "Ticket details": file("tickets") };
+    const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places"), "Ticket details": file("tickets"), "Opening and last days": file("season-days") };
     const answers = await Promise.allSettled(Object.values(sources));
-    const [drives, snow, reports, places, tickets] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
+    const [drives, snow, reports, places, tickets, seasonDays] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
     const errors = Object.keys(sources).filter((_, i) => answers[i].status === "rejected").map((name) => `${name} couldn't be loaded.`);
 
     const passes = [];
@@ -126,12 +127,13 @@ const Data = (() => {
         return {
           ...resort, report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
           tickets: tickets?.mountains[resort.name] ?? null,
+          plan: seasonDays?.areas[resort.name] ?? null,
           snow_depth: history?.length ? { ...history.at(-1), history } : null,
           families: [...new Set(passes.filter((p) => p.areas[resort.name]).map((p) => p.family))],
         };
       });
     }
-    return { season: loaded[0].season, passes, regions: loaded, drives, places, tickets, errors };
+    return { season: loaded[0].season, passes, regions: loaded, drives, places, tickets, seasonDays, errors };
   }
 
   return { load, forecast, file };
