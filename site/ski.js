@@ -11,6 +11,7 @@ const Ski = (() => {
     places: null, // Where each three-digit ZIP area is, and its nearest region.
     errors: [],
     passes: [],
+    seasonDays: null, // When the opening and last days were checked, and the months between seasons.
     tickets: null, // The rules for tickets bought through a friend, and when they were checked.
     dates: [], // The forecast days, "2026-12-22" first.
     drives: null, // Minutes and miles from every ZIP code in Colorado.
@@ -111,6 +112,26 @@ const Ski = (() => {
     const weekend = date && ["Sat", "Sun"].includes(weekday(date));
     return [(weekend && early) || open, close].map((t) => clock(`2026-01-01T${t}`));
   }
+
+  const today = () => state.dates[0] ?? new Date().toLocaleDateString("en-CA"); // "2026-12-22"
+  // Whether a mountain is shut for the summer. Its own report comes first, because
+  // resorts extend seasons. Then its planned days, then the months when nearly all are shut.
+  function closed({ plan, report }) {
+    if (!state.seasonDays) return false;
+    const now = today();
+    const yesterday = new Date(Date.parse(now) - 864e5).toISOString().slice(0, 10);
+    if (report?.date >= yesterday && (report.trails_open || report.lifts_open)) return false;
+    const [start, end] = state.seasonDays.off_season;
+    if (plan?.first > now) return true;
+    if (now > end || plan?.first > start) return false; // Next winter has begun.
+    return now >= start || Boolean(plan?.last < now && !plan.may_open_later);
+  }
+  // The planned last day is kept off the page until spring, when it starts to matter.
+  const lastDay = (area) => (area.plan && today() >= state.seasonDays.last_shown_from && today() <= state.seasonDays.off_season[1] ? area.plan.last : null);
+  const firstDay = (area) => (area.plan?.first > today() ? area.plan.first : null);
+  // Nothing that's showing is open, so the page has no snow or lifts to compare.
+  const offSeason = () => visible().every(closed);
+
   const weekday = (date) => wallClock(date, { weekday: "short" });
   const shortDate = (date) => wallClock(date, { month: "short", day: "numeric" });
   function duration({ minutes, about }) {
@@ -197,9 +218,12 @@ const Ski = (() => {
     const names = visible().map((a) => a.name);
     if (!names.includes(state.selected)) {
       const first = recall("first", null);
-      state.selected = names.includes(first) ? first : [...mine()].sort(byDrive)[0].name;
+      state.selected = names.includes(first) ? first : [...mine()].sort((a, b) => closed(a) - closed(b) || byDrive(a, b))[0].name;
     }
     drawHeader();
+    // The table and the tile choices are all about snow and lifts.
+    $("ski-tabs").hidden = $("tile-facts").hidden = offSeason();
+    openTab(offSeason() ? "tiles" : recall("tab", "tiles"));
     Object.values(views).forEach((view) => view());
     updateLink();
   }
@@ -214,11 +238,13 @@ const Ski = (() => {
       button.setAttribute("aria-pressed", String(button.dataset.tab === name));
     }
     for (const panel of document.querySelectorAll(".ski-view")) panel.hidden = panel.id !== `ski-${name}`;
-    remember("tab", name);
   }
 
   for (const button of document.querySelectorAll("#ski-tabs button")) {
-    button.addEventListener("click", () => openTab(button.dataset.tab));
+    button.addEventListener("click", () => {
+      openTab(button.dataset.tab);
+      remember("tab", button.dataset.tab);
+    });
   }
   $("others").addEventListener("click", () => {
     state.showsOthers = !state.showsOthers;
@@ -251,7 +277,7 @@ const Ski = (() => {
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, nearest, regionOf, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();
