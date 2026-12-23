@@ -1,19 +1,24 @@
 // The published site as a visitor gets it.
 const { test, expect } = require("playwright/test");
 
-// The forecast service allows 600 mountains' forecasts a minute from one address,
-// and a visit to every region uses more than half of them.
-test.beforeEach(async ({ browserName }, info) => {
-  if (browserName === "chromium" && !info.retry) return;
-  info.setTimeout(info.timeout + 65_000);
-  await new Promise((done) => { setTimeout(done, 61_000); });
+// The forecast service allows 600 mountains' forecasts a minute from one address, and
+// a visit to every region uses more than half of them. So one engine visits them all
+// and the others only open the page, and a second try waits for the limit to pass.
+test.beforeEach(async ({}, info) => {
+  if (!info.retry) return;
+  info.setTimeout(info.timeout + 125_000);
+  await new Promise((done) => { setTimeout(done, 120_000); });
 });
 
-test("every region loads with a forecast for every mountain", async ({ page }) => {
+test("every region loads with a forecast for every mountain", async ({ page, browserName }) => {
   const errors = [];
   const forecasts = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  page.on("request", (request) => { if (request.url().includes("api.open-meteo.com")) forecasts.push(request.url()); });
+  page.on("request", (request) => {
+    if (!request.url().includes("api.open-meteo.com")) return;
+    forecasts.push(request.url());
+    console.log("Asked for a forecast");
+  });
 
   // The run's log says how the forecast service answered.
   page.on("requestfinished", async (request) => {
@@ -31,7 +36,7 @@ test("every region loads with a forecast for every mountain", async ({ page }) =
   const regions = await page.locator("#region option").evaluateAll((options) => options.map((o) => o.value));
   expect(regions.length).toBeGreaterThanOrEqual(6);
 
-  for (const region of regions) {
+  for (const region of browserName === "chromium" ? regions : regions.slice(0, 1)) {
     await page.locator("#region").selectOption(region);
     await expect(page.locator("#ski-status"), `${region}: what the page says is missing`).toHaveText("");
     if (await page.locator(".openings").count()) { // Every mountain here is closed for the summer.

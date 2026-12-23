@@ -40,7 +40,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/runs?branch=main&status=success&per_page=1" -q '.workflow_runs[0].id')
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/runs?branch=main&per_page=30" -q '[.workflow_runs[] | select(.conclusion == "success")][0].id')
           python build/live.py "$last"
       - name: Save the counts
         if: always() && github.event_name == 'schedule'

@@ -24,6 +24,12 @@ class Live(unittest.TestCase):
         self.assertFalse(live.apart([(20, 22), (30, 60), (10, 12)]))
         self.assertTrue(live.apart([(-7, 20), (0, 30), (10, 12)]))  # As if one were in Celsius
 
+    def test_a_newer_page_than_expected_is_fine(self):
+        self.assertTrue(live.up_to_date("102", "101"))
+        self.assertTrue(live.up_to_date("101", "101"))
+        self.assertFalse(live.up_to_date("99", "101"))
+        self.assertFalse(live.up_to_date(None, "101"))
+
     def test_old_passes(self):
         self.assertFalse(live.stale("2026-12-22", date(2027, 2, 1), 60))
         self.assertTrue(live.stale("2026-12-22", date(2027, 3, 1), 60))

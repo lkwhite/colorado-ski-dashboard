@@ -57,6 +57,11 @@ def get(path):
     return fetch_json(f"{SITE}data/{path}.json?t={int(time.time())}")
 
 
+def up_to_date(version, expected):
+    """Versions are the numbers of publish runs. A newer one can go live while this runs."""
+    return not expected or bool(version and version.isdigit() and int(version) >= int(expected))
+
+
 def published_version(expected):
     """The live page's version. After a publish, it can take a few minutes to appear."""
     for attempt in range(8):
@@ -64,7 +69,7 @@ def published_version(expected):
         with urllib.request.urlopen(request, timeout=60) as response:
             found = re.search(r'data-version="([^"]+)"', response.read().decode("utf-8"))
         version = found and found[1]
-        if not expected or version == expected:
+        if up_to_date(version, expected):
             return version
         if attempt < 7:
             time.sleep(45)
@@ -143,7 +148,7 @@ def main(arguments):
     problems, notes = [], []
 
     version = published_version(expected)
-    if expected and version != expected:
+    if not up_to_date(version, expected):
         problems.append(f"The live page is version {version}, but the last publish was {expected}.")
 
     snow, reports = get("snow"), get("reports")
