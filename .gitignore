@@ -3,3 +3,4 @@ site/data/reports.json
 site/data/snow.json
 __pycache__/
 .DS_Store
+_site/

@@ -61,9 +61,11 @@ jobs:
       - name: Show what was fetched
         run: python build/summary.py
 
+      - name: Put the page in one file
+        run: python build/bundle.py ${{ github.run_id }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v5

@@ -12,7 +12,9 @@ const Data = (() => {
     if (!response.ok) throw new Error(`${url} answered ${response.status}`);
     return response.json();
   }
-  const file = (name) => json(`data/${name}.json`);
+  // The published page has a version, so that a browser's old copy of the data isn't reused after an update.
+  const { version } = document.documentElement.dataset;
+  const file = (name) => json(`data/${name}.json${version ? `?v=${version}` : ""}`);
 
   const inches = (value, unit) => (missing(value) ? null : Math.round((10 * value) / ({ cm: 2.54, mm: 25.4 }[unit] ?? 1)) / 10);
 
@@ -102,5 +104,5 @@ const Data = (() => {
     return { season, passes, areas, drives, errors };
   }
 
-  return { load };
+  return { load, file };
 })();

@@ -1,7 +1,7 @@
 "use strict";
 
 // The photo behind the page, its on/off switch, and the credit each photo's
-// license asks for. photos/photos.json lists the photos and their credits.
+// license asks for. data/photos.json lists the photos and their credits.
 const Photos = (() => {
   const { recall, remember, h } = Ski;
   const toggle = $("photos-on");
@@ -45,7 +45,7 @@ const Photos = (() => {
 
   async function load() {
     try {
-      photos = await (await fetch("photos/photos.json")).json();
+      photos = await Data.file("photos");
     } catch {
       return; // The page works without photos.
     }

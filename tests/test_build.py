@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
 
+import bundle  # noqa: E402
 import drives  # noqa: E402
 import reports  # noqa: E402
 import slopes  # noqa: E402
@@ -107,6 +108,14 @@ class Slopes(unittest.TestCase):
                 (("north", .411), ("east", .129), ("south", .195), ("west", .265))}}
         found = slopes.slopes([{"name": "Vail"}], {"ski_areas": [area], "data_updated_at": "2026-12-19T11:18:44Z"})
         self.assertEqual(found["areas"]["Vail"], {"north": 41, "east": 13, "south": 20, "west": 26})
+
+
+class Page(unittest.TestCase):
+    def test_published_page_is_one_file(self):
+        page = bundle.bundle(ROOT / "site", "7")
+        self.assertIn('data-version="7"', page)
+        self.assertNotIn("<script src", page)
+        self.assertNotIn('rel="stylesheet"', page)
 
 
 if __name__ == "__main__":

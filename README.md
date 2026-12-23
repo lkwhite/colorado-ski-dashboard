@@ -52,7 +52,7 @@ Run `python3 build/slopes.py` to refresh the slope directions.
   OpenSkiMap and OpenStreetMap. `site/data/slopes.json` and `drives.json` are available
   under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Photos:** Wikimedia Commons, each under its own open license. The page credits every
-  photo it shows, and `site/photos/photos.json` lists them all.
+  photo it shows, and `site/data/photos.json` lists them all.
 - **ZIP code locations:** US Census Bureau, from
   [us-zips](https://www.npmjs.com/package/us-zips) (MIT, © 2021 Blake Knight).
 - **Typeface:** Barlow, under the SIL Open Font License (`site/fonts/OFL.txt`).
