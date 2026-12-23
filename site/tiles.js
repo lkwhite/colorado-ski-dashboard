@@ -11,10 +11,13 @@
   let layer = "depth"; // What the map shows: measured depth or new snow.
   let shown = recall("facts", ["snow", "base", "trails", "drive"]);
 
+  // Without the resort's own base depth, the snow station's is the nearest thing.
+  const usesStation = (area) => missing(area.report?.base_in) && !missing(area.snow_depth?.inches);
+
   // What a small tile can show.
   const FACTS = {
     snow: ["New snow", (a) => snowText(snowOver(a, days()))],
-    base: ["Base depth", (a) => snowText(a.report?.base_in, 0)],
+    base: ["Base depth", (a) => (usesStation(a) ? `${snowText(a.snow_depth.inches, 0)} at station` : snowText(a.report?.base_in, 0))],
     trails: ["Trails open", (a) => (a.report?.trails ? percent(a.report.trails_open, a.report.trails) : "n/a")],
     lifts: ["Lifts open", (a) => (a.report?.lifts ? `${a.report.lifts_open} of ${a.report.lifts}` : "n/a")],
     drive: ["Drive", (a) => (a.drive ? `${duration(a.drive)}, ${a.drive.miles} mi` : "n/a")],
@@ -86,14 +89,18 @@
   function bigTile(area) {
     const { report } = area;
     const first = recall("first", null) === area.name;
-    const share = (open, all) => stat(open[0], all ? percent(report[open[1]], all) : "n/a", all && `${report[open[1]]} of ${all}`, all && report[open[1]] / all);
+    const share = (label, open, all) => all && stat(label, percent(open, all), `${open} of ${all}`, open / all);
+    const gaps = Object.entries({ "base depth": report?.base_in, "24-hour snow": report?.last_24h_in, "trails open": report?.trails, "lifts open": report?.lifts })
+      .filter(([, value]) => missing(value)).map(([name]) => name);
+    const list = gaps.length > 1 ? `${gaps.slice(0, -1).join(", ")} and ${gaps.at(-1)}` : gaps[0];
     return h("section", { class: "tile selected", "aria-label": "Selected mountain" },
       h("div", null, h("h2", null, area.name), h("p", null, passText(area))),
       mountain(area),
       h("dl", { class: "stats" },
-        stat("Base depth", snowText(report?.base_in, 0)), stat("Last 24 hours", snowText(report?.last_24h_in, 0)),
-        share(["Trails open", "trails_open"], report?.trails), share(["Lifts open", "lifts_open"], report?.lifts)),
-      h("p", null, report ? `Reported ${shortDate(report.date)}. ` : "This mountain's report isn't collected here. ",
+        usesStation(area) ? stat("Snow station depth", snowText(area.snow_depth.inches, 0)) : !missing(report?.base_in) && stat("Base depth", snowText(report.base_in, 0)),
+        !missing(report?.last_24h_in) && stat("Last 24 hours", snowText(report.last_24h_in, 0)),
+        share("Trails open", report?.trails_open, report?.trails), share("Lifts open", report?.lifts_open, report?.lifts)),
+      h("p", null, report && `Reported ${shortDate(report.date)}. `, gaps.length > 0 && `We don't have the resort's ${list}. `,
         h("a", { href: area.status_url }, `See ${area.name}'s own page`), "."),
       history(area),
       h("button", { "data-key": "first", "aria-pressed": String(first), onclick: set(() => remember("first", first ? null : area.name)) },
