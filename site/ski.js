@@ -1,6 +1,6 @@
 "use strict";
 
-// The data, the visitor's choices and the formatting that the three views
+// The data, the visitor's choices and the formatting that the two views
 // share, and the tabs between them. Uses the helpers in core.js.
 const Ski = (() => {
   const views = {}; // name -> function that redraws the view

@@ -34,6 +34,7 @@
     <button id="edit-pass"></button>
     <button id="edit-zip"></button>
     <button id="others"></button>
+    <label class="switch"><input type="checkbox" id="photos-on" autocomplete="off"> Photos</label>
     <div class="choices units" role="group" aria-label="Temperature unit">
       <button data-unit="temp" value="F">°F</button><button data-unit="temp" value="C">°C</button>
     </div>
@@ -41,14 +42,12 @@
       <button data-unit="snow" value="in">in</button><button data-unit="snow" value="cm">cm</button>
     </div>
     <div id="ski-tabs" class="choices" role="group" aria-label="View">
-      <button data-tab="tiles">Tiles</button><button data-tab="week">Week grid</button><button data-tab="tableview">Table</button>
+      <button data-tab="tiles">Tiles</button><button data-tab="tableview">Table</button>
     </div>
-    <div id="photo-controls"></div>
   </header>
   <p id="ski-status" role="status">Loading ski conditions…</p>
   <div id="ski" hidden>
     <div id="ski-tiles" class="ski-view"></div>
-    <div id="ski-week" class="ski-view" hidden></div>
     <div id="ski-tableview" class="ski-view" hidden>
       <div class="filters">
         <label>Day <select id="ski-day" autocomplete="off" disabled></select></label>
@@ -68,7 +67,7 @@
       <a href="https://github.com/dhimmel/openskistats">OpenSkiStats</a> and <a href="https://openskimap.org/">OpenSkiMap</a> (ODbL),
       from map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>
       (<a href="https://www.openstreetmap.org/fixthemap">fix the map</a>).</p>
-    <div id="photo-credits"></div>
+    <p id="photo-credit"></p>
     <p>An unofficial page, not connected with any resort or pass. Check with the resort before you go:
       hours, parking, access and blackout dates for <span id="ski-season"></span> were copied by hand and can change.</p>
   </footer>
@@ -79,7 +78,6 @@
 <script src="photos.js"></script>
 <script src="tiles.js"></script>
 <script src="map.js"></script>
-<script src="week.js"></script>
 <script src="table.js"></script>
 <script src="setup.js"></script>
 </body>
