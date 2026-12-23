@@ -4,7 +4,7 @@ name: Check the live site
 # GitHub emails the person who last edited this schedule when a run fails.
 on:
   schedule:
-    - cron: "47 14 * * *" # UTC. Morning in Colorado, after a refresh.
+    - cron: "53 14 * * *" # UTC. Morning in Colorado, after a refresh.
   workflow_run:
     workflows: [Publish]
     types: [completed]
