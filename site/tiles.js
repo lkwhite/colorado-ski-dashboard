@@ -32,6 +32,9 @@
     blackout: ["Next blackout", (a) => upcomingBlackouts(a)[0] ?? "None"],
   };
 
+  // On a phone the other mountains come right after the selected one, in rows that scroll sideways.
+  const phone = matchMedia("(max-width: 820px)");
+
   const days = () => (length === 1 ? [date] : state.dates.slice(0, length));
   const dayName = (d) => (d === state.dates[0] ? "Today" : weekday(d));
   const period = () => (length === 1 ? dayName(date).replace("Today", "today") : `next ${length} days`);
@@ -88,6 +91,9 @@
       !missing(share) && h("div", { class: "meter", "aria-hidden": "true" }, h("div", { style: `width: ${100 * share}%` })));
   }
 
+  // "56 green, 52 blue, 36 black", leaving out what has none open.
+  const runsText = (runs) => Object.entries(runs).filter(([, count]) => count).map(([kind, count]) => `${count} ${kind}`).join(", ");
+
   // What a friend's pass gets the visitor at a mountain their own pass doesn't cover.
   function buddyTicket(area, { name, text, url, passes, exceptions }) {
     const limits = exceptions[area.name] ?? [];
@@ -129,7 +135,10 @@
       h("dl", { class: "stats" },
         usesStation(area) ? stat("Snow station depth", snowText(area.snow_depth.inches, 0)) : !missing(report?.base_in) && stat("Base depth", snowText(report.base_in, 0)),
         !missing(report?.last_24h_in) && stat("Last 24 hours", snowText(report.last_24h_in, 0)),
-        share("Trails open", report?.trails_open, report?.trails), share("Lifts open", report?.lifts_open, report?.lifts)),
+        !missing(report?.last_7d_in) && stat("Last 7 days", snowText(report.last_7d_in, 0)),
+        !missing(report?.season_in) && stat("This season", snowText(report.season_in, 0)),
+        share("Trails open", report?.trails_open, report?.trails), share("Lifts open", report?.lifts_open, report?.lifts),
+        report?.open_runs && h("div", { class: "runs" }, h("dt", null, "Open runs"), h("dd", null, runsText(report.open_runs)))),
       h("p", null, report && `Reported ${shortDate(report.date)}. `, gaps.length > 0 && `We don't have the resort's ${list}. `,
         h("a", { href: area.status_url }, `See ${area.name}'s own page`), "."),
       history(area),
@@ -277,15 +286,27 @@
       draw();
     };
     const group = (title, areas) => [title && h("h2", { class: "group" }, title), h("div", { class: "small-tiles" }, [...areas].sort(byDrive).map(smallTile))];
-    redraw($("ski-tiles"),
-      h("div", { class: "top-tiles" }, bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())),
-      detailTiles(area),
-      h("fieldset", { class: "checks" }, h("legend", null, "Show on tiles"), Object.entries(FACTS).map(([key, [label]]) =>
-        h("label", null, h("input", { type: "checkbox", "data-key": `fact-${key}`, checked: shown.includes(key), onchange: flip(key) }), label))),
+    redraw($("tile-facts"), h("fieldset", { class: "checks" }, h("legend", null, "Show on small tiles"), Object.entries(FACTS).map(([key, [label]]) =>
+      h("label", null, h("input", { type: "checkbox", "data-key": `fact-${key}`, checked: shown.includes(key), onchange: flip(key) }), label))));
+    const root = $("ski-tiles");
+    const rows = () => [...root.querySelectorAll(".small-tiles")];
+    const before = rows().map((row) => ({ left: row.scrollLeft, top: row.getBoundingClientRect().top }));
+    const top = [bigTile(area), forecastTile(area), SkiMap.tile(days(), period(), layer, (v) => set(() => { layer = v; })())];
+    const small = [
       ...group(others().length || state.chosen.length && mine().some((a) => a.pass) ? "On your pass" : null, mine()).filter(Boolean),
-      ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : []));
+      ...(others().length && showsOthers() ? group(`Other mountains in ${state.region.id === "colorado" ? "Colorado" : "this region"}`, others()) : [])];
+    redraw(root, ...(phone.matches
+      ? [top[0], ...small, ...top.slice(1), detailTiles(area)]
+      : [h("div", { class: "top-tiles" }, top), detailTiles(area), ...small]));
+    if (phone.matches) {
+      // Keep the rows where they were, so that the mountain just tapped stays under the finger.
+      const after = rows();
+      after.forEach((row, i) => { row.scrollLeft = before[i]?.left ?? 0; });
+      if (before[0] && before[0].top < innerHeight && before.at(-1).top > 0) scrollBy(0, after[0].getBoundingClientRect().top - before[0].top);
+    }
     Photos.draw(state.selected);
   }
 
+  phone.addEventListener("change", Ski.draw);
   Ski.views.tiles = draw;
 })();
