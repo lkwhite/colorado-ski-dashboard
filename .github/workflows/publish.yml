@@ -37,8 +37,10 @@ jobs:
         id: drives
         uses: actions/cache/restore@v6
         with:
-          path: site/data/drives.json
-          key: drives-${{ hashFiles('build/drives.py', 'build/zips.json', 'site/data/resorts.json') }}
+          path: |
+            site/data/drives.json
+            site/data/neighbors.json
+          key: drives-${{ hashFiles('build/drives.py', 'build/*zips.json', 'site/data/resorts.json') }}
       - name: Measure drive times
         id: measure
         if: steps.drives.outputs.cache-hit != 'true'
@@ -48,7 +50,9 @@ jobs:
         if: steps.measure.outcome == 'success' && steps.drives.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
-          path: site/data/drives.json
+          path: |
+            site/data/drives.json
+            site/data/neighbors.json
           key: ${{ steps.drives.outputs.cache-primary-key }}
 
       - name: Fetch resort reports

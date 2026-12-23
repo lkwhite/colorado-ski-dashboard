@@ -3,7 +3,7 @@
 // The opening questions, which the two buttons at the top of the dashboard
 // bring back, and the start of the page.
 (() => {
-  const { state, recall, remember, others, visible, draw, load } = Ski;
+  const { state, recall, remember, others, visible, locate, draw, load } = Ski;
   const ready = load();
 
   function drawPasses() {
@@ -41,18 +41,17 @@
     scrollTo(0, 0);
   }
 
-  $("setup-form").addEventListener("submit", (event) => {
+  $("setup-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const zip = $("zip").value.trim();
-    if (zip && !(state.drives ? state.drives.zips[zip] : /^\d{5}$/.test(zip))) {
-      $("zip-error").textContent = /^\d{5}$/.test(zip)
-        ? "That ZIP code isn't on the Colorado list. PO box ZIP codes aren't either, so try one nearby, or leave this empty."
-        : "Enter a five-digit ZIP code, or leave this empty.";
+    const problem = zip && !/^\d{5}$/.test(zip) ? "Enter a five-digit ZIP code, or leave this empty."
+      : !await locate(zip || null) && `${zip} isn't on the list. Check the digits, or try a ZIP code nearby if it's only for PO boxes.`;
+    if (problem) {
+      $("zip-error").textContent = problem;
       $("zip").focus();
       return;
     }
     state.chosen = [...document.querySelectorAll("#pass-choices input:checked")].map((input) => input.value).filter(Boolean);
-    state.zip = zip || null;
     state.selected = null; // Open on the favorite or the nearest one.
     remember("passes", state.chosen);
     remember("zip", state.zip);
@@ -66,16 +65,17 @@
   $("edit-pass").addEventListener("click", () => ask("pass"));
   $("edit-zip").addEventListener("click", () => ask("zip"));
 
-  ready.then(() => {
+  ready.then(async () => {
     // A shared link says which passes and mountain to show. It isn't saved over the visitor's own answers.
     const link = new URLSearchParams(location.search);
     const known = (ids) => ids.filter((id) => state.passes.some((p) => p.id === id));
     const saved = recall("passes", null);
-    state.zip = recall("zip", null);
+    await locate(recall("zip", null));
+    state.showsOthers = recall("others", false);
     const linked = link.has("pass") || link.has("mountain");
     state.chosen = known(linked ? (link.get("pass") ?? "").split(",") : saved ?? []);
     if (state.areas.some((a) => a.name === link.get("mountain"))) state.selected = link.get("mountain");
-    if (linked && others().some((a) => a.name === state.selected) && !visible().some((a) => a.name === state.selected)) remember("others", true);
+    if (linked && others().some((a) => a.name === state.selected) && !visible().some((a) => a.name === state.selected)) state.showsOthers = true;
     if (linked || saved) show();
     else ask("start", true);
   }).catch((error) => {

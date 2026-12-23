@@ -98,8 +98,13 @@ class Drives(unittest.TestCase):
     def test_closed_passes_are_avoided(self):
         self.assertEqual(drives.ways(self.DENVER, "Snowmass"), ["Glenwood Springs", "Redstone"])
         self.assertEqual(drives.ways(self.DENVER, "Crested Butte")[0], "East of Gunnison")
-        self.assertEqual(drives.ways((40.398, -105.615), "Winter Park"), ["Lyons"])  # Estes Park
+        self.assertEqual(drives.ways((40.398, -105.615), "Vail"), ["Lyons"])  # Estes Park
+        self.assertEqual(drives.ways((40.398, -105.615), "Winter Park"), ["Empire"])
+        self.assertEqual(drives.ways((41.14, -104.82), "Granby Ranch"), ["Empire", "Walden"])  # Cheyenne
         self.assertEqual(drives.ways(self.DENVER, "Vail"), [None])
+
+    def test_new_mexico_uses_its_own_roads(self):
+        self.assertEqual(drives.ways((35.08, -106.65), "Purgatory"), [None])
 
     def test_neighbors_drive_straight_there(self):
         self.assertEqual(drives.ways((39.213, -106.943), "Snowmass"), [None])

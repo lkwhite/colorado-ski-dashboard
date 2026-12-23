@@ -2,7 +2,8 @@
 
 Snow, forecasts, blackout dates, drive times and parking for 26 Colorado ski
 mountains. Visitors say which Epic or Ikon pass they have and their ZIP code,
-or skip both. Their pass decides which mountains come first, not which they can see.
+or skip both. With a pass, its mountains show first and one button
+adds the rest.
 
 It is a static site: `site/` is what gets published, with no server behind it.
 
@@ -17,7 +18,7 @@ After that it republishes with fresh snow data several times a day, and whenever
 
 ## Run it on your computer
 
-    python3 build/drives.py    # once; takes about a minute
+    python3 build/drives.py    # once; takes about five minutes
     python3 build/reports.py
     python3 build/snow.py
     python3 -m http.server 8000 --directory site
@@ -44,8 +45,8 @@ Run `python3 build/slopes.py` to refresh the slope directions.
   republishing their pages. To take a mountain's numbers off the site, set its
   `report_key` to `null` in `resorts.json`.
 - **Snow stations:** USDA NRCS SNOTEL, at the nearest suitable station.
-- **Drive times:** [OSRM](https://project-osrm.org/), measured once for every Colorado
-  ZIP code and then looked up in the browser. They ignore traffic, and are routed
+- **Drive times:** [OSRM](https://project-osrm.org/), measured once for every ZIP
+  code in Colorado and the seven states that touch it, and then looked up in the browser. They ignore traffic, and are routed
   around Independence, Cottonwood and Kebler passes and Trail Ridge Road, which close
   for winter.
 - **Slope directions:** [OpenSkiStats](https://github.com/dhimmel/openskistats), from

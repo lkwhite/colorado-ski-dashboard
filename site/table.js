@@ -2,7 +2,7 @@
 
 // The table view: every number for one day, sortable by column.
 (() => {
-  const { state, visible, minesFirst, dayOf, feet, percent, shortDate, duration, snowOver, blackedOut, blackoutText, families } = Ski;
+  const { state, visible, minesFirst, home, dayOf, feet, percent, shortDate, duration, snowOver, blackedOut, blackoutText, families } = Ski;
   let sort = { key: "name", descending: false };
 
   const day = (area) => dayOf(area, $("ski-day").value);
@@ -34,7 +34,7 @@
       note: (a) => (a.drive ? `${a.drive.miles} mi` : "") },
   ];
 
-  const columns = () => COLUMNS.filter((c) => state.zip || c.key !== "drive");
+  const columns = () => COLUMNS.filter((c) => home() || c.key !== "drive");
 
   function sorted() {
     const { value } = COLUMNS.find((c) => c.key === sort.key);

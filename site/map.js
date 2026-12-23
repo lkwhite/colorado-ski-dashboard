@@ -72,7 +72,9 @@ const SkiMap = (() => {
     const value = (a) => (layer === "depth" ? a.snow_depth?.inches : snowOver(a, days));
     const text = (a) => snowText(value(a), layer === "depth" ? 0 : 1);
     const most = Math.max(layer === "depth" ? 30 : 12, ...areas.map((a) => value(a) ?? 0));
-    const start = home();
+    // A start far outside the state would shrink the mountains to a dot, so the map keeps to Denver.
+    const from = home();
+    const start = from && from[0] > 36 && from[0] < 42 && from[1] > -110 && from[1] < -101 ? from : null;
     const chosen = areas.find((a) => a.name === state.selected);
     const at = fit([start ?? DENVER, ...[chosen, ...mine()].map((a) => [a.lat, a.lon])]);
 
