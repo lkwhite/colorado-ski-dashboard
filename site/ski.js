@@ -8,7 +8,7 @@ const Ski = (() => {
     regions: [],
     everywhere: null, // A region made of all the others.
     region: null, // The one that is showing.
-    asked: new Set(), // What fill() has asked for since the region opened.
+    asked: null, // What fill() has asked for since the region opened, and how it went.
     areas: [], // Its mountains.
     places: null, // Where each three-digit ZIP area is, and its nearest region.
     errors: [],
@@ -97,7 +97,7 @@ const Ski = (() => {
     const region = findRegion(id);
     state.region = region;
     state.areas = region.areas;
-    state.asked = new Set();
+    state.asked = { mountains: new Set(), loading: 0, failed: false };
     status("Loading the forecast…");
     if (region.parts) {
       await locate();
@@ -128,17 +128,20 @@ const Ski = (() => {
     const levels = ["summit", "bottom"].some((fact) => recall("facts", []).includes(fact)); // Tiles that show more need more.
     const ask = async (areas, load) => {
       if (!areas.length) return;
-      areas.forEach((a) => asked.add(a));
+      areas.forEach((a) => asked.mountains.add(a));
       status("Loading the forecast…");
+      asked.loading += 1;
       const weather = await load(areas).catch(() => null);
+      asked.loading -= 1;
+      asked.failed ||= !weather;
       if (weather) for (const area of areas) if (!area.temps) Object.assign(area, weather[area.name]);
       if (state.region !== region || state.asked !== asked) return;
-      status(!weather && FAILED);
+      status(asked.loading ? "Loading the forecast…" : asked.failed && FAILED);
       draw();
     };
-    const full = visible().filter((a) => (levels || a.name === state.selected) && !a.temps && !asked.has(`${a.name} full`));
-    full.forEach((a) => asked.add(`${a.name} full`));
-    ask(visible().filter((a) => !full.includes(a) && !a.days && !asked.has(a)), Data.outlook);
+    const full = visible().filter((a) => (levels || a.name === state.selected) && !a.temps && !asked.mountains.has(`${a.name} full`));
+    full.forEach((a) => asked.mountains.add(`${a.name} full`));
+    ask(visible().filter((a) => !full.includes(a) && !a.days && !asked.mountains.has(a)), Data.outlook);
     ask(full, (areas) => Data.forecast(null, areas));
   }
 
