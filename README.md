@@ -46,7 +46,7 @@ Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 - **Trails, lifts, base depth and recent and season snow:** the resorts' own reports, collected by
   [ski-run-scraper](https://github.com/jacobschulman/ski-run-scraper). It has nothing
   for Winter Park, Snowmass or the mountains on neither pass, and only 24-hour
-  snow for the other three Aspen mountains. Eldora's base depth and 24-hour snow come from
+  snow for the other three Aspen mountains. Eldora's base depth and snowfall come from
   [its own daily report](https://api.eldora.com/api/v1/dor/agent-friendly/snow-reports), which
   doesn't count open trails or lifts. Some resorts' terms ban collecting or
   republishing their pages. To take a mountain's numbers off the site, set its

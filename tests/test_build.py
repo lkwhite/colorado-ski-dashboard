@@ -200,6 +200,8 @@ Base Depth: 21
         self.assertEqual(reports.eldora(self.ELDORA.replace("Base Depth: 21", "Base Depth: "), dates), {"date": "2026-12-22", "last_24h_in": 1})
         self.assertEqual(reports.eldora(self.ELDORA, ["2026-12-25", "2026-12-24"]), {})
         self.assertEqual(reports.eldora("Down for maintenance", dates), {})
+        longer = self.ELDORA + "7 Day Total: 1 inches\nSeason Total: 24 inches\n"  # A week can't have less than its last two days.
+        self.assertEqual(reports.eldora(longer, dates), {"date": "2026-12-22", "base_in": 21, "last_24h_in": 1, "season_in": 24})
 
     def test_eldora_can_fail_or_be_switched_off(self):
         now = datetime(2026, 12, 22, 20, tzinfo=timezone.utc)

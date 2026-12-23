@@ -98,6 +98,19 @@ def days(now, zone):
     return [str(today), str(today - timedelta(days=1))]
 
 
+def totals(day, two_days, week, season):
+    """Snow over 24 hours, a week and the season.
+
+    Some send 0 for a longer period when they have no number, so a total can't be
+    less than a shorter period's.
+    """
+    if week is not None and week < max(day or 0, two_days or 0):
+        week = None
+    if season is not None and season < max(day or 0, two_days or 0, week or 0):
+        season = None
+    return {"last_24h_in": day, "last_7d_in": week, "season_in": season}
+
+
 def snow(entry, dates):
     """The file keeps a resort's last report until a new one arrives, so check its date."""
     if not isinstance(entry, dict) or entry.get("date") not in dates:
@@ -107,28 +120,30 @@ def snow(entry, dates):
     # Some send 0 with an empty range when they mean that they have no number.
     empty = base.get("inches") == 0 and base.get("range_inches") in ("0-0", "--")
     fallen = data.get("snowfall") or {}
-    day, two_days, week, season = (fallen.get(f"{period}_inches") for period in ("24hour", "48hour", "7day", "season_total"))
-    # Some send 0 for a longer period when they have no number, so a total can't be less than a shorter period's.
-    if week is not None and week < max(day or 0, two_days or 0):
-        week = None
-    if season is not None and season < max(day or 0, two_days or 0, week or 0):
-        season = None
-    found = {"base_in": None if empty else base.get("inches"), "last_24h_in": day, "last_7d_in": week, "season_in": season}
+    found = {"base_in": None if empty else base.get("inches"),
+             **totals(*(fallen.get(f"{period}_inches") for period in ("24hour", "48hour", "7day", "season_total")))}
     found = {name: value for name, value in found.items() if value is not None}
     return {"date": entry["date"], **found} if found else {}
 
 
 def eldora(text, dates):
-    """Base depth and 24-hour snow from Eldora's report, which is labeled lines above a written part.
+    """Base depth and recent and season snow from Eldora's report, which is labeled lines above a written part.
 
     It has no count of open trails or lifts. A number whose label is missing is left out.
     """
     published = re.search(r"Published Date: (\d{4}-\d\d-\d\d)", text)
     if not published or published[1] not in dates:
         return {}
-    labels = {"base_in": r"Base Depth: (\d+(?:\.\d+)?)", "last_24h_in": r"24 Hour Total: (\d+(?:\.\d+)?) inches"}
-    found = {name: float(match[1]) for name, label in labels.items() if (match := re.search(label, text))}
-    return {"date": published[1], **{name: int(n) if n.is_integer() else n for name, n in found.items()}} if found else {}
+
+    def number(label):
+        match = re.search(label + r": (\d+(?:\.\d+)?)", text)
+        value = float(match[1]) if match else None
+        return int(value) if value is not None and value.is_integer() else value
+
+    found = {"base_in": number("Base Depth"),
+             **totals(*(number(f"{period} Total") for period in ("24 Hour", "48 Hour", "7 Day", "Season")))}
+    found = {name: value for name, value in found.items() if value is not None}
+    return {"date": published[1], **found} if found else {}
 
 
 def reports(resorts, now, fetch, fetch_page):
