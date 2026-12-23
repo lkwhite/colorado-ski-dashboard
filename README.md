@@ -31,6 +31,10 @@ Run the tests with `python3 -m unittest discover tests`.
 
 `site/data/resorts.json` holds what was copied by hand: passes, access, blackout
 dates, lift hours and parking. `site/data/regions/` does the same for the other regions, each with its source page and the date it was checked.
+`site/data/tickets.json` has each mountain's ticket page, its part-day tickets (`null` if its page names none), and the rules for
+tickets bought through a friend with a pass. It has no prices, because those change by date. In `exceptions`, `none` means the
+ticket isn't accepted there, `full` that it takes a full Ikon Pass, `window` that it's sold only at the ticket window, and
+`unlisted` that Ikon's list leaves the mountain out.
 Run `python3 build/slopes.py` to refresh Colorado's slope directions.
 
 ## Where the numbers come from

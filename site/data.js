@@ -91,9 +91,9 @@ const Data = (() => {
     const regions = await file("regions");
     const names = [...new Set(regions.flatMap((r) => [r.resorts, r.slopes]))];
     const loading = Object.fromEntries(names.map((name) => [name, file(name)]));
-    const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places") };
+    const sources = { "Drive times": file("drives"), "Snow station readings": file("snow"), "Resort reports": file("reports"), "ZIP code areas": file("places"), "Ticket details": file("tickets") };
     const answers = await Promise.allSettled(Object.values(sources));
-    const [drives, snow, reports, places] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
+    const [drives, snow, reports, places, tickets] = answers.map((a) => (a.status === "fulfilled" ? a.value : null));
     const errors = Object.keys(sources).filter((_, i) => answers[i].status === "rejected").map((name) => `${name} couldn't be loaded.`);
 
     const passes = [];
@@ -125,12 +125,13 @@ const Data = (() => {
         const history = snow?.stations[resort.station?.id]?.map(([date, depth]) => ({ date, inches: depth }));
         return {
           ...resort, report: reports?.areas[resort.name] ?? null, exposure: region.slopes?.areas[resort.name] ?? null,
+          tickets: tickets?.mountains[resort.name] ?? null,
           snow_depth: history?.length ? { ...history.at(-1), history } : null,
           families: [...new Set(passes.filter((p) => p.areas[resort.name]).map((p) => p.family))],
         };
       });
     }
-    return { season: loaded[0].season, passes, regions: loaded, drives, places, errors };
+    return { season: loaded[0].season, passes, regions: loaded, drives, places, tickets, errors };
   }
 
   return { load, forecast, file };
