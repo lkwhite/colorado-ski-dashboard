@@ -52,12 +52,12 @@ const SkiMap = (() => {
 
   // State and province borders, for the regions without roads to draw.
   let borders = null;
-  function outlines(at) {
+  function outlines(at, region) {
     if (!borders) {
       borders = {}; // Only ask once.
       Data.file("outlines").then((data) => { borders = data; Ski.draw(); }).catch(() => {});
     }
-    return (borders.regions?.[state.region.id] ?? []).flatMap((code) => borders.outlines[code]).map((ring) =>
+    return (borders.regions?.[region] ?? []).flatMap((code) => borders.outlines[code]).map((ring) =>
       h("path", { d: `M${ring.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "border" }));
   }
 
@@ -81,10 +81,14 @@ const SkiMap = (() => {
     return null;
   }
 
-  function tile(days, period, layer, setLayer) {
-    const areas = visible();
+  function tile(days, period, chosenLayer, setLayer) {
+    const chosen = visible().find((a) => a.name === state.selected);
+    const layer = chosen.abroad ? "forecast" : chosenLayer; // The only one with numbers there.
+    // With all regions, a map of the world would be too small to read. It shows North America, or the region abroad.
+    const nearby = (a) => (chosen.abroad ? a.region === chosen.region : !a.abroad);
+    const areas = visible().filter(nearby);
     const colorado = state.region.id === "colorado";
-    const all = Boolean(state.region.parts);
+    const all = Boolean(state.region.parts) && !chosen.abroad;
     const { height, half, foot } = all ? SMALL : STAKE;
     // Where few mountains have a snow station, the depth is the resorts' own.
     const has = (get) => areas.filter((a) => !missing(get(a))).length;
@@ -104,10 +108,9 @@ const SkiMap = (() => {
     const around = (axis) => areas.map((a) => [a.lat, a.lon][axis]);
     const start = !all && from && [0, 1].every((axis) => from[axis] > Math.min(...around(axis)) - 3 && from[axis] < Math.max(...around(axis)) + 3) ? from : null;
     const mark = start ?? (colorado ? DENVER : null);
-    const chosen = areas.find((a) => a.name === state.selected);
-    const at = fit([...(mark ? [mark] : []), ...[chosen, ...mine()].map((a) => [a.lat, a.lon])]);
+    const at = fit([...(mark ? [mark] : []), ...[chosen, ...mine().filter(nearby)].map((a) => [a.lat, a.lon])]);
 
-    const drawing = !colorado ? outlines(at) : Object.keys(ROADS).sort((a, b) => chosen.roads.includes(a) - chosen.roads.includes(b)).map((name) =>
+    const drawing = !colorado ? outlines(at, chosen.abroad ? chosen.region : state.region.id) : Object.keys(ROADS).sort((a, b) => chosen.roads.includes(a) - chosen.roads.includes(b)).map((name) =>
       h("path", { d: `M${ROADS[name].map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}`, class: chosen.roads.includes(name) ? "route mine" : "route" }));
 
     const stakes = areas.map((area) => {
@@ -152,7 +155,7 @@ const SkiMap = (() => {
       : `${chosen.name}: ${text(chosen)}${gusts.length ? `, gusts to ${Math.round(Math.max(...gusts))} mph` : ""}. Forecast for ${period}, following the forecast length.`;
     return h("section", { class: "tile map", "aria-label": "Map" },
       h("div", { class: "tile-head" }, h("h2", null, title),
-        choices("Map shows", [["depth", "Depth"], ["fresh", "Last 24 h"], ["forecast", "Forecast"]], layer, setLayer)),
+        !chosen.abroad && choices("Map shows", [["depth", "Depth"], ["fresh", "Last 24 h"], ["forecast", "Forecast"]], layer, setLayer)),
       h("div", { class: "map-area" }, h("svg", { viewBox: `0 0 ${WIDTH} ${HEIGHT}`, "aria-hidden": "true" }, drawing), buttons),
       h("p", { class: "muted" }, note));
   }

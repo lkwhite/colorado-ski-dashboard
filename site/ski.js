@@ -62,6 +62,7 @@ const Ski = (() => {
       const found = exact?.zips[zip];
       if (found) return { point: found.slice(0, 2), drives: exact.resorts.map((name, i) => [name, found[2][i]]) };
     }
+    if (region.abroad) return { about: true, failed: false, drives: [] };
     const far = await driveFile(`far-${region.id}`);
     return { about: true, failed: !far, drives: far?.resorts.map((name, i) => [name, far.areas[zip.slice(0, 3)]?.[i]]) ?? [] };
   }
@@ -148,7 +149,9 @@ const Ski = (() => {
   // Shortest drive first. Without drives, by name.
   const byDrive = (a, b) => (a.drive?.minutes ?? 1e6) - (b.drive?.minutes ?? 1e6) || a.name.localeCompare(b.name);
 
-  const dayOf = (area, date) => area.days?.find((d) => d.date === date);
+  // The forecast on a date the page shows. Asia is often a day ahead, so "today" and
+  // each day after it are the mountain's own, not the selected mountain's.
+  const dayOf = (area, date) => area.days?.[state.dates.indexOf(date)];
 
   const feet = (v) => (missing(v) ? "n/a" : `${v.toLocaleString("en-US")} ft`);
   const percent = (part, all) => `${Math.round((100 * part) / all)}%`;
@@ -160,12 +163,13 @@ const Ski = (() => {
     return [(weekend && early) || open, close].map((t) => clock(`2026-01-01T${t}`));
   }
 
-  const today = () => state.dates[0] ?? new Date().toLocaleDateString("en-CA"); // "2026-12-22"
+  const today = (area) => area?.days?.[0].date ?? state.dates[0] ?? new Date().toLocaleDateString("en-CA"); // "2026-12-22"
   // Whether a mountain is shut for the summer. Its own report comes first, because
   // resorts extend seasons. Then its planned days, then the months when nearly all are shut.
-  function closed({ plan, report }) {
+  function closed(area) {
     if (!state.seasonDays) return false;
-    const now = today();
+    const { plan, report } = area;
+    const now = today(area);
     const yesterday = new Date(Date.parse(now) - 864e5).toISOString().slice(0, 10);
     if (report?.date >= yesterday && (report.trails_open || report.lifts_open)) return false;
     const [start, end] = state.seasonDays.off_season;
@@ -174,8 +178,8 @@ const Ski = (() => {
     return now >= start || Boolean(plan?.last < now && !plan.may_open_later);
   }
   // The planned last day is kept off the page until spring, when it starts to matter.
-  const lastDay = (area) => (area.plan && today() >= state.seasonDays.last_shown_from && today() <= state.seasonDays.off_season[1] ? area.plan.last : null);
-  const firstDay = (area) => (area.plan?.first > today() ? area.plan.first : null);
+  const lastDay = (area) => (area.plan && today(area) >= state.seasonDays.last_shown_from && today(area) <= state.seasonDays.off_season[1] ? area.plan.last : null);
+  const firstDay = (area) => (area.plan?.first > today(area) ? area.plan.first : null);
   // Nothing that's showing is open, so the page has no snow or lifts to compare.
   const offSeason = () => visible().every(closed);
 
@@ -194,7 +198,7 @@ const Ski = (() => {
   const blackedOut = (area, date) => Boolean(area.pass?.blackouts.some(([from, to]) => from <= date && date <= to));
 
   function upcomingBlackouts(area) {
-    return (area.pass?.blackouts ?? []).filter(([, to]) => to >= (state.dates[0] ?? "")).map(([from, to]) => {
+    return (area.pass?.blackouts ?? []).filter(([, to]) => to >= (area.days?.[0].date ?? state.dates[0] ?? "")).map(([from, to]) => {
       if (from === to) return shortDate(from);
       const end = from.slice(0, 7) === to.slice(0, 7) ? wallClock(to, { day: "numeric" }) : shortDate(to);
       return `${shortDate(from)}\u2060–\u2060${end}`;

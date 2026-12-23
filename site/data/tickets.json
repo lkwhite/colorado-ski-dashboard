@@ -29,6 +29,42 @@
         ],
         "Stoneham": [
           "none"
+        ],
+        "Andermatt-Sedrun-Disentis": [
+          "none"
+        ],
+        "Crans-Montana": [
+          "none"
+        ],
+        "Verbier 4 Vallées": [
+          "none"
+        ],
+        "Les 3 Vallées": [
+          "none"
+        ],
+        "Skirama Dolomiti": [
+          "none"
+        ],
+        "Ski Arlberg": [
+          "none"
+        ],
+        "Zillertal": [
+          "none"
+        ],
+        "Saalbach and Zell am See-Kaprun": [
+          "none"
+        ],
+        "Sölden": [
+          "none"
+        ],
+        "Silvretta Montafon": [
+          "none"
+        ],
+        "Hakuba Valley": [
+          "none"
+        ],
+        "Rusutsu": [
+          "none"
         ]
       }
     },
@@ -161,6 +197,75 @@
           "unlisted"
         ],
         "Le Massif": [
+          "none"
+        ],
+        "Zermatt": [
+          "none"
+        ],
+        "St. Moritz": [
+          "none"
+        ],
+        "Chamonix": [
+          "none"
+        ],
+        "Megève": [
+          "none"
+        ],
+        "Kitzbühel": [
+          "none"
+        ],
+        "Ischgl": [
+          "none"
+        ],
+        "Dolomiti Superski": [
+          "none"
+        ],
+        "Valle d'Aosta": [
+          "none"
+        ],
+        "Grandvalira": [
+          "none"
+        ],
+        "Niseko United": [
+          "window"
+        ],
+        "Furano": [
+          "none"
+        ],
+        "Appi": [
+          "none"
+        ],
+        "Arai": [
+          "none"
+        ],
+        "Madarao": [
+          "unlisted"
+        ],
+        "Mt. T": [
+          "none"
+        ],
+        "Myoko Suginohara": [
+          "none"
+        ],
+        "Nekoma": [
+          "none"
+        ],
+        "Shiga Kogen": [
+          "none"
+        ],
+        "Zao Onsen": [
+          "none"
+        ],
+        "Beidahu": [
+          "unlisted"
+        ],
+        "Lake Songhua": [
+          "unlisted"
+        ],
+        "Yunding": [
+          "none"
+        ],
+        "Mona Yongpyong": [
           "none"
         ]
       }
@@ -295,6 +400,41 @@
     "Mt. Norquay": {"url": "https://banffnorquay.com/lift-tickets/", "part_day": "Afternoon from 12:15 PM, night from 6 PM on select dates"},
     "Tremblant": {"url": "https://www.tremblant.ca/plan/tickets-and-passes/winter-lift-tickets", "part_day": "Half day from noon"},
     "Le Massif": {"url": "https://www.lemassif.com/en/tickets-passes/winter/lift-tickets", "part_day": "Half day from noon"},
-    "Blue Mountain (ON)": {"url": "https://bluemountain.ca/plan-your-trip/day-tickets/winter-lift-tickets", "part_day": "Night from 3:30 PM"}
+    "Blue Mountain (ON)": {"url": "https://bluemountain.ca/plan-your-trip/day-tickets/winter-lift-tickets", "part_day": "Night from 3:30 PM"},
+    "Andermatt-Sedrun-Disentis": {"url": null, "part_day": null},
+    "Crans-Montana": {"url": null, "part_day": null},
+    "Verbier 4 Vallées": {"url": null, "part_day": null},
+    "Les 3 Vallées": {"url": null, "part_day": null},
+    "Skirama Dolomiti": {"url": null, "part_day": null},
+    "Ski Arlberg": {"url": null, "part_day": null},
+    "Zillertal": {"url": null, "part_day": null},
+    "Saalbach and Zell am See-Kaprun": {"url": null, "part_day": null},
+    "Sölden": {"url": null, "part_day": null},
+    "Silvretta Montafon": {"url": null, "part_day": null},
+    "Zermatt": {"url": null, "part_day": null},
+    "St. Moritz": {"url": null, "part_day": null},
+    "Chamonix": {"url": null, "part_day": null},
+    "Megève": {"url": null, "part_day": null},
+    "Kitzbühel": {"url": null, "part_day": null},
+    "Ischgl": {"url": null, "part_day": null},
+    "Dolomiti Superski": {"url": null, "part_day": null},
+    "Valle d'Aosta": {"url": null, "part_day": null},
+    "Grandvalira": {"url": null, "part_day": null},
+    "Hakuba Valley": {"url": null, "part_day": null},
+    "Rusutsu": {"url": null, "part_day": null},
+    "Niseko United": {"url": null, "part_day": null},
+    "Furano": {"url": null, "part_day": null},
+    "Appi": {"url": null, "part_day": null},
+    "Arai": {"url": null, "part_day": null},
+    "Madarao": {"url": null, "part_day": null},
+    "Mt. T": {"url": null, "part_day": null},
+    "Myoko Suginohara": {"url": null, "part_day": null},
+    "Nekoma": {"url": null, "part_day": null},
+    "Shiga Kogen": {"url": null, "part_day": null},
+    "Zao Onsen": {"url": null, "part_day": null},
+    "Beidahu": {"url": null, "part_day": null},
+    "Lake Songhua": {"url": null, "part_day": null},
+    "Yunding": {"url": null, "part_day": null},
+    "Mona Yongpyong": {"url": null, "part_day": null}
   }
 }

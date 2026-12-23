@@ -2,10 +2,10 @@
 
 // The table view: every number for one day, sortable by column.
 (() => {
-  const { state, visible, minesFirst, hasDrives, dayOf, feet, percent, shortDate, duration, snowOver, blackedOut, blackoutText, families } = Ski;
+  const { state, visible, minesFirst, hasDrives, feet, percent, shortDate, duration, snowOver, blackedOut, blackoutText, families } = Ski;
   let sort = { key: "name", descending: false };
 
-  const day = (area) => dayOf(area, $("ski-day").value);
+  const day = (area) => area.days?.find((d) => d.date === $("ski-day").value); // Whatever day it is there now.
   const blackout = (area) => blackedOut(area, $("ski-day").value);
   const weekSnow = (area) => snowOver(area, state.dates.slice(0, 7));
 
@@ -34,7 +34,8 @@
       note: (a) => (a.drive ? `${a.drive.miles} mi` : "") },
   ];
 
-  const columns = () => COLUMNS.filter((c) => hasDrives() || c.key !== "drive");
+  const columns = () => COLUMNS.filter((c) => (hasDrives() || c.key !== "drive")
+    && !(state.region.abroad && ["recent", "base", "trails", "lifts"].includes(c.key))); // No reports from there yet.
 
   function sorted() {
     const { value } = COLUMNS.find((c) => c.key === sort.key);
@@ -68,6 +69,7 @@
 
   function drawTable() {
     drawHead();
+    $("report-note").hidden = Boolean(state.region.abroad);
     $("ski-table").tBodies[0].replaceChildren(...sorted().map((area) => {
       const row = document.createElement("tr");
       row.append(...columns().map((column, i) => {

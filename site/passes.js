@@ -101,7 +101,7 @@
     return h("div", { class: "scroll", tabindex: 0, role: "region", "aria-label": "What each pass covers" }, h("table", { class: "coverage" },
       h("thead", null, h("tr", null, h("td"), data.passes.map((p) => h("th", { scope: "col" }, p.name.replace(" Pass", ""))))),
       h("tbody", null,
-        row("North America", count(() => true)),
+        row("All mountains", count(() => true)),
         map.regions.map((r) => row(r.name, ({ areas }) => r.mountains.filter((name) => areas[name]).length || "None"))),
       h("tbody", null,
         row("With unlimited days", count((a) => a.access === "Unlimited")),

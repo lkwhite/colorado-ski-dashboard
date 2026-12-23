@@ -34,14 +34,18 @@
     {"days": 7, "mountains": ["Fernie", "Kicking Horse", "Kimberley", "Nakiska", "Mont-Sainte-Anne", "Stoneham"]}
    ],
    "each": [
-    {"days": 7, "mountains": ["Telluride"]}
+    {"days": 7, "mountains": ["Telluride", "Les 3 Vallées", "Skirama Dolomiti"]},
+    {"days": 5, "mountains": ["Verbier 4 Vallées", "Zillertal", "Saalbach and Zell am See-Kaprun", "Sölden", "Silvretta Montafon", "Hakuba Valley", "Rusutsu"]},
+    {"days": 3, "mountains": ["Ski Arlberg"]}
    ]
   },
   "epic-local": {
    "shared": [
     {"days": 10, "mountains": ["Vail", "Beaver Creek", "Whistler Blackcomb"]}
    ],
-   "each": []
+   "each": [
+    {"days": 5, "mountains": ["Andermatt-Sedrun-Disentis", "Crans-Montana", "Verbier 4 Vallées", "Hakuba Valley", "Rusutsu"]}
+   ]
   },
   "ikon": {
    "shared": [
@@ -53,7 +57,7 @@
     {"days": 7, "mountains": ["Banff Sunshine", "Lake Louise", "Mt. Norquay"]}
    ],
    "each": [
-    {"days": 7, "mountains": ["Deer Valley", "Brighton", "Snowbasin", "Jackson Hole", "Big Sky", "Taos Ski Valley", "Sierra-at-Tahoe", "Summit at Snoqualmie", "Mt. Bachelor", "Alyeska", "Loon Mountain", "Sugarloaf", "Sunday River", "Blue Mountain (PA)", "Camelback", "Boyne Mountain", "The Highlands (MI)", "Granite Peak", "Lutsen Mountains", "Revelstoke", "Sun Peaks", "SilverStar", "Panorama", "RED Mountain", "Cypress Mountain", "Le Massif"]},
+    {"days": 7, "mountains": ["Deer Valley", "Brighton", "Snowbasin", "Jackson Hole", "Big Sky", "Taos Ski Valley", "Sierra-at-Tahoe", "Summit at Snoqualmie", "Mt. Bachelor", "Alyeska", "Loon Mountain", "Sugarloaf", "Sunday River", "Blue Mountain (PA)", "Camelback", "Boyne Mountain", "The Highlands (MI)", "Granite Peak", "Lutsen Mountains", "Revelstoke", "Sun Peaks", "SilverStar", "Panorama", "RED Mountain", "Cypress Mountain", "Le Massif", "Zermatt", "St. Moritz", "Chamonix", "Megève", "Kitzbühel", "Ischgl", "Dolomiti Superski", "Valle d'Aosta", "Grandvalira", "Niseko United", "Furano", "Appi", "Arai", "Madarao", "Mt. T", "Myoko Suginohara", "Nekoma", "Shiga Kogen", "Zao Onsen", "Beidahu", "Lake Songhua", "Yunding", "Mona Yongpyong"]},
     {"days": 2, "mountains": ["Snowy Range", "Tamarack", "Cranmore", "Jiminy Peak", "Ski Butternut", "Caberfae Peaks", "Devil's Head", "Little Switzerland", "Nordic Mountain", "Crystal Ridge", "Buck Hill", "Giants Ridge", "Wild Mountain", "Grouse Mountain"]}
    ]
   },
@@ -64,7 +68,7 @@
     {"days": 5, "mountains": ["Banff Sunshine", "Lake Louise", "Mt. Norquay"]}
    ],
    "each": [
-    {"days": 5, "mountains": ["Steamboat", "Snowmass", "Snowbird", "Brighton", "Big Sky", "Schweitzer", "Taos Ski Valley", "Sierra-at-Tahoe", "Crystal Mountain (WA)", "Summit at Snoqualmie", "Mt. Bachelor", "Alyeska", "Loon Mountain", "Sugarloaf", "Sunday River", "Blue Mountain (PA)", "Camelback", "Boyne Mountain", "The Highlands (MI)", "Granite Peak", "Lutsen Mountains", "Revelstoke", "Sun Peaks", "SilverStar", "Panorama", "RED Mountain", "Cypress Mountain", "Le Massif"]},
+    {"days": 5, "mountains": ["Steamboat", "Snowmass", "Snowbird", "Brighton", "Big Sky", "Schweitzer", "Taos Ski Valley", "Sierra-at-Tahoe", "Crystal Mountain (WA)", "Summit at Snoqualmie", "Mt. Bachelor", "Alyeska", "Loon Mountain", "Sugarloaf", "Sunday River", "Blue Mountain (PA)", "Camelback", "Boyne Mountain", "The Highlands (MI)", "Granite Peak", "Lutsen Mountains", "Revelstoke", "Sun Peaks", "SilverStar", "Panorama", "RED Mountain", "Cypress Mountain", "Le Massif", "Zermatt", "St. Moritz", "Chamonix", "Megève", "Kitzbühel", "Ischgl", "Dolomiti Superski", "Valle d'Aosta", "Grandvalira", "Niseko United", "Furano", "Appi", "Arai", "Madarao", "Mt. T", "Myoko Suginohara", "Nekoma", "Shiga Kogen", "Zao Onsen", "Beidahu", "Lake Songhua", "Yunding", "Mona Yongpyong"]},
     {"days": 3, "mountains": ["Deer Valley"]}
    ]
   }

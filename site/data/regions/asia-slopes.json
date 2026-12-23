@@ -1,0 +1,102 @@
+{
+ "updated": "2026-12-19",
+ "license": "ODbL-1.0",
+ "areas": {
+  "Hakuba Valley": {
+   "north": 22,
+   "east": 70,
+   "south": 6,
+   "west": 2
+  },
+  "Rusutsu": {
+   "north": 35,
+   "east": 47,
+   "south": 8,
+   "west": 10
+  },
+  "Niseko United": {
+   "north": 9,
+   "east": 49,
+   "south": 35,
+   "west": 6
+  },
+  "Furano": {
+   "north": 11,
+   "east": 76,
+   "south": 12,
+   "west": 1
+  },
+  "Appi": {
+   "north": 49,
+   "east": 45,
+   "south": 3,
+   "west": 3
+  },
+  "Arai": {
+   "north": 11,
+   "east": 81,
+   "south": 7,
+   "west": 2
+  },
+  "Madarao": {
+   "north": 57,
+   "east": 35,
+   "south": 3,
+   "west": 5
+  },
+  "Mt. T": {
+   "north": 49,
+   "east": 41,
+   "south": 1,
+   "west": 9
+  },
+  "Myoko Suginohara": {
+   "north": 1,
+   "east": 50,
+   "south": 48,
+   "west": 2
+  },
+  "Nekoma": {
+   "north": 17,
+   "east": 34,
+   "south": 47,
+   "west": 2
+  },
+  "Shiga Kogen": {
+   "north": 3,
+   "east": 56,
+   "south": 39,
+   "west": 2
+  },
+  "Zao Onsen": {
+   "north": 29,
+   "east": 5,
+   "south": 8,
+   "west": 57
+  },
+  "Beidahu": {
+   "north": 44,
+   "east": 16,
+   "south": 2,
+   "west": 38
+  },
+  "Lake Songhua": {
+   "north": 77,
+   "east": 18,
+   "south": 0,
+   "west": 5
+  },
+  "Yunding": {
+   "north": 25,
+   "east": 63,
+   "south": 11,
+   "west": 0
+  },
+  "Mona Yongpyong": {
+   "north": 75,
+   "east": 8,
+   "south": 2,
+   "west": 15
+  }
+ }
+}

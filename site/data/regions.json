@@ -4,5 +4,7 @@
  {"id": "west-coast", "name": "West Coast and Alaska", "resorts": "regions/west-coast", "slopes": "regions/west-coast-slopes"},
  {"id": "midwest", "name": "Midwest", "resorts": "regions/east", "slopes": "regions/east-slopes", "states": ["MN", "WI", "MI", "MO", "IN", "OH"]},
  {"id": "east", "name": "East", "resorts": "regions/east", "slopes": "regions/east-slopes", "states": ["ME", "NH", "VT", "MA", "NY", "PA", "WV"]},
- {"id": "canada", "name": "Canada", "resorts": "regions/canada", "slopes": "regions/canada-slopes"}
+ {"id": "canada", "name": "Canada", "resorts": "regions/canada", "slopes": "regions/canada-slopes"},
+ {"id": "europe", "name": "Europe", "resorts": "regions/europe", "slopes": "regions/europe-slopes", "abroad": true},
+ {"id": "asia", "name": "Asia", "resorts": "regions/asia", "slopes": "regions/asia-slopes", "abroad": true}
 ]

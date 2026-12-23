@@ -33,7 +33,7 @@ test("the comparison counts each pass's mountains by region", async ({ site, pag
   await site.open({ url: "passes.html" });
   const row = (name) => page.locator(".coverage tr", { has: page.getByRole("rowheader", { name, exact: true }) }).locator("td");
   const count = (names) => prices.passes.map(({ id }) => String(names.filter((name) => passes[id].areas[name]).length));
-  await expect(row("North America")).toHaveText(count(regions.flatMap((r) => r.resorts.map((x) => x.name))));
+  await expect(row("All mountains")).toHaveText(count(regions.flatMap((r) => r.resorts.map((x) => x.name))));
   for (const region of regions) await expect(row(region.name)).toHaveText(count(region.resorts.map((r) => r.name)));
 });
 
