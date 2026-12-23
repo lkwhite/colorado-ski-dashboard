@@ -64,7 +64,9 @@ GATES |= {
 }
 # Minutes and miles from a town to a mountain, where the route service is wrong. The first
 # two are from rome2rio.com's drives from Rico and Cortez. SMART's bus takes just over an hour from Norwood.
-LEGS = {("Rico", "Telluride"): (43, 28), ("Dolores", "Telluride"): (95, 65), ("Norwood", "Telluride"): (50, 33)}
+# The last two go south through Dolores and Durango.
+LEGS = {("Rico", "Telluride"): (43, 28), ("Dolores", "Telluride"): (95, 65), ("Norwood", "Telluride"): (50, 33),
+        ("Rico", "Purgatory"): (145, 110), ("Rico", "Silverton Mountain"): (190, 140)}
 FARTHEST = 16 * 60  # Minutes. Nobody needs a longer drive than this.
 ASPEN = {"Aspen Mountain", "Aspen Highlands", "Buttermilk", "Snowmass"}
 SOUTHWEST = {"Telluride", "Purgatory", "Silverton Mountain"}
@@ -86,7 +88,7 @@ def ways(start, resort):
     if resort in SOUTHWEST and longitude > -106.70 and latitude > 37:  # New Mexico has open roads of its own.
         return ["East of Gunnison", "Glenwood Springs", "Pagosa Springs"]
     if resort in SOUTHWEST and inside(start, 37.6, 37.83, -108.15, -107.93):  # Rico. Hermosa Park Road closes.
-        return ["Rico"] if resort == "Telluride" else ["Dolores"]
+        return ["Rico"]
     if resort in SOUTHWEST and resort != "Telluride" and inside(start, 37.83, 38, -107.95, -107.75):
         return ["Ridgway"]  # From Telluride and Ophir. Ophir Pass closes.
     if resort == "Telluride" and longitude > -112:

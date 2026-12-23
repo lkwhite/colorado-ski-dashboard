@@ -154,7 +154,7 @@ class Drives(unittest.TestCase):
 
     def test_telluride_is_reached_by_co_145(self):
         self.assertEqual(drives.ways((37.7, -107.991), "Telluride"), ["Rico"])
-        self.assertEqual(drives.ways((37.7, -107.991), "Purgatory"), ["Dolores"])  # Rico
+        self.assertEqual(drives.ways((37.7, -107.991), "Purgatory"), ["Rico"])
         self.assertEqual(drives.ways((37.94, -107.821), "Purgatory"), ["Ridgway"])  # Telluride
         self.assertEqual(drives.ways((37.355, -108.584), "Telluride"), [None, "Dolores", "Norwood"])  # Cortez
 
