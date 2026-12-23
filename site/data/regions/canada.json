@@ -1,0 +1,1140 @@
+{
+ "season": "2026-27",
+ "checked": "2026-12-22",
+ "passes": [
+  {
+   "id": "epic",
+   "areas": {
+    "Whistler Blackcomb": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Fernie": {
+     "access": "7 days, shared with Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne and Stoneham",
+     "blackouts": []
+    },
+    "Kicking Horse": {
+     "access": "7 days, shared with Fernie, Kimberley, Nakiska, Mont-Sainte-Anne and Stoneham",
+     "blackouts": []
+    },
+    "Kimberley": {
+     "access": "7 days, shared with Fernie, Kicking Horse, Nakiska, Mont-Sainte-Anne and Stoneham",
+     "blackouts": []
+    },
+    "Nakiska": {
+     "access": "7 days, shared with Fernie, Kicking Horse, Kimberley, Mont-Sainte-Anne and Stoneham",
+     "blackouts": []
+    },
+    "Mont-Sainte-Anne": {
+     "access": "7 days, shared with Fernie, Kicking Horse, Kimberley, Nakiska and Stoneham",
+     "blackouts": []
+    },
+    "Stoneham": {
+     "access": "7 days, shared with Fernie, Kicking Horse, Kimberley, Nakiska and Mont-Sainte-Anne",
+     "blackouts": []
+    }
+   }
+  },
+  {
+   "id": "epic-local",
+   "areas": {
+    "Whistler Blackcomb": {
+     "access": "10 days, shared with Vail and Beaver Creek",
+     "blackouts": [
+      [
+       "2026-11-27",
+       "2026-11-28"
+      ],
+      [
+       "2026-12-26",
+       "2026-12-31"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-16"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon",
+   "areas": {
+    "Tremblant": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Blue Mountain (ON)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Revelstoke": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Sun Peaks": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "SilverStar": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Panorama": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "RED Mountain": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Cypress Mountain": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Le Massif": {
+     "access": "7 days",
+     "blackouts": []
+    },
+    "Banff Sunshine": {
+     "access": "7 days, shared with Lake Louise and Mt. Norquay",
+     "blackouts": []
+    },
+    "Lake Louise": {
+     "access": "7 days, shared with Banff Sunshine and Mt. Norquay",
+     "blackouts": []
+    },
+    "Mt. Norquay": {
+     "access": "7 days, shared with Banff Sunshine and Lake Louise",
+     "blackouts": []
+    },
+    "Grouse Mountain": {
+     "access": "2 bonus days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-base",
+   "areas": {
+    "Tremblant": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Blue Mountain (ON)": {
+     "access": "Unlimited",
+     "blackouts": []
+    },
+    "Revelstoke": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Sun Peaks": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "SilverStar": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Panorama": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "RED Mountain": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Cypress Mountain": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Le Massif": {
+     "access": "5 days",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Banff Sunshine": {
+     "access": "5 days, shared with Lake Louise and Mt. Norquay",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Lake Louise": {
+     "access": "5 days, shared with Banff Sunshine and Mt. Norquay",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Mt. Norquay": {
+     "access": "5 days, shared with Banff Sunshine and Lake Louise",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikon-session",
+   "areas": {
+    "Tremblant": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Blue Mountain (ON)": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Revelstoke": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Sun Peaks": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "SilverStar": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Panorama": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "RED Mountain": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Cypress Mountain": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Le Massif": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Banff Sunshine": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Lake Louise": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    },
+    "Mt. Norquay": {
+     "access": "2, 3 or 4 days in all, shared with every Ikon Session mountain",
+     "blackouts": [
+      [
+       "2026-12-26",
+       "2026-12-30"
+      ],
+      [
+       "2027-01-16",
+       "2027-01-17"
+      ],
+      [
+       "2027-02-13",
+       "2027-02-14"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "resorts": [
+  {
+   "name": "Whistler Blackcomb",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 50.09,
+   "lon": -122.93,
+   "base_ft": 2214,
+   "top_ft": 7497,
+   "door": [
+    50.1135,
+    -122.952
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "15:30",
+    "url": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Lifts close at 4 PM from January 16, and open at 8:30 AM from February 13.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/getting-here.aspx?tc_1=1",
+    "note": "Reservations are free, at whistlerblackcombparking.com.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Village Day Lots 1 to 3",
+      "cost": "CA$3.25 an hour or CA$19.50 a day",
+      "note": "Free from 5 PM to 3 AM"
+     },
+     {
+      "name": "Village Day Lots 4 and 5",
+      "cost": "CA$2.75 an hour or CA$11 a day",
+      "note": "Free from 5 PM to 3 AM"
+     },
+     {
+      "name": "Upper Lots 6 to 8, Blackcomb",
+      "cost": "Free",
+      "note": "Lot 7 needs a reservation and Lot 6 is for carpools, before 10:30 AM on weekends and holidays"
+     },
+     {
+      "name": "Creekside garage",
+      "cost": "Free",
+      "note": "P1 is for carpools and P2 needs a reservation, before 10:30 AM on weekends and holidays"
+     }
+    ]
+   },
+   "report_key": "whistlerblackcomb"
+  },
+  {
+   "name": "Fernie",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Edmonton",
+   "lat": 49.46,
+   "lon": -115.11,
+   "base_ft": 3450,
+   "top_ft": 7000,
+   "door": [
+    49.463,
+    -115.088
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://skifernie.com/conditions/snow-report/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://skifernie.com/blog/winter-2026-27-lift-operating-hours/",
+    "note": "The resort may change these hours later in the season.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Kicking Horse",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Edmonton",
+   "lat": 51.28,
+   "lon": -117.07,
+   "base_ft": 3900,
+   "top_ft": 8218,
+   "door": [
+    51.297,
+    -117.048
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://kickinghorseresort.com/conditions/lift-status/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://kickinghorseresort.com/blog/winter-2026-27-lift-operating-hours-announced/",
+    "note": "The gondola and Stairway to Heaven open at 10 AM through January 17. Lifts run 9 AM to 4 PM from February 8.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Kimberley",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Edmonton",
+   "lat": 49.69,
+   "lon": -116.03,
+   "base_ft": 4035,
+   "top_ft": 6500,
+   "door": [
+    49.689,
+    -116.006
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://skikimberley.com/conditions/snow-report/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://skikimberley.com/blog/winter-2026-27-lift-operating-hours-announced/",
+    "note": "Night skiing isn't included: the page doesn't give its hours.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Nakiska",
+   "country": "CA",
+   "state": "AB",
+   "timezone": "America/Edmonton",
+   "lat": 50.95,
+   "lon": -115.17,
+   "base_ft": 5003,
+   "top_ft": 7415,
+   "door": [
+    50.946,
+    -115.151
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://skinakiska.com/conditions/lift-status/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://skinakiska.com/contact-us/#hours",
+    "note": "Some lifts open later or close earlier. Hours are 9 AM to 4 PM from February 8.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Mont-Sainte-Anne",
+   "country": "CA",
+   "state": "QC",
+   "timezone": "America/Toronto",
+   "lat": 47.09,
+   "lon": -70.92,
+   "base_ft": 575,
+   "top_ft": 2625,
+   "door": [
+    47.076,
+    -70.907
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://mont-sainte-anne.com/en/alpine-skiing-snow-conditions/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://mont-sainte-anne.com/en/alpine-skiing-rates-and-schedules/",
+    "note": "Open until 9 PM on December 26 to 30, on most Thursdays to Saturdays from January 2 to March 13, and daily from February 27 to March 6. Opens at 8:30 AM on some holidays.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Stoneham",
+   "country": "CA",
+   "state": "QC",
+   "timezone": "America/Toronto",
+   "lat": 47.03,
+   "lon": -71.39,
+   "base_ft": 814,
+   "top_ft": 1946,
+   "door": [
+    47.026,
+    -71.385
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://ski-stoneham.com/en/skiing-riding/snow-report/snow-conditions/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:30",
+    "weekend_open": "08:30",
+    "url": "https://ski-stoneham.com/en/rates-and-schedules/",
+    "note": "Closes at 4 PM on December 24, 25 and 31 and January 1, and opens at 10 AM on December 25 and January 1. Many days close earlier from February 27.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Revelstoke",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 50.97,
+   "lon": -118.12,
+   "base_ft": 1680,
+   "top_ft": 7677,
+   "door": [
+    50.9585,
+    -118.163
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.revelstokemountainresort.com/mountain/conditions/snow-report/",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "15:30",
+    "url": "https://www.revelstokemountainresort.com/mountain/hours-of-operations/",
+    "note": "The Ripper chair runs 9:30 AM to 3 PM. Lifts close at 4 PM late in the season.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": "revelstoke"
+  },
+  {
+   "name": "Sun Peaks",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 50.89,
+   "lon": -119.9,
+   "base_ft": 3930,
+   "top_ft": 6867,
+   "door": [
+    50.886,
+    -119.884
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.sunpeaksresort.com/ski-ride/the-mountain/winter-hours-of-operation",
+    "note": "Sunburst, Crystal, Burfield and Elevation open at 9:30 AM, and West Bowl at 10 AM. Most lifts open half an hour earlier from February 1.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.sunpeaksresort.com/explore/getting-here-around/parking",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots P1, P2, P3, P5 and P6",
+      "cost": "Free",
+      "note": "Day parking"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "SilverStar",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 50.37,
+   "lon": -119.05,
+   "base_ft": 3789,
+   "top_ft": 6283,
+   "door": [
+    50.36,
+    -119.058
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skisilverstar.com/the-mountain/weather-conditions/lift-trail-status/",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Panorama",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Edmonton",
+   "lat": 50.44,
+   "lon": -116.22,
+   "base_ft": 3773,
+   "top_ft": 8038,
+   "door": [
+    50.458,
+    -116.239
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.panoramaresort.com/panorama-today/daily-snow-report",
+   "lift_hours": {
+    "open": "10:00",
+    "close": "17:00",
+    "url": "https://www.panoramaresort.com/panorama-today/hours-of-operation",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "RED Mountain",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 49.11,
+   "lon": -117.84,
+   "base_ft": 3887,
+   "top_ft": 6807,
+   "door": [
+    49.102,
+    -117.82
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.redresort.com/report/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "15:30",
+    "url": "https://www.redresort.com/hours/",
+    "note": "Paradise opens at 10 AM. The T-Bar and carpet run until 8 PM on Thursdays to Saturdays from December 31 to March 26.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Cypress Mountain",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 49.4,
+   "lon": -123.2,
+   "base_ft": 3000,
+   "top_ft": 4720,
+   "door": [
+    49.396,
+    -123.202
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.cypressmountain.com/mountain-report",
+   "lift_hours": {
+    "open": "09:00",
+    "close": "22:00",
+    "url": "https://www.cypressmountain.com/hours",
+    "note": "Closes at 4 PM on December 24 and 25. Night skiing ends later in the season, on a date the page doesn't give yet.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.cypressmountain.com/parking-faqs",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lot 1A",
+      "cost": "CA$15 a day",
+      "note": ""
+     },
+     {
+      "name": "Lots 1B, 2 and 3A",
+      "cost": "CA$10 a day",
+      "note": ""
+     },
+     {
+      "name": "Lot 3B",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "cypressmountain"
+  },
+  {
+   "name": "Grouse Mountain",
+   "country": "CA",
+   "state": "BC",
+   "timezone": "America/Vancouver",
+   "lat": 49.38,
+   "lon": -123.08,
+   "base_ft": 2868,
+   "top_ft": 4029,
+   "door": [
+    49.371,
+    -123.098
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.grousemountain.com/current_conditions",
+   "lift_hours": {
+    "open": "08:45",
+    "close": "22:00",
+    "url": "https://www.grousemountain.com/hours",
+    "note": "The way up opens at 8:30 AM. Closes at 5 PM on December 24 and 25.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.grousemountain.com/location-hours",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Base lots",
+      "cost": "CA$10 for 3 hours or CA$12 a day",
+      "note": "At the bottom of the Skyride"
+     }
+    ]
+   },
+   "report_key": null
+  },
+  {
+   "name": "Banff Sunshine",
+   "country": "CA",
+   "state": "AB",
+   "timezone": "America/Edmonton",
+   "lat": 51.09,
+   "lon": -115.77,
+   "base_ft": 5440,
+   "top_ft": 8954,
+   "door": [
+    51.116,
+    -115.766
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://www.skibanff.com/the-mountain/mountain-report/hours-of-operation",
+    "note": "The gondola from the parking lot runs 8:30 AM to 6 PM, or 10:30 PM on Fridays.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.skibanff.com/plan/getting-here/parking",
+    "note": "A free shuttle runs from Banff. You also need a Parks Canada pass.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lot and overflow lots",
+      "cost": "Free",
+      "note": "Shuttle from the Healy Creek lot when the main lot is full"
+     },
+     {
+      "name": "Reserved lot",
+      "cost": "Paid",
+      "note": "The space is held until 11 AM; the page gives no price"
+     }
+    ]
+   },
+   "report_key": "banff"
+  },
+  {
+   "name": "Lake Louise",
+   "country": "CA",
+   "state": "AB",
+   "timezone": "America/Edmonton",
+   "lat": 51.46,
+   "lon": -116.13,
+   "base_ft": 5400,
+   "top_ft": 8650,
+   "door": [
+    51.442,
+    -116.16
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.skilouise.com/snow-conditions/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://www.skilouise.com/hours-of-operation/",
+    "note": "",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://www.skilouise.com/getting-here/by-car/free-parking/",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Main lots",
+      "cost": "Free",
+      "note": "By the day lodge"
+     }
+    ]
+   },
+   "report_key": "lakelouise"
+  },
+  {
+   "name": "Mt. Norquay",
+   "country": "CA",
+   "state": "AB",
+   "timezone": "America/Edmonton",
+   "lat": 51.21,
+   "lon": -115.61,
+   "base_ft": 5350,
+   "top_ft": 6998,
+   "door": [
+    51.204,
+    -115.599
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://banffnorquay.com/conditions/",
+   "lift_hours": {
+    "open": "09:30",
+    "close": "16:30",
+    "url": "https://banffnorquay.com/hours-of-operation/",
+    "note": "On night skiing dates, through March 13, the Cascade chair runs until 9:30 PM.",
+    "checked": "2026-12-22"
+   },
+   "parking": {
+    "url": "https://banffnorquay.com/getting-here/",
+    "note": "A free shuttle runs from Banff.",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Base lot",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
+   "report_key": "norquay"
+  },
+  {
+   "name": "Tremblant",
+   "country": "CA",
+   "state": "QC",
+   "timezone": "America/Toronto",
+   "lat": 46.22,
+   "lon": -74.56,
+   "base_ft": 755,
+   "top_ft": 2871,
+   "door": [
+    46.213,
+    -74.584
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.tremblant.ca/mountain-village/mountain-report",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "tremblant"
+  },
+  {
+   "name": "Le Massif",
+   "country": "CA",
+   "state": "QC",
+   "timezone": "America/Toronto",
+   "lat": 47.28,
+   "lon": -70.59,
+   "base_ft": 118,
+   "top_ft": 2644,
+   "door": [
+    47.28,
+    -70.613
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.lemassif.com/en/the-mountain/winter/lifts-trails-grooming",
+   "lift_hours": {
+    "open": "08:30",
+    "close": "15:15",
+    "url": "https://www.lemassif.com/en/the-mountain/winter/hours-of-operation",
+    "note": "Lifts close at 3:30 PM from January 8 and at 4 PM from January 28.",
+    "checked": "2026-12-22"
+   },
+   "parking": null,
+   "report_key": null
+  },
+  {
+   "name": "Blue Mountain (ON)",
+   "country": "CA",
+   "state": "ON",
+   "timezone": "America/Toronto",
+   "lat": 44.5,
+   "lon": -80.32,
+   "base_ft": 750,
+   "top_ft": 1476,
+   "door": [
+    44.5035,
+    -80.3135
+   ],
+   "station": null,
+   "roads": [],
+   "status_url": "https://www.bluemountain.ca/mountain/mountain-report",
+   "lift_hours": null,
+   "parking": null,
+   "report_key": "blue"
+  }
+ ]
+}
