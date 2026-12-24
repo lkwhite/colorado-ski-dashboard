@@ -1,38 +1,62 @@
 name: Refresh
 
-# Starts Publish when the numbers are two hours old. GitHub starts scheduled runs
-# late and skips many of them, so this asks every half hour and usually does nothing.
-# GitHub stops the schedule after 60 days without a commit; press "Enable workflow"
-# on the Actions tab to resume.
+# Starts Publish when the numbers are two hours old, and the live check once a day.
+# GitHub starts scheduled runs hours late or not at all, so this doesn't count on them:
+# each Publish starts this with a wait, and after the wait this starts the next Publish.
+# The wait is a two-hour timer on the "refresh" environment, set in the repository's
+# Settings > Environments. Without the timer this finds fresh numbers and stops there.
+# The schedule only starts things again if they ever stop.
 on:
   schedule:
-    - cron: "8,38 0-3,12-23 * * *" # UTC. 5 AM to 9 PM in Colorado in winter.
+    - cron: "8,38 * * * *"
   workflow_dispatch:
-  pull_request: # Reads the age without publishing.
+    inputs:
+      wait:
+        description: Wait two hours first
+        type: boolean
+        default: false
+  pull_request: # Reads the ages without starting anything.
     paths: [.github/workflows/refresh.yml]
 
 permissions:
   actions: write
 
+# A newer publish starts the wait over.
 concurrency:
-  group: refresh-${{ github.event_name }}
+  group: refresh-${{ github.event_name }}-${{ inputs.wait }}
+  cancel-in-progress: true
 
 jobs:
+  wait:
+    if: inputs.wait
+    runs-on: ubuntu-latest
+    environment: refresh
+    steps:
+      - run: echo "Waited."
+
   refresh:
+    needs: wait
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: See how old the numbers are
+      - name: See how old the numbers and the last live check are
         id: age
         run: |
-          last=$(gh api "repos/$GH_REPO/actions/workflows/publish.yml/runs?branch=main&per_page=30" \
-            -q '[.workflow_runs[] | select(.conclusion == "success" or .status != "completed")][0].created_at // "1970-01-01"')
-          minutes=$(( ($(date +%s) - $(date -d "$last" +%s)) / 60 ))
-          echo "The last publish started $minutes minutes ago, at $last."
-          echo "minutes=$minutes" >> "$GITHUB_OUTPUT"
+          age() {
+            last=$(gh api "repos/$GH_REPO/actions/workflows/$1.yml/runs?branch=main&per_page=30" -q "[.workflow_runs[] | select($2)][0].created_at // \"1970-01-01\"")
+            minutes=$(( ($(date +%s) - $(date -d "$last" +%s)) / 60 ))
+            echo "The last $1 run started $minutes minutes ago, at $last."
+            echo "$1=$minutes" >> "$GITHUB_OUTPUT"
+          }
+          age publish '.conclusion != "cancelled"' # A failed one counts, so that it isn't retried at once.
+          age live '.conclusion != "skipped" and .conclusion != "cancelled"'
       - name: Publish with new numbers
-        if: github.event_name != 'pull_request' && fromJSON(steps.age.outputs.minutes) >= 115
+        if: github.event_name != 'pull_request' && fromJSON(steps.age.outputs.publish) >= 115
         run: gh workflow run publish.yml --ref main -f test=false
+      - name: Check the live site
+        if: github.event_name != 'pull_request' && fromJSON(steps.age.outputs.live) >= 1440
+        run: gh workflow run live.yml --ref main

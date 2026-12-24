@@ -13,10 +13,11 @@ It is a static site: `site/` is what gets published, with no server behind it.
 
 1. In **Settings > Pages**, set **Source** to **GitHub Actions**.
 2. On the **Actions** tab, open **Publish** and press **Run workflow**.
+3. In **Settings > Environments**, add an environment named `refresh` with a **Wait timer**
+   of 120 minutes.
 
-After that it republishes whenever `main` changes. During the day, **Refresh** also
-starts it once the numbers are two hours old. GitHub stops that schedule after 60 days
-without a commit; press **Enable workflow** on the Actions tab to resume it.
+After that it republishes whenever `main` changes, and each publish lines up the next one
+two hours later. If the refreshes ever stop, run **Refresh** on the Actions tab.
 
 ## Run it on your computer
 
@@ -35,8 +36,8 @@ Run the tests with `python3 -m unittest discover tests` and `node --test tests/t
   changes to `main` run these in the engines behind Chrome, Firefox and Safari, and a failure stops the publish.
 - **Fetched numbers:** `build/check.py` runs in each publish. It leaves out a number that can't be right, for that mountain only, and
   the page says so. The limits are at the top of the file.
-- **The live site:** the "Check the live site" workflow opens it each morning and after each change. On Mondays it also checks the
-  links and how long ago the passes were read. GitHub emails whoever last edited its schedule when it fails.
+- **The live site:** the "Check the live site" workflow opens it once a day and after each change. On Mondays it also checks the
+  links and how long ago the passes were read. A failure opens an issue.
 
 ## Check each season
 
