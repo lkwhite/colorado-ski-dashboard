@@ -157,7 +157,10 @@ const Ski = (() => {
   // Shortest drive first. Without drives, by name.
   const byDrive = (a, b) => (a.drive?.minutes ?? 1e6) - (b.drive?.minutes ?? 1e6) || a.name.localeCompare(b.name);
 
-  const dayOf = (area, date) => area.days?.find((d) => d.date === date);
+  // The dates are the selected mountain's. Around midnight, one in another time zone is a day
+  // ahead or behind, so "today" there is its own first day.
+  const ownDate = (area, date) => area.days?.[state.dates.indexOf(date)]?.date ?? date;
+  const dayOf = (area, date) => area.days?.find((d) => d.date === ownDate(area, date));
 
   const feet = (v) => (missing(v) ? "n/a" : `${v.toLocaleString("en-US")} ft`);
   const percent = (part, all) => `${Math.round((100 * part) / all)}%`;
@@ -200,7 +203,10 @@ const Ski = (() => {
     return amounts.length ? amounts.reduce((sum, v) => sum + v, 0) : null;
   }
 
-  const blackedOut = (area, date) => Boolean(area.pass?.blackouts.some(([from, to]) => from <= date && date <= to));
+  function blackedOut(area, date) {
+    const own = ownDate(area, date);
+    return Boolean(area.pass?.blackouts.some(([from, to]) => from <= own && own <= to));
+  }
 
   function upcomingBlackouts(area) {
     return (area.pass?.blackouts ?? []).filter(([, to]) => to >= (state.dates[0] ?? "")).map(([from, to]) => {
@@ -340,7 +346,7 @@ const Ski = (() => {
   }
 
   return {
-    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, findRegion, openRegion, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
+    state, views, recall, remember, mine, others, showsOthers, visible, minesFirst, home, hasDrives, setZip, start, startArea, nearest, regionOf, findRegion, openRegion, byDrive, ownDate, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate,
     duration, snowOver, blackedOut, upcomingBlackouts, blackoutText, families, passText, facing, h, redraw, icon, choices, draw, select, load,
   };
 })();

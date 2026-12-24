@@ -40,7 +40,7 @@ for (const region of regions) {
     const offset = (zone) => Number(new Date("2026-12-23T12:00Z").toLocaleString("en-US", { timeZone: zone, hour: "2-digit", hourCycle: "h23" }));
     const east = zones.reduce((a, b) => (offset(a) > offset(b) ? a : b));
     const now = new Date(Date.UTC(2026, 11, 23, 12 - offset(east), 30) + 864e5).toISOString();
-    await site.visit({ region: region.id, now });
+    await site.visit({ region: region.id, now, storage: { "ski.facts": ["snow", "summit", "bottom"] } });
     for (const zone of zones) {
       const { name } = region.resorts.find((r) => (r.timezone ?? "America/Denver") === zone);
       await page.locator(`[data-key="tile-${name}"]`).click();
@@ -48,6 +48,11 @@ for (const region of regions) {
       await expect(firstDay(page), `${name} (${zone})`).toContainText("Today");
       await expect(firstDay(page), `${name} (${zone})`).toContainText(date);
       await expect(page.locator(".forecast"), name).not.toContainText("n/a");
+      // The others are on their own day too, in the table and on their tiles.
+      await expect(page.locator(".small", { hasText: "n/a / n/a" }), name).toHaveCount(0);
+      await site.tab("tableview");
+      await expect(page.locator("#ski-table tbody tr", { hasText: /n\/a \/ n\/a|n\/a mph/ }), name).toHaveCount(0);
+      await site.tab("tiles");
     }
   });
 }

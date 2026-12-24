@@ -3,7 +3,7 @@
 // The tiles view: one large mountain, its forecast, a map, and a small tile for
 // each mountain, with the ones on the visitor's passes first.
 (() => {
-  const { state, recall, remember, mine, others, visible, showsOthers, minesFirst, home, hasDrives, start, startArea, byDrive, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate, duration,
+  const { state, recall, remember, mine, others, visible, showsOthers, minesFirst, home, hasDrives, start, startArea, byDrive, ownDate, dayOf, feet, liftHours, closed, lastDay, firstDay, offSeason, percent, weekday, shortDate, duration,
     snowOver, blackedOut, upcomingBlackouts, passText, facing, h, redraw, icon, choices, select } = Ski;
 
   let length = 7; // Forecast length in days.
@@ -23,10 +23,10 @@
     trails: ["Trails open", (a) => (a.report?.trails ? percent(a.report.trails_open, a.report.trails) : "n/a")],
     lifts: ["Lifts open", (a) => (a.report?.lifts ? `${a.report.lifts_open} of ${a.report.lifts}` : "n/a")],
     drive: ["Drive", (a) => (a.drive ? `${duration(a.drive)}, ${a.drive.miles} mi` : "n/a")],
-    hours: ["Lift hours", (a) => liftHours(a, days()[0])?.map((t) => t.replace(":00", "")).join(" – ") ?? "n/a"],
+    hours: ["Lift hours", (a) => liftHours(a, ownDate(a, days()[0]))?.map((t) => t.replace(":00", "")).join(" – ") ?? "n/a"],
     station: ["Station depth", (a) => snowText(a.snow_depth?.inches, 0)],
-    summit: ["Summit high / low", (a) => temps(a.temps?.[days()[0]]?.top)],
-    bottom: ["Base high / low", (a) => temps(a.temps?.[days()[0]]?.base)],
+    summit: ["Summit high / low", (a) => temps(a.temps?.[ownDate(a, days()[0])]?.top)],
+    bottom: ["Base high / low", (a) => temps(a.temps?.[ownDate(a, days()[0])]?.base)],
     gusts: ["Gusts", (a) => whole(dayOf(a, days()[0])?.gust_mph, " mph")],
     facing: ["North-facing", (a) => (a.exposure ? `${a.exposure.north}%` : "n/a")],
     blackout: ["Next blackout", (a) => upcomingBlackouts(a)[0] ?? "None"],
@@ -52,7 +52,7 @@
   // The outline is only a picture.
   const OUTLINE = [0, 0.16, 0.3, 0.27, 0.5, 0.7, 0.64, 0.86, 1, 0.82, 0.6, 0.64, 0.4, 0.2, 0];
   function mountain(area) {
-    const at = area.temps?.[days()[0]];
+    const at = area.temps?.[ownDate(area, days()[0])];
     const [left, right, summit, base] = [84, 256, 14, 122];
     const points = OUTLINE.map((rise, i) => `${left + ((right - left) * i) / (OUTLINE.length - 1)} ${base - (base - summit) * rise}`);
     const label = (y, name, ft, day) => [
