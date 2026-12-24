@@ -1,0 +1,38 @@
+name: Refresh
+
+# Starts Publish when the numbers are two hours old. GitHub starts scheduled runs
+# late and skips many of them, so this asks every half hour and usually does nothing.
+# GitHub stops the schedule after 60 days without a commit; press "Enable workflow"
+# on the Actions tab to resume.
+on:
+  schedule:
+    - cron: "8,38 0-3,12-23 * * *" # UTC. 5 AM to 9 PM in Colorado in winter.
+  workflow_dispatch:
+  pull_request: # Reads the age without publishing.
+    paths: [.github/workflows/refresh.yml]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: refresh-${{ github.event_name }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: See how old the numbers are
+        id: age
+        run: |
+          last=$(gh api "repos/$GH_REPO/actions/workflows/publish.yml/runs?branch=main&per_page=30" \
+            -q '[.workflow_runs[] | select(.conclusion == "success" or .status != "completed")][0].created_at // "1970-01-01"')
+          minutes=$(( ($(date +%s) - $(date -d "$last" +%s)) / 60 ))
+          echo "The last publish started $minutes minutes ago, at $last."
+          echo "minutes=$minutes" >> "$GITHUB_OUTPUT"
+      - name: Publish with new numbers
+        if: github.event_name != 'pull_request' && fromJSON(steps.age.outputs.minutes) >= 115
+        run: gh workflow run publish.yml --ref main -f test=false

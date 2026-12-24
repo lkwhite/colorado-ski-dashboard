@@ -1,13 +1,16 @@
 name: Publish
 
-# Fetches the snow data and publishes the site. GitHub stops the schedule after
-# 60 days without a commit; press "Enable workflow" on the Actions tab to resume.
+# Fetches the snow data and publishes the site. The Refresh workflow starts it
+# during the day, and so does every change to main.
 on:
-  schedule:
-    - cron: "23 0,3,12,14,16,18,20,22 * * *" # UTC. Mostly mornings and afternoons in Colorado.
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      test:
+        description: Test the page first
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -21,7 +24,7 @@ concurrency:
 jobs:
   # A refresh publishes the same page with new numbers, so only a change is tested.
   page:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'workflow_dispatch' || inputs.test
     uses: ./.github/workflows/page-tests.yml
 
   publish:
