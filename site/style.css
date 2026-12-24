@@ -129,7 +129,10 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .tile svg { display: block; }
 .tile-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .tile small { display: block; color: var(--muted); font-size: .875rem; }
-.top-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.top-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 16px; }
+/* The selected mountain is the tallest tile, so the details go beside it, under the forecast and map. */
+.top-tiles > :first-child { grid-row: 1 / span 2; align-self: start; }
+.top-tiles > .detail-tiles { grid-column: 2 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
 .detail-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .small-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 16px; }
 .small-tiles.by-region { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
@@ -177,7 +180,7 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 .columns strong { white-space: nowrap; }
 .columns .big { font-size: 1.5rem; line-height: 1; }
 .of-3 .icon { width: 52px; height: 52px; }
-.bar-room { flex: 1; align-self: stretch; min-height: 112px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; border-bottom: 1px solid var(--route); }
+.bar-room { flex: 1; align-self: stretch; min-height: 64px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; border-bottom: 1px solid var(--route); }
 .bar { width: 56%; max-width: 52px; border-radius: 4px 4px 0 0; background: var(--snow); }
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .days button { min-width: 0; min-height: 44px; padding: 0; }
@@ -252,7 +255,8 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; accen
 }
 @media (max-width: 1180px) {
   .top-tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-  .top-tiles .map { grid-column: 1 / -1; }
+  .top-tiles .map { grid-column: 2; }
+  .top-tiles > .detail-tiles { grid-column: 1 / -1; }
   .map .map-area { width: 100%; max-width: 460px; }
 }
 @media (max-width: 400px) {
