@@ -14,9 +14,9 @@ It is a static site: `site/` is what gets published, with no server behind it.
 1. In **Settings > Pages**, set **Source** to **GitHub Actions**.
 2. On the **Actions** tab, open **Publish** and press **Run workflow**.
 
-After that it republishes with fresh snow data several times a day, and whenever
-`main` changes. GitHub stops the schedule after 60 days without a commit; press
-**Enable workflow** on the Actions tab to resume it.
+After that it republishes whenever `main` changes. During the day, **Refresh** also
+starts it once the numbers are two hours old. GitHub stops that schedule after 60 days
+without a commit; press **Enable workflow** on the Actions tab to resume it.
 
 ## Run it on your computer
 
