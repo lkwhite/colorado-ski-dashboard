@@ -1,14 +1,17 @@
 import json
 import sys
 import unittest
+import urllib.error
 from datetime import date, datetime, timezone
 from pathlib import Path
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
 
 import bundle  # noqa: E402
+import common  # noqa: E402
 import drives  # noqa: E402
 import reports  # noqa: E402
 import slopes  # noqa: E402
@@ -329,6 +332,26 @@ class Towns(unittest.TestCase):
         self.assertLessEqual({name.removesuffix(", CO") for name in colorado}, set(saved["states"]["CO"]))
         for name, (lat, lon) in colorado.items():
             self.assertTrue(36.9 < lat < 41.1 and -109.1 < lon < -102.0, name)
+
+
+class Fetching(unittest.TestCase):
+    def answers(self, *codes):
+        """What fetch_json does when a service answers with these errors and then with a document."""
+        errors = [urllib.error.HTTPError("https://example.com", code, "", {}, None) for code in codes]
+        document = mock.MagicMock()
+        document.__enter__.return_value.read.return_value = b'{"a": 1}'
+        with mock.patch("urllib.request.urlopen", side_effect=[*errors, document]) as opened, mock.patch("time.sleep"):
+            try:
+                return common.fetch_json("https://example.com"), opened.call_count
+            except urllib.error.HTTPError as error:
+                return error.code, opened.call_count
+
+    def test_a_busy_service_is_tried_again(self):  # It was once, on Christmas 2026, and old numbers stayed up.
+        self.assertEqual(self.answers(503), ({"a": 1}, 2))
+        self.assertEqual(self.answers(503, 503, 503), (503, 3))
+
+    def test_a_missing_document_is_not(self):
+        self.assertEqual(self.answers(404), (404, 1))
 
 
 class Reports(unittest.TestCase):

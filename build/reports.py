@@ -191,7 +191,8 @@ def reports(resorts, now, fetch, fetch_page):
 
 
 if __name__ == "__main__":
-    found = reports(load_resorts(), datetime.now(timezone.utc), lambda url: fetch_json(url, tries=1), fetch_text)
+    now = datetime.now(timezone.utc)
+    found = reports(load_resorts(), now, fetch_json, fetch_text)
     if not found:
         raise SystemExit("There were no recent resort reports, so the last ones are kept.")
-    save("reports.json", {"areas": found})
+    save("reports.json", {"fetched": now.isoformat(timespec="minutes"), "areas": found})
