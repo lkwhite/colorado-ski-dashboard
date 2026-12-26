@@ -219,7 +219,7 @@ const Plan = (() => {
           h("p", null, "The planner counts a peak day as blocked on all of these passes, though a few dates differ.")),
         h("div", null, h("p", { class: "muted" }, "Your age"),
           choices("Your age", prices.ages, plan.age, (age) => { plan.age = age; draw(); })),
-        h("div", null, h("p", { class: "muted" }, `${season} prices and access. Next season's aren't out yet. ${prices.day_pass.name} is at its summer price, which rose about 8% by December.`),
+        h("div", null, h("p", { class: "muted" }, `${season} prices and access. Next season's aren't out yet. ${prices.day_pass.name} is at its summer price.`),
           choices("Price", [["launch", "Launch price"], ["last", "Last price"]], plan.basis, (basis) => { plan.basis = basis; draw(); })),
         details("own", "Use your own prices",
           h("p", { class: "muted" }, "For a renewal, military or group price. Enter 0 for a pass you already have."),
