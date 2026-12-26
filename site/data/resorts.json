@@ -685,7 +685,13 @@
     "US 40"
    ],
    "status_url": "https://www.steamboat.com/",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "08:30",
+    "close": "16:00",
+    "url": "https://www.steamboat.com/the-mountain/hours-and-operations",
+    "note": "Wild Blue Gondola runs 9 AM to 3 PM. Night skiing is 5:30 to 8:30 PM, Thursday to Sunday, and daily through January 3.",
+    "checked": "2026-12-25"
+   },
    "parking": {
     "url": "https://www.steamboat.com/winter-parking/faqs",
     "note": "",
@@ -776,8 +782,30 @@
    },
    "roads": ["I-70", "CO 82"],
    "status_url": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/lift-status",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "15:30",
+    "url": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/lift-status",
+    "note": "",
+    "checked": "2026-10-25"
+   },
+   "parking": {
+    "url": "https://www.aspensnowmass.com/visit/getting-around",
+    "note": "The page still shows some of last season's dates, so no prices are listed here.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Rio Grande Parking Plaza",
+      "cost": "Paid",
+      "note": "Free on Sundays"
+     },
+     {
+      "name": "Downtown street meters",
+      "cost": "Paid 10 AM to 6 PM",
+      "note": "Four hours at most; free on Sundays"
+     }
+    ]
+   },
    "report_key": "aspenmountain"
   },
   {
@@ -795,8 +823,25 @@
    },
    "roads": ["I-70", "CO 82"],
    "status_url": "https://www.aspensnowmass.com/four-mountains/aspen-highlands",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "15:30",
+    "url": "https://www.aspensnowmass.com/four-mountains/aspen-highlands/lift-status",
+    "note": "",
+    "checked": "2026-10-25"
+   },
+   "parking": {
+    "url": "https://www.aspensnowmass.com/visit/getting-around",
+    "note": "The page still shows some of last season's dates, so no prices are listed here.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Base village garage",
+      "cost": "Paid",
+      "note": "Free with four or more people, 8:30 to 10:30 AM, while spaces last"
+     }
+    ]
+   },
    "report_key": "aspenhighlands"
   },
   {
@@ -814,8 +859,30 @@
    },
    "roads": ["I-70", "CO 82"],
    "status_url": "https://www.aspensnowmass.com/four-mountains/buttermilk",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "15:30",
+    "url": "https://www.aspensnowmass.com/four-mountains/buttermilk/lift-status",
+    "note": "",
+    "checked": "2026-10-25"
+   },
+   "parking": {
+    "url": "https://www.aspensnowmass.com/visit/getting-around",
+    "note": "The page still shows some of last season's dates.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Buttermilk Main lot",
+      "cost": "Free",
+      "note": ""
+     },
+     {
+      "name": "West Buttermilk lot",
+      "cost": "Free",
+      "note": "Open 7 AM to 5 PM"
+     }
+    ]
+   },
    "report_key": "buttermilk"
   },
   {
@@ -835,8 +902,26 @@
     "I-70"
    ],
    "status_url": "https://www.skiloveland.com/",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "weekend_open": "08:30",
+    "url": "https://skiloveland.com/the-mountain/hours-of-operation/",
+    "note": "Also opens at 8:30 AM December 25 to January 1, January 18 and February 15.",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://skiloveland.com/plan-your-trip/faq/",
+    "note": "",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Basin and Valley lots",
+      "cost": "Free",
+      "note": "Free shuttle between them every 5 to 10 minutes"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -874,7 +959,18 @@
    "roads": ["I-70", "US 40"],
    "status_url": "https://granbyranch.com/",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://granbyranch.com/know-before-you-go/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main and Montana lots",
+      "cost": "Free",
+      "note": "First come, first served"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -896,7 +992,14 @@
     "US 40"
    ],
    "status_url": "https://steamboatsprings.net/131/Howelsen-Hill-Ski-Area",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "11:00",
+    "close": "18:00",
+    "weekend_open": "10:00",
+    "url": "https://steamboatsprings.net/1267/Hours-of-Operation",
+    "note": "Closes at 4 PM on weekends. On weekdays the Poma lift runs 1 to 8 PM.",
+    "checked": "2026-12-25"
+   },
    "parking": null,
    "report_key": null
   },
@@ -919,7 +1022,13 @@
     "US 24"
    ],
    "status_url": "https://www.skicooper.com/",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.skicooper.com/mountain-stats-map/",
+    "note": "Piney Basin runs 9:30 AM to 3:30 PM, and the Little Horse T-Bar until 3 PM.",
+    "checked": "2026-12-25"
+   },
    "parking": null,
    "report_key": null
   },
@@ -940,8 +1049,25 @@
     "I-70"
    ],
    "status_url": "https://sunlightmtn.com/",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://sunlightmtn.com/explore/mountain-status/",
+    "note": "",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://sunlightmtn.com/explore/parking-shuttles/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "All lots",
+      "cost": "Free",
+      "note": "Shuttle from the far spots on busy days"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -959,8 +1085,25 @@
    },
    "roads": ["I-70", "CO 65"],
    "status_url": "https://www.powderhorn.com/",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.powderhorn.com/hours-of-operation/",
+    "note": "Wild West Express is closed for construction.",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://www.powderhorn.com/parking/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main and lower lots",
+      "cost": "No price given",
+      "note": "Free shuttle from the lower lots on busy days"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -978,8 +1121,35 @@
    },
    "roads": ["US 285", "US 50"],
    "status_url": "https://skimonarch.com/",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://skimonarch.com/hours-stats/",
+    "note": "The Tomichi lift closes at 3 PM. The page doesn't say which season these hours are for.",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://skimonarch.com/parking/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main and lower lots",
+      "cost": "Free",
+      "note": "Usually full 9:30 AM to 1:30 PM on weekends and holidays"
+     },
+     {
+      "name": "Paradise lot",
+      "cost": "Free",
+      "note": "Ski-in, ski-out; shuttle on weekends and holidays"
+     },
+     {
+      "name": "Crest lot",
+      "cost": "Free",
+      "note": "Overflow, 1.8 miles up the pass, with a shuttle"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -997,8 +1167,40 @@
    },
    "roads": ["US 285", "US 160"],
    "status_url": "https://wolfcreekski.com/",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "08:30",
+    "close": "16:00",
+    "url": "https://wolfcreekski.com/",
+    "note": "Lifts may open at 9 AM during big storms.",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://wolfcreekski.com/parking-at-wolf-creek-ski-area-co/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Upper Lot",
+      "cost": "Free",
+      "note": "Below the ticket office"
+     },
+     {
+      "name": "Lower and Alberta lots",
+      "cost": "Free",
+      "note": "Free shuttle from the lower lots"
+     },
+     {
+      "name": "4x4 Lot",
+      "cost": "Free",
+      "note": "Four-wheel drive only"
+     },
+     {
+      "name": "Tranquility and Snow Shed lots",
+      "cost": "Free",
+      "note": "Holiday overflow, with a shuttle"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1016,8 +1218,30 @@
    },
    "roads": ["US 160", "US 550"],
    "status_url": "https://www.purgatory.ski/",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:00",
+    "url": "https://www.purgatory.ski/mountain/weather-conditions-webcams/",
+    "note": "Graduate opens at 8:30 AM. Hermosa Park, Grizzly and Legends close at 3:30 PM.",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://www.purgatory.ski/transportation-and-shuttle-services/",
+    "note": "",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main Village lot",
+      "cost": "Free",
+      "note": "Only for cars with four or more people at peak times"
+     },
+     {
+      "name": "Other lots",
+      "cost": "Free",
+      "note": "Free shuttle, 8 AM to 5 PM"
+     }
+    ]
+   },
    "report_key": null
   },
   {

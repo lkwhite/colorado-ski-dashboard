@@ -782,7 +782,18 @@
     "note": "The Sundance lift closes at 3:30 PM.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://snowyrangeski.com/faqs-safety/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Three main lots",
+      "cost": "No price given",
+      "note": "All within walking distance of the day lodge"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -810,7 +821,33 @@
     "note": "Some lifts close at 2:30 or 3:30 PM.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://tamarackidaho.com/getting-here",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main Lot",
+      "cost": "No price given",
+      "note": "Closest to the Village, and fills first"
+     },
+     {
+      "name": "Trillium lots",
+      "cost": "No price given",
+      "note": "Closest to Tamarack Express"
+     },
+     {
+      "name": "Arling Lot",
+      "cost": "No price given",
+      "note": "A short walk"
+     },
+     {
+      "name": "Aspen Lot",
+      "cost": "No price given",
+      "note": "Overflow, with a shuttle"
+     }
+    ]
+   },
    "report_key": null
   }
  ]

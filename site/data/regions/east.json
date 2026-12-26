@@ -895,7 +895,23 @@
    "roads": [],
    "status_url": "https://www.mountsunapee.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.mountsunapee.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Lots 1, 2 and 3",
+      "cost": "No price given",
+      "note": "Lot 1 is closest; shuttle on weekends"
+     },
+     {
+      "name": "Sunapee State Beach",
+      "cost": "No price given",
+      "note": "Overflow, with a shuttle"
+     }
+    ]
+   },
    "report_key": "mountsunapee"
   },
   {
@@ -912,7 +928,18 @@
    "roads": [],
    "status_url": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.crotchedmtn.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Two lots by the Base Lodge",
+      "cost": "No price given",
+      "note": ""
+     }
+    ]
+   },
    "report_key": "crotched"
   },
   {
@@ -928,7 +955,14 @@
    "station": null,
    "roads": [],
    "status_url": "https://www.7springs.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "21:00",
+    "weekend_open": "08:00",
+    "url": "https://www.7springs.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "",
+    "checked": "2026-12-25"
+   },
    "parking": {
     "url": "https://www.7springs.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "note": "The page doesn't say which season this is for.",
@@ -961,7 +995,14 @@
    "station": null,
    "roads": [],
    "status_url": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "10:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://www.hiddenvalleyresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "From January 3, closes at 4 PM Monday to Wednesday and 7 PM on Sundays. Opens at 9 AM every day through January 2.",
+    "checked": "2026-12-25"
+   },
    "parking": {
     "url": "https://www.hiddenvalleyresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "note": "The page doesn't say which season this is for.",
@@ -1060,7 +1101,23 @@
     "note": "Closes at 6 PM on Mondays and Tuesdays outside the holidays.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Ski & Ride lot",
+      "cost": "No price given",
+      "note": "By the ski lodge"
+     },
+     {
+      "name": "Overflow lot",
+      "cost": "No price given",
+      "note": "Next to the main lot, with a shuttle"
+     }
+    ]
+   },
    "report_key": "roundtop"
   },
   {
@@ -1174,7 +1231,23 @@
     "note": "Closes at 8 PM on Sundays. Holiday hours differ.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.aftonalps.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Highlands and Alpine lots",
+      "cost": "No price given",
+      "note": "At the top"
+     },
+     {
+      "name": "Alps, LZ and Meadows lots",
+      "cost": "No price given",
+      "note": "At the base"
+     }
+    ]
+   },
    "report_key": "aftonalps"
   },
   {
@@ -1191,7 +1264,18 @@
    "roads": [],
    "status_url": "https://www.mtbrighton.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.mtbrighton.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": "Enter from Challis Road or Bauer Road"
+     }
+    ]
+   },
    "report_key": "mtbrighton"
   },
   {
@@ -1215,7 +1299,18 @@
     "note": "Most holidays also open at 9 AM.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.wilmotmountain.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": "By the ski lodge"
+     }
+    ]
+   },
    "report_key": "wilmot"
   },
   {
@@ -1232,7 +1327,23 @@
    "roads": [],
    "status_url": "https://www.alpinevalleyohio.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.alpinevalleyohio.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": ""
+     },
+     {
+      "name": "Overflow lot",
+      "cost": "No price given",
+      "note": "Just before the covered bridge"
+     }
+    ]
+   },
    "report_key": "alpinevalley"
   },
   {
@@ -1249,7 +1360,18 @@
    "roads": [],
    "status_url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.bmbw.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": "In front of the lodge, off Riverview Road"
+     }
+    ]
+   },
    "report_key": "bostonmills"
   },
   {
@@ -1266,7 +1388,18 @@
    "roads": [],
    "status_url": "https://www.bmbw.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.bmbw.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Ski lodge lot",
+      "cost": "No price given",
+      "note": "Go straight at the fork in the entrance road"
+     }
+    ]
+   },
    "report_key": "brandywine"
   },
   {
@@ -1283,7 +1416,18 @@
    "roads": [],
    "status_url": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.skimadriver.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": "In front of the lodge buildings"
+     }
+    ]
+   },
    "report_key": "madrivermountain"
   },
   {
@@ -1299,8 +1443,26 @@
    "station": null,
    "roads": [],
    "status_url": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "lift_hours": null,
-   "parking": null,
+   "lift_hours": {
+    "open": "16:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Opens at 9 AM on Fridays too, and on January 18 and February 15.",
+    "checked": "2026-12-25"
+   },
+   "parking": {
+    "url": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": "By the ski lodge; overflow on busy days"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1316,7 +1478,14 @@
    "station": null,
    "roads": [],
    "status_url": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "16:00",
+    "close": "21:00",
+    "weekend_open": "09:00",
+    "url": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+    "note": "Opens at 1 PM on Thursdays and Fridays. Closes at 10 PM on Fridays and Saturdays and 8 PM on Sundays. Holiday hours differ.",
+    "checked": "2026-12-25"
+   },
    "parking": {
     "url": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "note": "The page doesn't say which season this is for.",
@@ -1345,7 +1514,18 @@
    "roads": [],
    "status_url": "https://www.paolipeaks.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.paolipeaks.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Ski Lodge lot",
+      "cost": "No price given",
+      "note": "At the top of the slopes"
+     }
+    ]
+   },
    "report_key": "paolipeaks"
   },
   {
@@ -1493,7 +1673,23 @@
     "note": "These are for Lincoln Peak. Mt. Ellen closes at 3 PM.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.sugarbush.com/guest-services",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Day lots",
+      "cost": "No price given",
+      "note": "Shuttle from the far lots on weekends and holidays"
+     },
+     {
+      "name": "VIP parking at Lincoln Peak",
+      "cost": "By reservation",
+      "note": "Limited spaces"
+     }
+    ]
+   },
    "report_key": "sugarbush"
   },
   {
@@ -1578,7 +1774,18 @@
     "note": "Lifts close between 3:15 and 3:45 PM until mid-January. Twilight skiing runs to 6 PM on some nights.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.sundayriver.com/shuttles-and-parking",
+    "note": "",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Lots by the base lodges",
+      "cost": "No price given",
+      "note": "Free shuttle, 7 AM to 8 PM"
+     }
+    ]
+   },
    "report_key": "sundayriver"
   },
   {
@@ -1594,7 +1801,13 @@
    "station": null,
    "roads": [],
    "status_url": "https://www.snowshoemtn.com/mountain-info",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "09:00",
+    "close": "16:30",
+    "url": "https://www.snowshoemtn.com/mountain-info/hours-of-operation",
+    "note": "These are for the Basin. Western Territory closes at 4:15 PM. Silver Creek runs until 9 PM, from noon Monday to Thursday and 9 AM Friday to Sunday.",
+    "checked": "2026-12-25"
+   },
    "parking": {
     "url": "https://www.snowshoemtn.com/discover-snowshoe/getting-here/shuttle-service-and-parking",
     "note": "",
@@ -1723,7 +1936,18 @@
     "note": "Closes at 4:30 PM Sunday to Tuesday, except peak dates.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.boynemountain.com/getting-here",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "All lots",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1746,7 +1970,18 @@
     "note": "Open until 9 PM on Saturdays and Sundays. The page doesn't say which season these hours are for.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.highlandsharborsprings.com/getting-here",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Day guest parking",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1816,7 +2051,18 @@
     "note": "Opens at 9 AM on Fridays too. Closes at 8 PM Sunday to Tuesday outside the holidays.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.skigranitepeak.com/mountain-info/arrival-guide",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Main lot",
+      "cost": "No price given",
+      "note": "Less than 100 feet from the slopes"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1839,7 +2085,23 @@
     "note": "The gondola and Caribou Express run 9:30 AM to 3:30 PM.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.lutsen.com/faqs",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Gondola base and ski hill road",
+      "cost": "No price given",
+      "note": ""
+     },
+     {
+      "name": "Overflow lot",
+      "cost": "No price given",
+      "note": "Across from Caribou Highlands Lodge, with a shuttle; expect to park here on weekends and peak dates"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1863,7 +2125,18 @@
     "note": "From January to mid-March, open until 8 PM on Wednesdays and Saturdays.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://cranmore.com/preparing-for-your-trip",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "All lots",
+      "cost": "Free",
+      "note": "First come, first served"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1880,7 +2153,28 @@
    "roads": [],
    "status_url": "https://www.jiminypeak.com/the-mountain/mountain-information/snow-report/",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.jiminypeak.com/the-mountain/mountain-information/know-before-you-go/",
+    "note": "",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "On-site lots",
+      "cost": "No price given",
+      "note": "Staff direct you to a space"
+     },
+     {
+      "name": "Off-site lots",
+      "cost": "No price given",
+      "note": "With a shuttle"
+     },
+     {
+      "name": "Valet",
+      "cost": "No price given",
+      "note": "Weekends and holidays"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1960,7 +2254,14 @@
    "station": null,
    "roads": [],
    "status_url": "https://www.littleswitz.com/mountain-info/hours",
-   "lift_hours": null,
+   "lift_hours": {
+    "open": "16:00",
+    "close": "21:30",
+    "weekend_open": "09:00",
+    "url": "https://www.littleswitz.com/mountain-info/hours",
+    "note": "Opens at 10 AM on Fridays, January 18 and February 15, and at 9 AM through January 2. Closes at 8:30 PM on Sundays.",
+    "checked": "2026-12-25"
+   },
    "parking": null,
    "report_key": null
   },
