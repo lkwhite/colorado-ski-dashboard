@@ -14,6 +14,9 @@ class Live(unittest.TestCase):
         self.assertEqual(live.lost({"reports": 57, "stations": 45}, {"reports": 54, "stations": 45}), [])
         self.assertEqual(live.lost({"reports": 57}, {"reports": 30}), ["reports went from 57 to 30"])
         self.assertEqual(live.lost({}, {"reports": 30}), [])
+        # Christmas 2026, when small resorts skipped a day. Then a source that really broke.
+        self.assertEqual(live.lost({"last_24h_in numbers": 51}, {"last_24h_in numbers": 42}), [])
+        self.assertEqual(live.lost({"last_24h_in numbers": 51}, {"last_24h_in numbers": 35}), ["last_24h_in numbers went from 51 to 35"])
 
     def test_a_number_left_out_is_reported_once(self):
         before = [["Alta", "base_in", "900 is outside 0 to 300 inches"]]
