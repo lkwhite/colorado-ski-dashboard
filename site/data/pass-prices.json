@@ -18,13 +18,40 @@
    "name": "Ikon Base Pass"
   }
  ],
+ "ages": [["5-12", "5–12"], ["13-22", "13–22"], ["23-30", "23–30"], ["31+", "31+"]],
+ "younger": {
+  "epic": {"5-12": {"launch": 555, "last": 615}, "13-22": {"launch": 869, "last": 995}, "23-30": {"launch": 869, "last": 995}},
+  "epic-local": {"5-12": {"launch": 425, "last": 465}, "13-22": {"launch": 649, "last": 759}, "23-30": {"launch": 649, "last": 759}},
+  "ikon": {"5-12": {"launch": 399, "last": 499}, "13-22": {"launch": 999, "last": 1129}},
+  "ikon-base": {"5-12": {"launch": 299, "last": 399}, "13-22": {"launch": 679, "last": 799}},
+  "checked": "2026-12-25",
+  "sources": ["https://www.saminfo.com/news/sam-headline-news/vail-resorts-adds-young-adult-and-teen-epic-pass-options-for-2026-27", "https://skierstash.com/epic-pass-price-increase-2026/", "https://blog.sugarbush.com/guides/26-27-season-passes-are-launching-heres-the-guide/", "https://www.bigbearmountainresort.com/ski-and-snowboard/season-passes/ikon-pass"]
+ },
+ "day_pass": {
+  "name": "Epic Day",
+  "child_age": "5-12",
+  "groups": [
+   {"name": "22 resorts", "mountains": ["Attitash", "Wildcat", "Mount Sunapee", "Crotched Mountain", "Seven Springs", "Hidden Valley (PA)", "Laurel Mountain", "Liberty Mountain", "Roundtop Mountain", "Whitetail", "Jack Frost", "Big Boulder", "Afton Alps", "Mt. Brighton", "Wilmot Mountain", "Alpine Valley (OH)", "Boston Mills", "Brandywine", "Mad River Mountain", "Snow Creek", "Hidden Valley (MO)", "Paoli Peaks"],
+    "adult": {"without_peak": [68, 125, 176, 218, 255, 291, 323], "with_peak": [80, 149, 208, 260, 304, 345, 384]},
+    "child": {"without_peak": [34, 64, 91, 113, 131, 150, 165], "with_peak": [42, 78, 108, 134, 156, 177, 195]}},
+   {"name": "32 resorts", "mountains": ["Keystone", "Crested Butte", "Heavenly", "Northstar", "Kirkwood", "Stevens Pass", "Stowe", "Okemo", "Mount Snow", "Hunter Mountain", "Attitash", "Wildcat", "Mount Sunapee", "Crotched Mountain", "Seven Springs", "Hidden Valley (PA)", "Laurel Mountain", "Liberty Mountain", "Roundtop Mountain", "Whitetail", "Jack Frost", "Big Boulder", "Afton Alps", "Mt. Brighton", "Wilmot Mountain", "Alpine Valley (OH)", "Boston Mills", "Brandywine", "Mad River Mountain", "Snow Creek", "Hidden Valley (MO)", "Paoli Peaks"],
+    "adult": {"without_peak": [109, 206, 287, 359, 416, 472, 526], "with_peak": [127, 241, 337, 422, 497, 561, 624]},
+    "child": {"without_peak": [57, 106, 148, 184, 215, 242, 270], "with_peak": [67, 123, 173, 217, 254, 288, 319]}},
+   {"name": "all resorts", "mountains": ["Vail", "Beaver Creek", "Breckenridge", "Keystone", "Crested Butte", "Heavenly", "Northstar", "Kirkwood", "Stevens Pass", "Whistler Blackcomb", "Park City", "Stowe", "Okemo", "Mount Snow", "Hunter Mountain", "Attitash", "Wildcat", "Mount Sunapee", "Crotched Mountain", "Seven Springs", "Hidden Valley (PA)", "Laurel Mountain", "Liberty Mountain", "Roundtop Mountain", "Whitetail", "Jack Frost", "Big Boulder", "Afton Alps", "Mt. Brighton", "Wilmot Mountain", "Alpine Valley (OH)", "Boston Mills", "Brandywine", "Mad River Mountain", "Snow Creek", "Hidden Valley (MO)", "Paoli Peaks"],
+    "partners": {"from_days": 4, "mountains": ["Telluride", "Fernie", "Kicking Horse", "Kimberley", "Nakiska", "Mont-Sainte-Anne", "Stoneham"]},
+    "adult": {"without_peak": [141, 262, 370, 461, 538, 615, 687], "with_peak": [167, 312, 438, 545, 636, 726, 812]},
+    "child": {"without_peak": [74, 137, 193, 240, 280, 319, 359], "with_peak": [86, 161, 225, 280, 324, 372, 416]}}
+  ],
+  "checked": "2026-12-25",
+  "sources": ["https://www.ski.com/epic-vs-ikon", "https://www.winterskiandsport.com/epic5day", "https://www.epicpass.com/info/peak-restricted-dates"]
+ },
  "session": {
   "id": "ikon-session",
   "name": "Ikon Session Pass",
   "days": [
-   {"days": 2, "launch": 299, "last": 369},
-   {"days": 3, "launch": 399, "last": 499},
-   {"days": 4, "launch": 499, "last": 599}
+   {"days": 2, "launch": 299, "last": 369, "younger": {"5-12": {"launch": 199, "last": 229}, "13-22": {"launch": 249, "last": 289}}},
+   {"days": 3, "launch": 399, "last": 499, "younger": {"5-12": {"launch": 249, "last": 289}, "13-22": {"launch": 349, "last": 419}}},
+   {"days": 4, "launch": 499, "last": 599, "younger": {"5-12": {"launch": 299, "last": 349}, "13-22": {"launch": 399, "last": 479}}}
   ],
   "sources": ["https://blog.sugarbush.com/guides/26-27-season-passes-are-launching-heres-the-guide/", "https://snowguide.com/passes/ikon"]
  },

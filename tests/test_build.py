@@ -196,6 +196,44 @@ class PassPrices(unittest.TestCase):
                             elif kind == "shared":
                                 self.assertEqual({n for n, a in areas.items() if a["access"] == access}, set(group["mountains"]))
 
+    def test_younger_ages_pay_less(self):
+        data = json.loads((ROOT / "site/data/pass-prices.json").read_text(encoding="utf-8"))
+        ages = [age for age, _ in data["ages"]]
+        season = data["seasons"][0]["prices"]
+        adult = {name: {"launch": steps[0][1], "last": steps[-1][1]} for name, steps in season.items()}
+        rows = [(name, adult[name], data["younger"][name]) for name in adult]
+        rows += [(f"{s['days']}-day session", s, s["younger"]) for s in data["session"]["days"]]
+        for name, full, younger in rows:
+            with self.subTest(name=name):
+                self.assertLessEqual(set(younger), set(ages[:-1]))
+                for basis in ("launch", "last"):
+                    prices = [younger[age][basis] for age in ages if age in younger] + [full[basis]]
+                    self.assertEqual(prices, sorted(prices))
+                    self.assertLess(prices[0], prices[-1])
+                for price in younger.values():
+                    self.assertLess(price["launch"], price["last"])
+
+    def test_epic_day_passes(self):
+        data = json.loads((ROOT / "site/data/pass-prices.json").read_text(encoding="utf-8"))["day_pass"]
+        epic = self.areas()["epic"]
+        groups = data["groups"]
+        self.assertEqual([len(g["mountains"]) for g in groups], [22, 32, 37])
+        for smaller, larger in zip(groups, groups[1:]):
+            self.assertLess(set(smaller["mountains"]), set(larger["mountains"]))
+        self.assertLessEqual(set(groups[-1]["mountains"]) | set(groups[-1]["partners"]["mountains"]), set(epic))
+        self.assertFalse(set(groups[-1]["mountains"]) & set(groups[-1]["partners"]["mountains"]))
+        for group in groups:
+            for age in ("adult", "child"):
+                without, with_peak = group[age]["without_peak"], group[age]["with_peak"]
+                with self.subTest(group=group["name"], age=age):
+                    self.assertEqual([len(without), len(with_peak)], [7, 7])
+                    for prices in (without, with_peak):
+                        self.assertEqual(prices, sorted(set(prices)))
+                        # Each added day costs no more than an average one so far.
+                        self.assertTrue(all(b / (i + 2) <= a / (i + 1) for i, (a, b) in enumerate(zip(prices, prices[1:]))))
+                    self.assertTrue(all(a < b for a, b in zip(without, with_peak)))
+            self.assertTrue(all(c < a for peak in ("without_peak", "with_peak") for c, a in zip(group["child"][peak], group["adult"][peak])))
+
     def test_epic_and_ikon_share_no_mountain(self):
         # The planner adds up a mix's days without checking for overlap.
         passes = self.areas()

@@ -16,27 +16,50 @@ const Plan = (() => {
   let regions; // { name, mountains: [name, minutes away or null] }, the visitor's own region first.
   let showsAll = false;
   // rows: { name, days, peak }, where peak is how many of the days are on peak dates.
-  let plan = { rows: [], basis: "launch", own: {}, ticket: null };
+  let plan = { rows: [], age: "31+", basis: "launch", own: {}, ticket: null };
 
   // The day limits of a pass: some are for a group of mountains together, the rest for each.
   const limitsOf = ({ shared, each }) => [...shared, ...each.flatMap(({ days, mountains }) => mountains.map((name) => ({ days, mountains: [name] })))];
 
-  // Every pass to compare, at the chosen price or the visitor's own.
+  // Every season pass and Ikon Session Pass, at the price for the visitor's age or their own.
   function options() {
-    const { basis, own } = plan;
+    const { age, basis, own } = plan;
     const season = prices.seasons[0];
     const sold = [
-      ...prices.passes.map(({ id, name }) => ({ key: id, id, name: short(name), limits: limitsOf(prices.limits[id]),
-        price: season.prices[id].at(basis === "launch" ? 0 : -1)[1] })),
+      ...prices.passes.map(({ id, name }) => ({ key: id, id, name: short(name), single: true, limits: limitsOf(prices.limits[id]),
+        price: prices.younger[id][age]?.[basis] ?? season.prices[id].at(basis === "launch" ? 0 : -1)[1] })),
       ...prices.session.days.map((s) => ({ key: `${prices.session.id}-${s.days}`, id: prices.session.id, name: `Ikon Session, ${s.days} days`,
-        limits: [{ days: s.days, mountains: Object.keys(passes[prices.session.id].areas) }], price: s[basis] })),
+        limits: [{ days: s.days, mountains: Object.keys(passes[prices.session.id].areas) }], price: (s.younger[age] ?? s)[basis] })),
     ];
-    return sold.map((o) => ({ ...o, family: passes[o.id].family, listed: o.price, price: own[o.key] ?? o.price }));
+    return sold.map((o) => ({ ...o, family: passes[o.id].family, areas: passes[o.id].areas, listed: o.price, price: own[o.key] ?? o.price }));
+  }
+
+  // An Epic Day pass without peak dates blocks Epic Local's dates, at every mountain.
+  const peakDays = () => Object.values(passes["epic-local"].areas).find((a) => a.blackouts.length).blackouts;
+
+  // The Epic Day passes that suit these days. For each group of resorts, with and without
+  // peak dates, this takes the shortest pass that covers the most, then drops
+  // any that another one matches for no more money.
+  function dayPasses(rows) {
+    const { name, child_age, groups } = prices.day_pass;
+    const found = groups.flatMap((group) => ["without_peak", "with_peak"].map((peak) => {
+      const blackouts = peak === "with_peak" ? [] : peakDays();
+      const sizes = group[plan.age === child_age ? "child" : "adult"][peak].map((price, i) => {
+        const days = i + 1;
+        const mountains = [...group.mountains, ...(days >= group.partners?.from_days ? group.partners.mountains : [])];
+        const option = { name: `${name}, ${count(days)}, ${group.name}${peak === "with_peak" ? ", with peak dates" : ""}`, family: "Epic", price,
+          areas: Object.fromEntries(mountains.map((m) => [m, { blackouts }])), limits: [{ days, mountains }] };
+        return { ...option, covered: cover(option, rows).covered };
+      });
+      return sizes.reduce((best, size) => (size.covered > best.covered ? size : best));
+    }));
+    return found.filter((o) => o.covered).sort((a, b) => a.price - b.price || b.covered - a.covered)
+      .filter((o, i, all) => all.slice(0, i).every((cheaper) => cheaper.covered < o.covered));
   }
 
   // The days one pass covers, and why it misses any at its own mountains.
   function cover(option, rows) {
-    const { areas } = passes[option.id];
+    const { areas } = option;
     const misses = [];
     const usable = {};
     for (const { name, days, peak } of rows) {
@@ -59,10 +82,10 @@ const Plan = (() => {
   // One pass, or an Epic and an Ikon pass, which have no mountain in common.
   function mix(parts, rows) {
     const found = parts.map((part) => cover(part, rows));
-    const off = rows.filter((r) => r.days && !parts.some((p) => passes[p.id].areas[r.name]));
+    const off = rows.filter((r) => r.days && !parts.some((p) => p.areas[r.name]));
     return {
       name: parts.map((p) => p.name).join(" + "),
-      single: parts.length === 1 && parts[0].id !== prices.session.id,
+      single: parts.length === 1 && Boolean(parts[0].single),
       price: parts.reduce((sum, p) => sum + p.price, 0),
       by: Object.fromEntries(parts.map((p, i) => [p.family, found[i].covered])),
       covered: found.reduce((sum, f) => sum + f.covered, 0),
@@ -76,7 +99,7 @@ const Plan = (() => {
   // Every mix that covers something, cheapest first. Each says which cheaper
   // one it builds on, if any, or which one covers as much for no more money.
   function compare(rows) {
-    const all = options();
+    const all = [...options(), ...dayPasses(rows)];
     const [epic, ikon] = ["Epic", "Ikon"].map((family) => all.filter((o) => o.family === family));
     const mixes = [...all.map((o) => [o]), ...epic.flatMap((e) => ikon.map((i) => [e, i]))]
       .map((parts) => mix(parts, rows)).filter((m) => m.covered > 0)
@@ -192,11 +215,14 @@ const Plan = (() => {
           ? h("button", { "data-key": "fill", onclick: () => { plan.rows = []; draw(); } }, "Clear")
           : h("button", { "data-key": "fill", onclick: () => { plan.rows = EXAMPLE.map(([name, days, peak]) => ({ name, days, peak })); draw(); } }, "Try an example")),
         details("peak", "Which days are peak?", Object.keys(passes).filter((id) => Object.values(passes[id].areas).some((a) => a.blackouts.length)).map((id) => h("p", null, peakDates(id))),
+          h("p", null, `${prices.day_pass.name} without peak dates blocks Epic Local's dates at every mountain.`),
           h("p", null, "The planner counts a peak day as blocked on all of these passes, though a few dates differ.")),
-        h("div", null, h("p", { class: "muted" }, `${season} prices and access. Next season's aren't out yet.`),
+        h("div", null, h("p", { class: "muted" }, "Your age"),
+          choices("Your age", prices.ages, plan.age, (age) => { plan.age = age; draw(); })),
+        h("div", null, h("p", { class: "muted" }, `${season} prices and access. Next season's aren't out yet. ${prices.day_pass.name} is at its summer price.`),
           choices("Price", [["launch", "Launch price"], ["last", "Last price"]], plan.basis, (basis) => { plan.basis = basis; draw(); })),
         details("own", "Use your own prices",
-          h("p", { class: "muted" }, "For a renewal, child or young adult price. Enter 0 for a pass you already have."),
+          h("p", { class: "muted" }, "For a renewal, military or group price. Enter 0 for a pass you already have."),
           sold.map((o) => h("label", { class: "own" }, o.name, h("input", { type: "number", min: 0, inputmode: "numeric", value: plan.own[o.key] ?? "",
             placeholder: dollars(o.listed), "data-key": `own-${o.key}`, oninput: (event) => setOwn(o.key, number(event.target, 9999)) })))),
         details("ticket", "Add a ticket price",
@@ -228,6 +254,7 @@ const Plan = (() => {
       .sort((a, b) => (a[1] ?? 1e6) - (b[1] ?? 1e6) || a[0].localeCompare(b[0])) }))
       .sort((a, b) => (b.id === region) - (a.id === region));
     plan = { ...plan, ...recall("plan", {}) };
+    if (!prices.ages.some(([id]) => id === plan.age)) plan.age = "31+";
     plan.rows = plan.rows.filter((r) => places.regions.some((place) => place.mountains.includes(r.name)));
     draw();
   }

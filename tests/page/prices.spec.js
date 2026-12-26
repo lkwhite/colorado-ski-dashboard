@@ -50,6 +50,39 @@ test("the planner shows what each pass covers, and keeps the season", async ({ s
   await expect(page.getByLabel("Days at Vail", { exact: true })).toHaveValue("4");
 });
 
+test("the planner uses the price for the visitor's age", async ({ site, page }) => {
+  await site.open({ url: "passes.html?view=plan" });
+  await page.getByLabel("Add a mountain").selectOption({ label: "Vail" });
+  const result = (name) => page.locator(".mixes > li", { has: page.getByText(name, { exact: true }) });
+  for (const [age, text] of prices.ages) {
+    await page.getByRole("button", { name: text, exact: true }).click();
+    const price = prices.younger.epic[age]?.launch ?? prices.seasons[0].prices.epic[0][1];
+    await expect(result("Epic").locator("strong")).toHaveText(`$${price.toLocaleString("en-US")}`);
+  }
+  await page.getByRole("button", { name: "5–12", exact: true }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "5–12", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the planner sizes an Epic Day pass to the season", async ({ site, page }) => {
+  const [, some, all] = prices.day_pass.groups;
+  await site.open({ url: "passes.html?view=plan" });
+  const add = async (name, days, peak = 0) => {
+    await page.getByLabel("Add a mountain").selectOption({ label: name });
+    await page.getByLabel(`Days at ${name}`, { exact: true }).fill(String(days));
+    await page.getByLabel(`Peak days at ${name}`).fill(String(peak));
+  };
+  const result = (name) => page.locator(".mixes > li", { has: page.getByText(name, { exact: true }) });
+  await add("Keystone", 3, 1);
+  await expect(result("Epic Day, 2 days, 32 resorts").locator("strong")).toHaveText(`$${some.adult.without_peak[1]}`);
+  await expect(result("Epic Day, 3 days, 32 resorts, with peak dates")).toContainText("Covers 3 of 3 days");
+  // Partner resorts need a pass of at least 4 days.
+  await page.getByRole("button", { name: "Remove Keystone" }).click();
+  await add("Telluride", 2);
+  await expect(result("Epic Day, 4 days, all resorts").locator("strong")).toHaveText(`$${all.adult.without_peak[3]}`);
+  await site.expectNoBrokenText("planner");
+});
+
 for (const [view, id] of [["", "#pass-history"], ["?view=plan", "#pass-plan"]]) {
   test(`on a phone ${id} fits, with no serious accessibility findings`, async ({ site, page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
