@@ -1,0 +1,15 @@
+name: Feature
+description: Something new the site could do
+labels: [feature]
+body:
+  - type: textarea
+    id: who
+    attributes:
+      label: Who would this help, and with what?
+      placeholder: Someone staying in Frisco wants to know…
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What would "done" look like?
