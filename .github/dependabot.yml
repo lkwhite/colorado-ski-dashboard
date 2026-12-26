@@ -1,0 +1,19 @@
+# Monthly pull requests for the test tools and the workflows. The site has no packages.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [tech debt]
+    groups:
+      test-tools:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [tech debt]
+    groups:
+      actions:
+        patterns: ["*"]
