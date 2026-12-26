@@ -1,0 +1,21 @@
+name: Data
+description: Wrong or missing hours, parking, pass rules, tickets or dates
+labels: [data]
+body:
+  - type: input
+    id: mountain
+    attributes:
+      label: Mountain
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Page on the resort's or pass's own site that shows it
+      placeholder: https://

@@ -1,0 +1,14 @@
+name: Tech debt
+description: Upkeep of the code, tests or workflows
+labels: [tech debt]
+body:
+  - type: textarea
+    id: cost
+    attributes:
+      label: What is the problem, and what does it cost to leave it?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What would "done" look like?
