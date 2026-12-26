@@ -31,8 +31,11 @@ class Live(unittest.TestCase):
         self.assertFalse(live.up_to_date(None, "101"))
 
     def test_old_passes(self):
-        self.assertFalse(live.stale("2026-12-22", date(2027, 2, 1), 60))
-        self.assertTrue(live.stale("2026-12-22", date(2027, 3, 1), 60))
+        self.assertFalse(live.stale("2026-12-22", date(2027, 3, 1)))
+        self.assertFalse(live.stale("2026-12-22", date(2027, 11, 8)))  # Still time for the recheck
+        self.assertTrue(live.stale("2026-12-22", date(2027, 11, 15)))
+        self.assertFalse(live.stale("2027-10-05", date(2027, 11, 15)))
+        self.assertFalse(live.stale("2027-10-05", date(2028, 1, 3)))
 
     def test_the_compared_mountains_exist_and_there_are_links(self):
         self.assertLessEqual(set(live.COMPARED), {r["name"] for r in load_resorts() if r.get("country", "US") == "US"})

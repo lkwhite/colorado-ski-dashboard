@@ -37,7 +37,7 @@ Run the tests with `python3 -m unittest discover tests` and `node --test tests/t
 - **Fetched numbers:** `build/check.py` runs in each publish. It leaves out a number that can't be right, for that mountain only, and
   the page says so. The limits are at the top of the file.
 - **The live site:** the "Check the live site" workflow opens it once a day and after each change. On Mondays it also checks the
-  links and how long ago the passes were read. A failure opens an issue.
+  links and that the passes were read again in the fall. A failure opens an issue.
 
 ## Check each season
 

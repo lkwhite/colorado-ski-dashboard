@@ -6,7 +6,7 @@ The "Check the live site" workflow runs this each morning. It needs services
 that are reached from GitHub. build/live-state.json holds the last run's
 counts, so that a source losing mountains is noticed, and numbers that are left
 out are reported once rather than every day. On Mondays, or with --weekly, it
-also checks links and how long ago the passes were read.
+also checks links and that the passes were read again for this season.
 """
 
 import json
@@ -27,7 +27,8 @@ from common import fetch_json, load_regions, read
 SITE = os.environ.get("SITE", "https://lkwhite.github.io/colorado-ski-dashboard/")
 STATE = Path(__file__).parent / "live-state.json"
 FRESH = 12  # Hours.
-PASSES_CHECKED = 60  # Days.
+REREAD = (9, 1)  # Pass rules last a season. Each fall they are read again from this month and day on,
+REREAD_BY = (11, 10)  # and by this one.
 CLOSE = 15  # °F between two forecasts.
 COMPARED = ("Vail", "Park City", "Palisades Tahoe", "Stowe", "Whitetail", "Granite Peak", "Mt. Bachelor")
 
@@ -44,8 +45,10 @@ def newly_left_out(before, now):
     return [f"{name}, {number}: {why}" for name, number, why in now if (name, number) not in known]
 
 
-def stale(checked, today, most):
-    return (today - date.fromisoformat(checked)).days > most
+def stale(checked, today):
+    """Whether the last fall recheck of the pass rules was missed."""
+    fall = today.year if today >= date(today.year, *REREAD_BY) else today.year - 1
+    return date.fromisoformat(checked) < date(fall, *REREAD)
 
 
 def apart(pairs):
@@ -131,8 +134,8 @@ def weekly(today):
     problems, notes = [], []
     for name in sorted({r["resorts"] for r in read("regions")}):
         checked = read(name)["checked"]
-        if stale(checked, today, PASSES_CHECKED):
-            problems.append(f"Passes and blackout dates in {name}.json were last read on {checked}.")
+        if stale(checked, today):
+            problems.append(f"Passes and blackout dates in {name}.json were last read on {checked}, before this season's recheck.")
     urls = links()
     with ThreadPoolExecutor(8) as pool:
         for url, result in zip(urls, pool.map(try_link, urls)):
