@@ -160,10 +160,13 @@
     const asked = new URLSearchParams(location.search).get("pass");
     const known = (id) => data.passes.some((p) => p.id === id);
     chosen = [asked, ...recall("passes", []), data.passes[0].id].find(known);
-    $("pass-checked").textContent = wallClock(data.checked, { month: "long", day: "numeric", year: "numeric" });
+    const checked = (date) => wallClock(date, { month: "long", day: "numeric", year: "numeric" });
+    $("pass-checked").textContent = checked(data.checked);
     $("pass-sources").replaceChildren(
       ...data.seasons.map((s) => h("p", null, `${s.season}: `, links(s.sources), ".")),
       h("p", null, "Ikon Session Pass: ", links(data.session.sources), "."),
+      h("p", null, `Child and young adult prices, checked ${checked(data.younger.checked)}: `, links(data.younger.sources), "."),
+      h("p", null, `Epic Day Pass, checked ${checked(data.day_pass.checked)}: `, links(data.day_pass.sources), "."),
       h("p", null, "Earlier launches: ", links(data.earlier_launches.sources), "."));
     $("pass-status").textContent = "";
     await Plan.start($("pass-plan"), data, map);
