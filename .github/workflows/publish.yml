@@ -79,6 +79,7 @@ jobs:
           restore-keys: fetched-
       - name: Fetch resort reports
         continue-on-error: true
+        timeout-minutes: 8 # Every file is tried again when the source is busy.
         run: python build/reports.py
       - name: Fetch snow stations
         continue-on-error: true
