@@ -678,7 +678,18 @@
     "note": "Some lifts open later or close earlier. Hours are 9 AM to 4 PM from February 8.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://skinakiska.com/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Ski area parking",
+      "cost": "Kananaskis Conservation Pass needed",
+      "note": "Sold by the province"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -758,7 +769,18 @@
     "note": "The Ripper chair runs 9:30 AM to 3 PM. Lifts close at 4 PM late in the season.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.revelstokemountainresort.com/discover/getting-here/resort-parking/",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "On-site lots",
+      "cost": "Free",
+      "note": ""
+     }
+    ]
+   },
    "report_key": "revelstoke"
   },
   {
@@ -841,7 +863,23 @@
     "note": "",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.panoramaresort.com/planning/getting-here",
+    "note": "",
+    "checked": "2026-12-22",
+    "lots": [
+     {
+      "name": "Lots 2 and 3",
+      "cost": "No price given",
+      "note": "Day parking, by the free Village Gondola"
+     },
+     {
+      "name": "Lot 1",
+      "cost": "Season permits only",
+      "note": "From December 4 to April 11"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1087,7 +1125,18 @@
    "roads": [],
    "status_url": "https://www.tremblant.ca/mountain-village/mountain-report",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.tremblant.ca/plan/getting-here/parking",
+    "note": "",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Lots P2 and P3",
+      "cost": "No price given",
+      "note": "Free shuttle to the Chalet des Voyageurs, daily through April 19"
+     }
+    ]
+   },
    "report_key": "tremblant"
   },
   {
@@ -1113,7 +1162,18 @@
     "note": "Lifts close at 3:30 PM from January 8 and at 4 PM from January 28.",
     "checked": "2026-12-22"
    },
-   "parking": null,
+   "parking": {
+    "url": "https://www.lemassif.com/en/mountain-services/winter/parking-and-lockers",
+    "note": "The page doesn't cover the other lots.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Reserved section at the summit",
+      "cost": "CA$412 a season",
+      "note": "By the main chalet, December 5 to April 11"
+     }
+    ]
+   },
    "report_key": null
   },
   {
@@ -1133,7 +1193,23 @@
    "roads": [],
    "status_url": "https://www.bluemountain.ca/mountain/mountain-report",
    "lift_hours": null,
-   "parking": null,
+   "parking": {
+    "url": "https://www.bluemountain.ca/discover-blue/getting-here",
+    "note": "The page doesn't say which season this is for.",
+    "checked": "2026-12-25",
+    "lots": [
+     {
+      "name": "Lots P1 to P6",
+      "cost": "No price given",
+      "note": "Open to day guests; P5 and P6 are at the summit"
+     },
+     {
+      "name": "Lot P2A and the gravel lot by the Village",
+      "cost": "Paid",
+      "note": "Not run by the resort"
+     }
+    ]
+   },
    "report_key": "blue"
   }
  ]
