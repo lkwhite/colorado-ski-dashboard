@@ -2,6 +2,7 @@
 
 import json
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -16,14 +17,14 @@ def fetch_text(url):
 
 
 def fetch_json(url, tries=3):
-    """GET a JSON document, waiting and trying again if the service fails."""
+    """GET a JSON document, waiting and trying again if the service fails, but not if there's no such document."""
     request = urllib.request.Request(url, headers={"User-Agent": "colorado-ski-dashboard/1.0"})
     for attempt in range(1, tries + 1):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return json.load(response)
-        except (OSError, ValueError):
-            if attempt == tries:
+        except (OSError, ValueError) as error:
+            if attempt == tries or isinstance(error, urllib.error.HTTPError) and error.code == 404:
                 raise
             time.sleep(10 * attempt)
 

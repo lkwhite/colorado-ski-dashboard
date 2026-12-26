@@ -33,9 +33,13 @@ COMPARED = ("Vail", "Park City", "Palisades Tahoe", "Stowe", "Whitetail", "Grani
 
 
 def lost(before, now):
-    """Sources with clearly fewer mountains than last time. A few come and go."""
+    """Sources with clearly fewer mountains than last time.
+
+    A few come and go. More of the separate numbers do, because small resorts can
+    skip a day, and early in the morning many haven't reported yet.
+    """
     return [f"{name} went from {before[name]} to {now.get(name, 0)}" for name in before
-            if before[name] - now.get(name, 0) > max(5, 0.15 * before[name])]
+            if before[name] - now.get(name, 0) > max(5, (0.25 if name.endswith(" numbers") else 0.15) * before[name])]
 
 
 def newly_left_out(before, now):
@@ -152,9 +156,9 @@ def main(arguments):
         problems.append(f"The live page is version {version}, but the last publish was {expected}.")
 
     snow, reports = get("snow"), get("reports")
-    age = (now - datetime.fromisoformat(snow["fetched"])).total_seconds() / 3600
-    if age > FRESH:
-        problems.append(f"The snow stations were last read {age:.0f} hours ago.")
+    ages = {name: round((now - datetime.fromisoformat(data["fetched"])).total_seconds() / 3600, 1)
+            for name, data in (("snow stations", snow), ("resort reports", reports)) if "fetched" in data}
+    problems += [f"The {name} were last read {age:.0f} hours ago." for name, age in ages.items() if age > FRESH]
     newest = max(r["date"] for r in reports["areas"].values())
     if newest < str((now - timedelta(days=1, hours=8)).date()):
         problems.append(f"The newest resort report is from {newest}.")
@@ -183,7 +187,7 @@ def main(arguments):
         notes += more[1]
 
     STATE.write_text(json.dumps({"counts": counts, "left_out": left_out}) + "\n", encoding="utf-8")
-    lines = [f"Version {version}. {counts}. Stations read {age:.1f} hours ago.", "", "## Problems", *(f"- {p}" for p in problems or ["None"]),
+    lines = [f"Version {version}. {counts}. Hours since they were read: {ages}.", "", "## Problems", *(f"- {p}" for p in problems or ["None"]),
              "", "## Notes", *(f"- {n}" for n in notes or ["None"])]
     print("\n".join(lines))
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
