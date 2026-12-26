@@ -1,10 +1,9 @@
 name: Check the live site
 
-# Opens the published site with its real data, each morning and after each change.
-# GitHub emails the person who last edited this schedule when a run fails.
+# Opens the published site with its real data, after each change and once a day, when
+# the Refresh workflow starts it. A failure opens an issue, which GitHub emails to the
+# owner: it emails nobody about a failed run that another workflow started.
 on:
-  schedule:
-    - cron: "53 14 * * *" # UTC. Morning in Colorado, after a refresh.
   workflow_run:
     workflows: [Publish]
     types: [completed]
@@ -15,13 +14,14 @@ on:
 permissions:
   actions: read
   contents: read
+  issues: write
 
 concurrency:
   group: live-${{ github.event_name }}-${{ github.head_ref }}
 
 jobs:
   live:
-    # After a publish, only when the code changed. The refreshes are covered each morning.
+    # After a publish, only when the code changed. The refreshes are covered once a day.
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -43,7 +43,7 @@ jobs:
           last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/runs?branch=main&per_page=30" -q '[.workflow_runs[] | select(.conclusion == "success")][0].id')
           python build/live.py "$last"
       - name: Save the counts
-        if: always() && github.event_name == 'schedule'
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/cache/save@v6
         with:
           path: build/live-state.json
@@ -58,3 +58,15 @@ jobs:
       - name: Open the site in three browser engines
         if: always()
         run: npx playwright test --config playwright.live.config.js --trace off
+      - name: Open an issue, unless one is open
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The live site check failed
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --json title -q "[.[] | select(.title == \"$TITLE\")] | length")
+          if [ "$open" = 0 ]; then
+            gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "See what failed: $RUN. Close this when it's fixed, so that the next failure opens a new one."
+          fi
